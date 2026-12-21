@@ -1593,15 +1593,9 @@ document.addEventListener('click',async e=>{
   const removing=ids.every(k=>state.picks.includes(k));
   if(!removing&&ids.includes('writeback')&&state.systems.some(x=>x.name===noPMS)){say('Choose a PMS in Your tools to enable updates.');return}
   if($('#directory').open)$('#directory').close();
-  const previous=state.picks.length?estimate(state):null;
   state.picks=removing?state.picks.filter(id=>!ids.includes(id)):[...new Set([...state.picks,...ids])];
   state.goals=priorities.filter(p=>p[3].every(id=>state.picks.includes(id))).map(p=>p[0]);
   if(mine){if(!state.picks.length)mine=false;refreshCatalog()}else updatePicks();
-  if('starter'in d)say('Your plan now includes the eight essentials.');
-  else if(previous&&state.picks.length&&estimate(state).months!==previous.months){
-   const delta=estimate(state).months-previous.months;
-   say(Math.abs(delta)+' '+(Math.abs(delta)===1?'month':'months')+(delta<0?' shorter':' longer')+' · '+money(Math.abs(delta)*previous.rate)+(delta<0?' less':' more'));
-  }
  }
  if('roi'in d)$('#savings').scrollIntoView({block:'start'});
  if('recalc'in d){roi=blankROI();updateROI(true)}
