@@ -5,10 +5,10 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#060911">
 <title>Design your practice platform | Cory Lawing</title>
-<meta name="description" content="Pick the workflows your offices need and get a custom build plan, timeline and monthly estimate from Cory Lawing.">
+<meta name="description" content="Answer three questions about your practice and get a custom build plan, timeline and monthly estimate from Cory Lawing.">
 <link rel="canonical" href="https://corylawing.github.io/cory-lawing/practice/">
 <meta property="og:title" content="Design your practice platform | Cory Lawing">
-<meta property="og:description" content="Choose your tools and automations. See what I’ll build for your practice, a timeline and a monthly estimate.">
+<meta property="og:description" content="Answer three questions about your practice. See what I’ll build for your practice, a timeline and a monthly estimate.">
 <meta property="og:image" content="https://corylawing.github.io/cory-lawing/assets/img/og.png?v=7">
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><rect width='64' height='64' rx='14' fill='%23080D1A'/><polygon points='32,13 46.72,21.5 46.72,38.5 32,47 17.28,38.5 17.28,21.5' fill='none' stroke='%236C9EFF' stroke-width='2.2' stroke-linejoin='round'/><g fill='%236C9EFF'><circle cx='32' cy='13' r='2'/><circle cx='46.72' cy='21.5' r='2'/><circle cx='46.72' cy='38.5' r='2'/><circle cx='32' cy='47' r='2'/><circle cx='17.28' cy='38.5' r='2'/><circle cx='17.28' cy='21.5' r='2'/></g><text x='32' y='35.5' text-anchor='middle' font-family='Arial,Helvetica,sans-serif' font-weight='700' font-size='14' fill='%236C9EFF'>CL</text></svg>" />
 
@@ -838,6 +838,98 @@ main:has(.showroom){padding-top:34px;padding-bottom:140px}
 @media(max-width:900px){.compareApps{display:flex;align-items:center;gap:8px;min-height:44px}}
 @media print{.compareApps{display:none!important}}
 
+/* Guided entry and recommendations */
+main:has(.discovery,.matches){padding-top:clamp(18px,3vw,46px)}
+.bar:has(nav[hidden]){padding-block:12px}
+.discovery,.matches{max-width:1120px;margin:auto}
+.discovery{display:grid;grid-template-columns:minmax(0, .94fr) minmax(0,1.06fr);gap:clamp(34px,5vw,86px) 7%;align-items:center}
+.guideTop,.guideSteps,.guideCount,.guideCount span,.response,.response span,.noGate,.sizeRow,.guideEnd,.link.browse{display:flex;align-items:center}
+.guideTop,.guideSteps,.sizeRow,.guideEnd{justify-content:space-between}
+.guideTop{grid-column:1/-1;border-bottom:1px solid var(--line);padding-bottom:16px;gap:12px}
+.guideCount{font-size:.92rem;color:#c0cfe4;gap:16px}
+.guideCount span{gap:5px}
+.guideCount i{width:42px;height:4px;background:#23314c;border-radius:4px}
+.guideCount .lit{background:linear-gradient(to right,#4389ff,#89c7ff)}
+.link.browse{gap:9px}
+.promptCopy{align-self:start;padding-top:clamp(25px,6vw,86px)}
+.promptCopy h1{font-size:clamp(3rem,4.7vw,4.5rem);text-wrap:balance}
+.promptCopy h1 em{display:block}
+.promptCopy .lead{max-width:30em}
+.noGate{margin-top:24px;color:var(--green);font-size:.95rem;gap:8px}
+.options{display:grid;gap:11px}
+.response{text-align:left;padding:13px 18px 13px 14px;gap:16px;font-size:clamp(1rem,1.23vw,1.12rem);line-height:1.32;background:linear-gradient(112deg,#11213a,#0b1425);border:1px solid #9bb9f03b;border-radius:17px;min-height:77px;box-shadow:inset 0 1px #ffffff06}
+.response b{font-weight:500;flex:1}
+.response small{display:block;font:500 .69rem/1.5 var(--mono);letter-spacing:.085em;text-transform:uppercase;color:var(--accent);margin-bottom:2px}
+.response span{width:44px;height:44px;border-radius:13px;justify-content:center;flex:none;color:var(--accent);background:color-mix(in srgb,var(--accent) 12%,transparent)}
+.response>.i{width:19px;color:#90afd7}
+.response[aria-pressed=true],.response:active{border-color:var(--accent);background:#193257}
+@media(hover:hover){.response:hover{border-color:var(--accent);background:#162b49}.response:hover>.i{color:white}}
+.guideSteps .link{font-size:.95rem;min-height:44px}
+.guideSteps .link:last-child{margin-left:auto;color:#b5c5dd}
+.guideEntry{margin-bottom:18px}
+.resultHead:has(+.guideEntry){margin-bottom:5px}
+.matches{padding-bottom:65px}
+.matches .guideTop{margin-bottom:30px}
+.matches h1{font-size:clamp(2.5rem,5.1vw,4rem)}
+.matches .lead{margin:12px 0 22px;max-width:54em}
+.sizeRow{gap:13px;flex-wrap:wrap}
+.sizeRow .between{gap:22px}
+.matches .story{margin-bottom:22px}
+.matches .tiny{margin-bottom:10px}
+.reason{color:#c3d6f1;margin:7px 0;font-size:1.02rem}
+.reason+h2{margin-top:14px}
+.matches .costNote{margin:9px 0 24px}
+.guideEnd{gap:10px;flex-wrap:wrap}
+#matchCost b,#matchCost small{display:block}
+#matchCost b{font-size:1.19rem;letter-spacing:-.03em}
+#matchCost small{font-size:.88rem}
+@media(max-width:900px){
+ .discovery{display:block;max-width:610px}
+ .promptCopy{padding:27px 0 20px}
+ .promptCopy h1 em{display:inline}
+ .promptCopy .lead{max-width:100%}
+ .noGate{margin-top:10px}
+ .response{min-height:64px;padding:10px 14px}
+ .sizeRow .between{width:100%}
+ .sizeRow{gap:4px}
+}
+@media(max-width:600px){
+ .bar:has(nav[hidden]){min-height:62px;padding:10px 0}
+ main:has(.discovery,.matches){padding-top:8px}
+ .guideTop{padding-bottom:7px;gap:6px}
+ .guideCount,.guideTop .link{font-size:.86rem;gap:6px}
+ .guideCount{display:grid;gap:5px}
+ .guideCount span{gap:3px}
+ .guideCount i{width:28px;height:3px}
+ .promptCopy{padding:19px 0 16px}
+ .promptCopy .eyebrow{display:none}
+ .promptCopy h1,.matches h1{font-size:clamp(2rem,9.7vw,2.7rem);line-height:1.04}
+ .promptCopy .lead,.matches .lead{font-size:.96rem;line-height:1.4;margin-top:10px}
+ .noGate{font-size:.84rem;margin-top:8px}
+ .options{gap:8px}
+ .response{min-height:61px;gap:11px;border-radius:13px;padding:9px 11px;font-size:.98rem;line-height:1.24}
+ .response small{font-size:.62rem;line-height:1.15}
+ .response span{width:35px;height:35px;border-radius:10px}
+ .response>.i{width:16px}
+ .guideSteps .link,.sizeRow .link{font-size:.9rem}
+ .matches .guideTop{margin-bottom:18px}
+ .matches .story{margin-bottom:14px}
+ .matches .lead{margin-bottom:14px}
+ .reason{font-size:.94rem}
+ .matches .costNote{font-size:.83rem;margin:3px 0 16px}
+ #matchCost b{font-size:.98rem}
+ #matchCost small{font-size:.78rem}
+ #matchCost .primary{min-height:46px;gap:4px;padding:0 12px;flex:none}
+}
+@media(max-width:374px){
+ .guideTop .link,.guideSteps .link{font-size:.8rem}
+ .guideTop .link .i,#matchCost .primary .i{display:none}
+ .response{font-size:.92rem;gap:8px}
+ .noGate{font-size:.76rem}
+ #matchCost b{font-size:.87rem}
+}
+@media print{.guideEntry{display:none}}
+
 </style>
 </head>
 <body>
@@ -857,7 +949,7 @@ main:has(.showroom){padding-top:34px;padding-bottom:140px}
 <label>Practice name <span class="muted">(optional)</span><input name="practice" autocomplete="organization" maxlength="120"></label>
 <label>Anything else? <span class="muted">(optional)</span><textarea name="note" rows="3" maxlength="800" placeholder="Please leave out patient information."></textarea></label>
 <input type="checkbox" name="botcheck" hidden tabindex="-1" aria-hidden="true">
-<p class="fine">Send Cory your contact details, selections, estimate and any savings figures you entered for review. He’ll check the scope and follow up by email. No commitment.</p>
+<p class="fine">Send Cory your contact details, guide answers, selections, estimate and any savings figures you entered for review. He’ll check the scope and follow up by email. No commitment.</p>
 <button type="submit" class="primary">Send to Cory &amp; view my plan</button>
 <button type="button" class="link" id="preview">Preview without sending</button>
 <p id="sent" role="status"></p>
@@ -1209,6 +1301,7 @@ const software=()=>state.systems.length?state.systems.map(s=>esc(s.name)).join('
 const hasRobot=(s=state)=>s.systems.some(x=>x.route==='browser');
 const dest=()=> {
  const p=new URLSearchParams({v:'2',goals:state.goals.join(','),toolsUsed:state.extras.join(','),offices:state.offices,tools:state.mail.join(','),features:modules.filter(m=>state.picks.includes(m.id)).map(m=>m.id).join(',')});
+ if(state.answers)p.set('answers',state.answers.join(','));
  for(const s of state.systems){p.append('pms',s.name);p.append('data',s.route)}
  return '#plan?'+p;
 };
@@ -1232,28 +1325,35 @@ function readPlan(fragment=location.hash,draft=false){
  const validTools=extraTools.flatMap(([,items],i)=>items.map((_,j)=>i+'-'+j));
  const extras=validTools.filter(id=>(q.get('toolsUsed')||'').split(',').includes(id));
  state={offices,mail,systems,picks,goals,extras,referred:false};
+ const choices=(q.get('answers')||'').split(',');
+ if(validAnswers(choices))state.answers=choices;
  try{state.referred=sessionStorage.getItem('plannerOffer')===dest()}catch{}
  return true;
 }
 function say(t){clearTimeout(notice);$('#status').textContent=t;notice=setTimeout(()=>$('#status').textContent='',3200)}
-const steps=['Features','Your tools','Features','Your plan'];
-function allowed(n){return n===0||n===2||state.picks.length>0}
+const steps=['Practice guide','Your tools','Features','Your plan','Your software','Reminders','Recommendations'];
+const paths=['','#systems','#features','#plan','#software','#reminders','#recommendations'];
+function allowed(n){return guidePages.includes(n)||n===2||(n===6?!!state.answers:state.picks.length>0)}
 function progress(){
  try{sessionStorage.setItem('practiceDraft',dest());if(state.referred)sessionStorage.setItem('plannerOffer',dest())}catch{}
- const current=page===2?0:page;
- $('#progress').innerHTML=[0,1,3].map((i,k)=>`<button data-page="${i}" ${allowed(i)?'':'disabled'} ${current===i?'aria-current="step"':''} class="${i<current?'complete':''}"><span>${i<current?icon('check'):k+1}</span>${steps[i]}</button>`).join('');
+ const hide=guidePages.includes(page)||page===6;
+ $('#progress').hidden=hide;
+ if(hide){$('#progress').innerHTML='';return}
+ const nav=[2,1,3],current=nav.indexOf(page);
+ $('#progress').innerHTML=nav.map((i,k)=>`<button data-page="${i}" ${allowed(i)?'':'disabled'} ${current===k?'aria-current="step"':''} class="${k<current?'complete':''}"><span>${k<current?icon('check'):k+1}</span>${steps[i]}</button>`).join('');
 }
 function go(n,replace=false){
  $('#status').textContent='';
  if(!allowed(n))return;
- if(n===2)featureReturn=page;if(n===0)featureReturn=0;fromHome=-1;activeArea=0;page=n;mine=false;query='';
- const fragment=n===3?dest():['','#systems','#features'][n];
- history[replace?'replaceState':'pushState']({page:n,from:featureReturn},'',location.pathname+fragment);
+ if(n===0&&!guidePages.includes(page))answers=state.answers?.slice()||[];
+ if(n===2&&page!==2)featureReturn=page;if(n===0)featureReturn=0;fromHome=-1;activeArea=0;page=n;mine=false;query='';
+ const fragment=n===3?dest():paths[n];
+ history[replace?'replaceState':'pushState']({page:n,from:featureReturn,answers},'',location.pathname+fragment);
  render();window.scrollTo({top:0,behavior:'instant'});$('h1').focus({preventScroll:true});
 }
 function render(){
- progress();$('#main').innerHTML=[practice,systems,features,plan][page]();
- if(spy)spy.disconnect();if(page===2||page===0){updatePicks();watchAreas()}if(page===1){matching();updateSystem()}if(page===3)updateROI(true)
+ progress();$('#main').innerHTML=[askPractice,systems,practice,plan,askPractice,askPractice,matchView][page]();
+ if(spy)spy.disconnect();if(page===2){updatePicks();watchAreas()}if(page===1){matching();updateSystem()}if(page===3)updateROI(true)
  document.title=steps[page]+' | Practice platform by Cory Lawing';
 }
 const stories=[
@@ -1272,8 +1372,9 @@ const accents=['#87bdff','#c4a4ff','#55dfcb','#90abff','#fac783','#74d9fa','#b4a
 const lookup=id=>modules.find(m=>m.id===id);
 const pack=i=>stories[i][4].split(' ');
 const hasPack=i=>pack(i).every(id=>state.picks.includes(id));
-let stages=stories.map(()=>0),query='',mine=false,activeArea=0;
+let stages=Array(12).fill(0),query='',mine=false,activeArea=0;
 function scenePanel(i){
+ if(i>=10)return extraScene(i);
  const [group,,,,,topic,first,second,finish]=stories[i],n=stages[i],mid=n===1,done=n===2;
  if(group===6)return aiDemo();
  const row=(tag,title,detail,stat='',mode='')=>`<div class="simrow"><span class="avatar ${mode}">${tag}</span><div><b>${title}</b><small>${detail}</small></div><strong class="${mode}">${stat}</strong></div>`;
@@ -1371,9 +1472,137 @@ function intro(){
  </div>
  <div class="buildHeading"><h2>What should your app do?</h2><p>Choose features below to get your timeline, monthly price and estimated savings.</p></div>`;
 }
+// Three everyday prompts. Only predefined choice IDs travel with a shared plan.
+const prompts=[
+ ['What do you keep asking <em>your team?</em>','Pick the closest match. In three taps, see the app I’d build for your practice, a timeline and a monthly estimate.','I’m not sure yet',[
+  ['cover','Who can cover today’s shift?',0,'Daily'],
+  ['done','Did anyone handle that request?',3,'Daily'],
+  ['calls','Which families still need a call?',2,'Weekly'],
+  ['stock','What do we need to order?',7,'Weekly'],
+  ['goal','Are we on track to hit our goals?',5,'Monthly'],
+  ['source','Which referrals led to starts?',8,'Monthly']]],
+ ['What’s frustrating about <em>your software?</em>','Think about the system you use for appointments and patient records. Pick the biggest frustration.','It works fine or I’m not sure',[
+  ['answers','I pull several reports to answer one question.',1],
+  ['offices','I build a spreadsheet to compare offices.',5],
+  ['twice','We type the same update in two places.',10],
+  ['handoff','Important updates get buried in texts.',3],
+  ['families','After a consult, I lose track of who’s still deciding.',2]]],
+ ['What should your team <em>never forget?</em>','Choose the one thing you’d love to stop reminding people about.','Nothing else comes to mind',[
+  ['rooms','Check every room before the first patient.',4],
+  ['callback','Follow up with families after a consult.',2],
+  ['punch','Fix missing hours before payroll.',6],
+  ['order','Reorder supplies before we run out.',7],
+  ['expiry','Renew licenses and certifications on time.',11],
+  ['hire','Give a new hire the right files and apps.',9]]]
+];
+const guidePages=[0,4,5];
+let answers=[];
+const findChoice=(key,n)=>prompts[n]?.[3].find(row=>row[0]===key);
+const validAnswers=a=>Array.isArray(a)&&a.length===3&&a.every((key,n)=>key==='skip'||findChoice(key,n));
+const pickedAnswers=a=>a.map(findChoice).filter(Boolean);
+const browse=()=>`<button class="link browse" data-page="2">${icon('grid')} Browse all 70 features</button>`;
+function askPractice(){
+ const n=guidePages.indexOf(page),[title,intro,skip,options]=prompts[n];
+ return `<section class="discovery">
+ <div class="guideTop"><span class="guideCount">Question ${n+1} of 3 <span aria-hidden="true">${guidePages.map((_,k)=>`<i class="${k<=n?'lit':''}"></i>`).join('')}</span></span>${browse()}</div>
+ <div class="promptCopy"><p class="eyebrow">Dental &amp; orthodontic practices</p><h1 tabindex="-1">${title}</h1>
+ <p class="lead">${intro}</p>${n?'':`<div class="noGate">${icon('check-circle')} No email needed. You own the finished app.</div>`}</div>
+ <div class="options">
+ ${options.map(([id,text,i,when])=>`<button data-response="${id}" class="response" aria-pressed="${answers[n]===id}" style="--accent:${accentFor(i)}"><span>${icon(i===10?'refresh':i===11?'shield':sections[stories[i][0]][1])}</span><b>${when?`<small>${when}</small>`:''}${text}</b>${icon(answers[n]===id?'check':'arrow-right')}</button>`).join('')}
+ <div class="guideSteps">${n?`<button class="link" data-page="${guidePages[n-1]}">${icon('arrow-left')} Back</button>`:''}<button class="link" data-response="skip" aria-pressed="${answers[n]==='skip'}">${skip} ${icon('arrow-right')}</button></div>
+ </div></section>`;
+}
+const accentFor=i=>accents[i]||accents[i===10?1:7];
+const suggested=[
+ ['Fill open shifts without a group text','schedule rules leave'],
+ ['Ask across your practice and check the source','central ai'],
+ ['Give every family a follow-up date','consult calls pipeline'],
+ ['Turn a message into a task someone owns','chat tasks alerts'],
+ ['Start the huddle with what’s missing','day brief tasks'],
+ ['Spot a gap before the month ends','score targets report'],
+ ['Catch missing hours before payday','clock pay'],
+ ['Check stock before placing an order','supplies'],
+ ['See which referrals lead to treatment','referrals campaignscores'],
+ ['Set up a new hire by role','docs access apphub'],
+ ['Review once, update both systems','writeback','When your software allows it, a team member approves the change. The app sends it back, confirms receipt and flags anything that needs another look. I’ll check vendor permissions first.'],
+ ['Get a reminder before a license expires','renew','Assign each renewal to one person. They get a reminder ahead of the deadline, and you can see which documents are still missing.']
+];
+const focusAreas=['shift coverage','answers from your data','consult follow-up','team requests','morning huddles','office performance','payroll checks','supply orders','referral results','new hire access','eliminating double entry','renewals'];
+const suggestedIds=i=>suggested[i][1].split(' ');
+function recommendations(a){
+ const list=pickedAnswers(a).map(x=>x[2]);
+ if(!list.length)return [4];
+ return [...new Set(list)].sort((x,y)=>list.filter(i=>i===y).length-list.filter(i=>i===x).length);
+}
+function refreshGoals(){state.goals=priorities.filter(p=>p[3].every(id=>state.picks.includes(id))).map(p=>p[0])}
+function applyAnswers(a){
+ const prior=state.answers?recommendations(state.answers):[];
+ const next=recommendations(a);
+ const keep=next.flatMap(suggestedIds);
+ const drop=prior.flatMap(suggestedIds).filter(id=>!keep.includes(id));
+ const add=next.filter(i=>!prior.includes(i)).flatMap(suggestedIds);
+ const selection=new Set([...state.picks.filter(k=>!drop.includes(k)),...add]);
+ if(state.systems.some(x=>x.name===noPMS))selection.delete('writeback');
+ state.picks=[...selection];state.answers=a.slice();refreshGoals();
+}
+function extraScene(i){
+ const n=stages[i],sync=i===10;
+ const data=sync?['Practice software','Consult follow-up date','Friday → Monday',['Draft','Reviewed','Updated'],['Review change','Approve and send','Reset example'],'Update confirmed by the practice software.']:['Renewals','License renewal · Due June 30','Office lead · 14 days left',['Open','Sent','Complete'],['Send reminder','Simulate proof received','Reset example'],'Renewal recorded. Proof of completion is on file.'];
+ return `<div class="screen"><div class="simhead">${icon(sync?'refresh':'shield')}<b>${data[0]}</b><small>Example</small></div>
+ <div class="screenbody" aria-live="polite"><div class="simrow"><span class="avatar">${icon(n===2?'check':'clock')}</span><div><b>${data[1]}</b><small>${data[2]}</small></div><strong>${data[3][n]}</strong></div>${n===2?`<p class="success">${icon('check-circle')}${data[5]}</p>`:''}</div>
+ <button class="simulate" data-act="${i}">${data[4][n]}${icon(n===2?'undo':'arrow-right')}</button></div>`;
+}
+function matchButton(i){
+ if(i===10&&state.systems.some(x=>x.name===noPMS))return '<button class="secondary" data-require-software>Add updates and choose software</button>';
+ const ids=suggestedIds(i),added=ids.every(k=>state.picks.includes(k));
+ return `<button class="secondary" data-suggestion="${i}" aria-pressed="${added}" aria-label="${added?'Remove':'Add'} ${suggested[i][0]}">${icon(added?'check':'plus')} ${added?'In your plan · Remove':'Add to plan'}</button>`;
+}
+function matchCard(i,index){
+ const [title,,desc]=suggested[i],why=pickedAnswers(state.answers).filter(r=>r[2]===i);
+ const intro=why.map(row=>`<p class="reason">“${row[1]}”</p>`).join('');
+ return `<article class="story" style="--accent:${accentFor(i)}"><div class="storycopy">
+ <p class="tiny">${index?'Also recommended':'Start here'} · ${stories[i]?.[1]||(i===10?'Software updates':'Renewals')}</p>
+ ${intro}<h2>${title}</h2><p>${desc||stories[i][3]}</p></div>
+ <div class="sim" id="sim-${i}">${scenePanel(i)}</div>
+ <div class="bundle">${matchButton(i)}<small>${suggestedIds(i).map(k=>lookup(k).title).join(' · ')}</small></div></article>`;
+}
+function guideCost(){
+ const e=estimate(state),count=state.picks.length;
+ return `<div class="wrap between"><div aria-live="polite">${count?`<small>Estimate · ${officeLabel()} · ${count} feature${count===1?'':'s'}</small><b>${money(e.rate)}/mo for ${e.months} months</b>`:'Choose a feature to see pricing'}</div><button class="primary" data-page="3" ${count?'':'disabled'}>See my plan ${icon('arrow-right')}</button></div>`;
+}
+function costNote(){
+ const n=state.picks.length;
+ if(!n)return 'Add a recommendation or browse all features to build your estimate.';
+ const assumption=!state.systems.length&&state.picks.includes('writeback')?'Updates require vendor approval. ':!state.systems.length&&state.picks.some(k=>['score','report','central','consult','referrals'].includes(k))?'Assumes you can export reports. ':'';
+ return `${n} selected feature${n===1?'':'s'} · ${assumption}Hosting and vendor fees are separate.`;
+}
+function matchView(){
+ const recs=recommendations(state.answers),sample=!pickedAnswers(state.answers).length;
+ return `<div class="matches">
+ <div class="guideTop"><button class="link" data-page="0">${icon('arrow-left')} Edit answers</button>${browse()}</div>
+ <h1 tabindex="-1">${sample?'A sample <em>starting point.</em>':`I’d start with <em>${focusAreas[recs[0]]}.</em>`}</h1>
+ <p class="lead">${sample?'You skipped all three questions. Try this example of a morning huddle.':(recs.length>1?`I’d build these ${recs.length===2?'two':'three'} tools into one app your practice owns. Remove any you don’t need. `:'I’d build this into an app your practice owns. ')}${sample?'':'Try it below with sample data.'}</p>
+ <div class="sizeRow"><div class="between"><label for="locations">How many offices?</label><div class="stepper">
+ <button data-adjust="-1" aria-label="Remove one office" ${state.offices===1?'disabled':''}>${icon('minus')}</button>
+ <input type="text" inputmode="numeric" id="locations" value="${state.offices}" maxlength="2">
+ <button data-adjust="1" aria-label="Add one office" ${state.offices===99?'disabled':''}>${icon('plus')}</button></div></div>
+ <button class="link" data-page="1" ${state.picks.length?'':'disabled'}>${icon('layers')} Refine estimate with your software ${icon('arrow-right')}</button></div>
+ <p class="fine costNote">${costNote()}</p>
+ ${recs.map(matchCard).join('')}
+ <div class="guideEnd"><b>Want to see what else is possible?</b>${browse()}</div>
+ <div class="planDock" id="matchCost">${guideCost()}</div></div>`;
+}
+function updateGuide(){
+ progress();$('#matchCost').innerHTML=guideCost();
+ $('.costNote').textContent=costNote();
+ $('.sizeRow [data-page]').disabled=!state.picks.length;
+}
+
+
 function practice(){return features()}
 function features(){
  return `<div class="showroom">
+ <button class="link guideEntry" data-page="${state.answers?6:0}">${icon('arrow-left')} ${state.answers?'Review my recommendations':'Help me choose in 3 questions'}</button>
  ${intro()}
  <div class="displayGrid">
  <aside class="guideNav"><div class="find">${icon('search')}<input type="search" aria-label="Find a feature" id="find" placeholder="Search 70 features" autocomplete="off"></div>
@@ -1480,7 +1709,7 @@ function systems(){
  <p>Pick your current tools. I’ll show which subscriptions the app could replace, and you can adjust the savings.</p>
  ${extraTools.map(([group,items],i)=>`<fieldset><legend>${group}</legend><div class="chips">${items.map((name,j)=>`<button data-tool="${i}-${j}" aria-pressed="${state.extras.includes(i+'-'+j)}">${name}</button>`).join('')}</div></fieldset>`).join('')}</details>
  </div><aside class="sticky builder"><div class="card" id="systemDetails" aria-live="polite">${connection()}</div>
- <div class="dock"><div class="compact" id="sysCount">${compact()}</div><div class="actions"><button class="secondary" data-page="0">Back</button><button class="primary" data-page="3">See my plan ${icon('arrow-right')}</button></div></div></aside></div>`;
+ <div class="dock"><div class="compact" id="sysCount">${compact()}</div><div class="actions"><button class="secondary" data-page="${state.answers?6:2}">Back</button><button class="primary" data-page="3">See my plan ${icon('arrow-right')}</button></div></div></aside></div>`;
 }
 const toolNames=()=>state.extras.map(code=>{const [i,j]=code.split('-');return extraTools[i][1][j]});
 function connections(){
@@ -1862,6 +2091,7 @@ function plan(){
  const e=estimate(state),provisional=e.caution||!state.systems.length||state.systems.some(s=>['unknown','request','browser'].includes(s.route))||!state.mail.length;
  return `<div class="heading resultHead"><p class="eyebrow">Your practice platform</p><h1 tabindex="-1">Your <em>build plan.</em></h1>
  <p class="lead">One place for your team to ${dailyValue(e.items)}. Built around ${state.offices===1?'your office':officeLabel()}.</p></div>
+ ${state.answers?`<button class="link guideEntry" data-page="6">${icon('arrow-left')} Review recommendations</button>`:''}
  <div class="quote"><div class="prices">
  <div><p>Estimated build fee</p><strong>${money(e.rate)}</strong><small>USD per month</small></div>
  <div><p>Estimated timeline</p><strong>${e.months} months</strong><small>From kickoff to handover</small></div>
@@ -1889,7 +2119,8 @@ function plan(){
  <p class="lead">A shared dashboard with office totals, role-based access, a team directory and a record of changes across ${officeLabel()}.</p>
  ${e.items.map(m=>`<article class="item"><div class="featureIcon">${icon(m.icon)}</div><div><h3>${m.title}</h3><p>${m.action}</p><p class="benefit">${contentByRole[m.id]}</p>${m.id==='ai'?`<p>${privacy}</p>`:''}</div></article>`).join('')}
  </section>
- <div><section class="setup"><div class="between"><h2>Your setup</h2><button class="link" data-page="0">Edit priorities</button></div>
+ <div><section class="setup"><div class="between"><h2>Your setup</h2><button class="link" data-page="${state.answers?6:2}">${state.answers?'Recommendations':'Edit features'}</button></div>
+ ${state.answers?`<h3>What you told me</h3>${pickedAnswers(state.answers).map(x=>`<p>“${x[1]}”</p>`).join('')||'<p>Sample starting point. All questions skipped.</p>'}`:''}
  <h3>${mailLabel()}</h3><p>${workText()}</p><div class="between"><h3>Practice software</h3><button class="link" data-page="1">Edit tools</button></div>
  ${state.systems.map(x=>`<h3>${esc(x.name)}</h3><p>${routes[x.route][1]}</p>`).join('')||`<p>${routes.unknown[1]}</p>`}
  ${state.systems.length>1?'<p>We’ll align reporting periods, office names and definitions so you can compare results across systems.</p>':''}
@@ -1904,7 +2135,7 @@ function officeChange(n){
  state.offices=Math.min(99,Math.max(1,parseInt(n,10)||1));
  $('#locations').value=state.offices;
  $('[data-adjust="-1"]').disabled=state.offices===1;$('[data-adjust="1"]').disabled=state.offices===99;
- updateSystem();
+ if(page===6)updateGuide();else updateSystem();
 }
 document.addEventListener('keydown',e=>{
  if(e.key==='Enter'&&e.target.matches('[data-code]')){e.preventDefault();e.target.closest('.promo').querySelector('[data-apply]').click()}
@@ -1947,6 +2178,26 @@ document.addEventListener('input',e=>{
 document.addEventListener('click',async e=>{
  const b=e.target.closest('button');if(!b||b.disabled)return;
  const d=b.dataset;
+ if('response'in d){
+  const n=guidePages.indexOf(page);
+  answers[n]=d.response;
+  history.replaceState({...history.state,answers},'',location.href);
+  if(n<2){go(guidePages[n+1]);return}
+  applyAnswers(answers);
+  go(6);return;
+ }
+ if('requireSoftware'in d){
+  state.systems=[];state.picks.push('writeback');refreshGoals();go(1);return;
+ }
+ if('suggestion'in d){
+  const i=+d.suggestion,ids=suggestedIds(i),remove=ids.every(id=>state.picks.includes(id));
+  if(!remove&&i===10&&state.systems.some(x=>x.name===noPMS)){say('Choose practice software in Your tools to enable updates.');return}
+  const other=recommendations(state.answers).filter(j=>j!==i).filter(j=>suggestedIds(j).every(id=>state.picks.includes(id))).flatMap(suggestedIds);
+  state.picks=remove?state.picks.filter(id=>!ids.includes(id)||other.includes(id)):[...new Set([...state.picks,...ids])];
+  refreshGoals();updateGuide();
+  document.querySelectorAll('[data-suggestion]').forEach(x=>x.outerHTML=matchButton(+x.dataset.suggestion));
+  $('[data-suggestion="'+i+'"]').focus({preventScroll:true});return;
+ }
  if('apply'in d||'unapply'in d){await setDiscount(b,'unapply'in d);return}
  if('page' in d){
   const code=$('#main [data-code]');
@@ -1978,10 +2229,10 @@ document.addEventListener('click',async e=>{
  if('jump'in d)jump(+d.jump);
  if('act'in d){
   const i=+d.act;stages[i]=(stages[i]+1)%3;const target=$('#sim-'+i);
-  target.innerHTML=scenePanel(i);$('.homeContent').innerHTML=homePanel();target.querySelector('button').focus({preventScroll:true});
+  target.innerHTML=scenePanel(i);if($('.homeContent'))$('.homeContent').innerHTML=homePanel();target.querySelector('button').focus({preventScroll:true});
  }
  if('backflow'in d){
-   state.picks=state.picks.includes('writeback')?state.picks.filter(k=>k!=='writeback'):[...state.picks,'writeback'];if(!state.picks.length){go(2);return}
+   state.picks=state.picks.includes('writeback')?state.picks.filter(k=>k!=='writeback'):[...state.picks,'writeback'];if(!state.picks.length){go(state.answers?6:2);return}
    updateSystem();$('[data-backflow]').focus({preventScroll:true});
  }
  if(d.pms){
@@ -2020,7 +2271,7 @@ document.addEventListener('click',async e=>{
   if(!removing&&ids.includes('writeback')&&state.systems.some(x=>x.name===noPMS)){say('Choose a PMS in Your tools to enable updates.');return}
   if($('#directory').open)$('#directory').close();
   state.picks=removing?state.picks.filter(id=>!ids.includes(id)):[...new Set([...state.picks,...ids])];
-  state.goals=priorities.filter(p=>p[3].every(id=>state.picks.includes(id))).map(p=>p[0]);
+  refreshGoals();
   if(mine){if(!state.picks.length)mine=false;refreshCatalog()}else updatePicks();
  }
  if('compare'in d){$('.seatPicker h3').focus({preventScroll:true});$('.seatPicker').scrollIntoView({block:'start'});return}
@@ -2037,7 +2288,7 @@ document.addEventListener('click',async e=>{
   catch{$('#fallback').hidden=false;$('#shareurl').value=planURL();$('#shareurl').select()}
  }
  if('print'in d){$('.breakdown').open=true;$('.math').open=true;$('.yearDetails').open=true;window.print()}
- if('reset'in d){roi=blankROI();try{sessionStorage.removeItem('plannerOffer')}catch{}featureReturn=0;sentPlan='';stages.fill(0);viewer=0;fromHome=-1;activeArea=0;followUp=false;question=2;state=empty();$('#inquiry').reset();go(0)}
+ if('reset'in d){roi=blankROI();try{sessionStorage.removeItem('plannerOffer')}catch{}featureReturn=0;sentPlan='';stages.fill(0);viewer=0;fromHome=-1;activeArea=0;followUp=false;question=2;state=empty();state.offices=1;$('#inquiry').reset();go(0)}
  if('contact'in d){
   const code=$('#main [data-code]');
   if(code&&code.value.trim()){await setDiscount($('#main [data-apply]'));if(!state.referred){code.scrollIntoView({block:'center'});return}}
@@ -2064,7 +2315,8 @@ function leadMessage(data){
  const price=estimate(state);
  return [
   'Practice — '+(data.get('practice').trim()||'Not provided')+' · '+officeLabel(),
-  'Priorities — '+(priorities.filter(([id])=>state.goals.includes(id)).map(p=>p[1]).join(' / ')||'Picked features directly'),
+  ...(state.answers?['Practice guide',...state.answers.map((key,n)=>['Recurring question','Software frustration','Team reminder'][n]+' — '+(findChoice(key,n)?.[1]||'Skipped'))]:[]),
+  'Priorities — '+(priorities.filter(([id])=>state.goals.includes(id)).map(p=>p[1]).join(' / ')||(state.answers?'See answers above':'Picked features directly')),
   'Email — '+mailLabel(),
   'Practice software and data access',
   ...(state.systems.length?state.systems.map(x=>x.name+' — '+routes[x.route][0]):['To confirm']),
@@ -2105,8 +2357,13 @@ $('#inquiry').addEventListener('submit',async e=>{
 function restore(){
  if($('#contact').open)$('#contact').close();
  const valid=readPlan();featureReturn=history.state?.from||0;
- if(!valid&&['#systems','#features'].includes(location.hash))try{readPlan(sessionStorage.getItem('practiceDraft')||'',true)}catch{}
- page=valid?3:location.hash==='#features'&&allowed(2)?2:location.hash==='#systems'&&allowed(1)?1:0;
+ const route=paths.indexOf(location.hash);
+ if(!valid&&(route>0||history.state?.answers))try{readPlan(sessionStorage.getItem('practiceDraft')||'',true)}catch{}
+ page=valid?3:route>=0&&route!==3&&allowed(route)?route:0;
+ if(!page&&!history.state?.answers){state=empty();state.offices=1}
+ const draft=history.state?.answers;
+ answers=guidePages.includes(page)&&Array.isArray(draft)&&draft.length<=3&&draft.every((k,n)=>k==='skip'||findChoice(k,n))?draft.slice():state.answers?.slice()||[];
+ if(guidePages.indexOf(page)>answers.length){page=0;state=empty();state.offices=1;answers=[]}
  if(location.hash&&!page){if(location.hash.startsWith('#plan'))say('This plan link is incomplete. Please make a new plan.');history.replaceState({},'',location.pathname)}
  mine=false;query='';render();
 }
