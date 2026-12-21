@@ -1,0 +1,1044 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#060911">
+<title>Design your practice platform | Cory Lawing</title>
+<meta name="description" content="Pick the workflows your offices need and get a custom build plan, timeline and monthly estimate from Cory Lawing.">
+<link rel="canonical" href="https://corylawing.github.io/cory-lawing/practice/">
+<meta property="og:title" content="Design your practice platform | Cory Lawing">
+<meta property="og:description" content="Choose your tools and automations. See what I’ll build for your practice, a timeline and a monthly estimate.">
+<meta property="og:image" content="https://corylawing.github.io/cory-lawing/assets/img/og.png?v=7">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><rect width='64' height='64' rx='14' fill='%23080D1A'/><polygon points='32,13 46.72,21.5 46.72,38.5 32,47 17.28,38.5 17.28,21.5' fill='none' stroke='%236C9EFF' stroke-width='2.2' stroke-linejoin='round'/><g fill='%236C9EFF'><circle cx='32' cy='13' r='2'/><circle cx='46.72' cy='21.5' r='2'/><circle cx='46.72' cy='38.5' r='2'/><circle cx='32' cy='47' r='2'/><circle cx='17.28' cy='38.5' r='2'/><circle cx='17.28' cy='21.5' r='2'/></g><text x='32' y='35.5' text-anchor='middle' font-family='Arial,Helvetica,sans-serif' font-weight='700' font-size='14' fill='%236C9EFF'>CL</text></svg>" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@1&family=Geist:wght@400;500;600;700;800&family=Geist+Mono:wght@400;500;600&display=swap" />
+
+<style>
+:root{color-scheme:dark;--bg:#060911;--white:#f6f8ff;--muted:#acb9d1;--blue:#8ebeff;--line:#ffffff22;--mono:'Geist Mono',monospace;--bluebg:#10254a;--green:#73e4c4}
+*{box-sizing:border-box}
+[hidden],.sr,.printOnly,.compact{display:none!important}
+body{margin:0;background:radial-gradient(ellipse at 79% 300px,#0d234555,transparent 58%),var(--bg);color:var(--white);font:400 1rem/1.53 Geist,Arial,sans-serif;min-height:100vh;-webkit-font-smoothing:antialiased}
+button,a,input,select,textarea{font:inherit;color:inherit}
+button,a,summary,select{cursor:pointer;touch-action:manipulation}
+button,a{background:none;border:0;text-decoration:none;padding:0;transition:background .18s,border-color .18s,color .18s;letter-spacing:-.015em}
+button:disabled{cursor:default;opacity:.5}
+:focus-visible{outline:3px solid #96ceff;outline-offset:3px}
+h1:focus{outline:none}
+.i{display:inline-block;width:1.26em;height:1.26em;flex:none;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round;vertical-align:middle}
+h1,h2,h3,p,fieldset{margin:0}
+h1,h2,h3,b,strong,legend,label{font-weight:550}
+h1,h2,h3{letter-spacing:-.05em;line-height:1.1}
+h1{font-size:clamp(2.6rem,4.7vw,4.65rem);letter-spacing:-.063em}
+h2{font-size:clamp(1.62rem,2.1vw,2rem)}
+h3{font-size:1.15rem;letter-spacing:-.026em}
+p,.muted,small{color:var(--muted)}
+em{font:italic 400 1.16em/1.04 'Instrument Serif',Georgia,serif;letter-spacing:-.032em;color:#84bbff;background:linear-gradient(110deg,#568eff,#9dd8ff);background-clip:text;-webkit-background-clip:text;-webkit-text-fill-color:transparent;padding-right:.09em}
+.wrap{width:min(88%,1210px);margin:auto}
+header{background:#060911db;border-bottom:1px solid var(--line)}
+.bar,.between,.actions,.stepper,.tools,.primary,.secondary,.call,.brand,nav,nav button,.sampleHead strong,.sampleHead span,.sampleTabs,.meter,.exampleTitle,.run,.planTools,.picklist button,summary,.box,.featureIcon,.square,.ring,.ring b{display:flex;align-items:center}
+.bar,.between,.meter{justify-content:space-between;gap:14px}
+.bar{min-height:84px}
+.brand{font-size:1.3rem;letter-spacing:-.05em;gap:9px;font-weight:650;white-space:nowrap}
+.brand svg{width:36px}
+nav{gap:clamp(18px,2.5vw,36px)}
+nav button{gap:9px;font-size:.92rem;color:var(--muted);font-weight:500;min-height:44px}
+nav button:disabled{opacity:.74}
+nav button span,.box,.featureIcon,.square{display:grid;place-items:center}
+nav button span{width:25px;height:25px;border:1px solid #ffffff42;border-radius:50%;font-size:.8rem}
+nav [aria-current]{color:white}
+nav [aria-current] span{background:#376df5;border-color:#6298ff;box-shadow:0 0 16px #2b79ff60}
+nav button.complete span{background:#12294b;color:#8ab9ff;border-color:#3262ad}
+.primary,.secondary,.call,.tools button,.stepper,.select select,input,textarea,.square{border:1px solid #ffffff37;border-radius:12px;background:#ffffff04}
+.primary,.secondary,.call,.tools button{justify-content:center;gap:10px;font-weight:540;min-height:50px;padding:0 20px;line-height:1.2}
+.call{font-size:.93rem;min-height:43px}
+.actions,.planTools{gap:14px;flex-wrap:wrap}
+.primary{border-color:#538eff;background:linear-gradient(160deg,#377bff,#2257e2);box-shadow:0 10px 24px #0e4bde33,inset 0 1px 1px #ffffff38}
+.primary:not(:disabled):hover{background:#3e7dff}
+.primary:disabled{background:#243c65;border-color:#39588b;color:#b8cdea;opacity:1;box-shadow:none}
+.secondary:hover:not(:disabled),.tools button:hover,.call:hover,.stepper button:not(:disabled):hover,.square:hover{background:#ffffff0d;border-color:#ffffff69}
+.link,.run{color:var(--blue);font-weight:520;min-height:40px}
+.link:hover,.run:hover{color:white}
+main{padding:clamp(44px,5vw,82px) 0 90px}
+.eyebrow,.tiny,.roadmap article>span,.scenario span{font:500 .79rem/1.45 var(--mono);letter-spacing:.105em;text-transform:uppercase;color:var(--blue)}
+.eyebrow{display:flex;align-items:center;gap:12px;margin-bottom:18px}
+.eyebrow:before{content:'';height:2px;width:32px;background:#548fff}
+.lead{font-size:clamp(1.05rem,1.3vw,1.22rem);letter-spacing:-.015em;max-width:740px;margin-top:18px;text-wrap:pretty;color:#bbc8dd}
+.intro,.columns,.report{display:grid;grid-template-columns:minmax(0,1.08fr) minmax(0,.92fr);align-items:center;gap:8%}
+.intro h1 em{display:block}
+.intro h1{font-size:clamp(3.1rem,5.25vw,5.25rem);line-height:1.02}
+.intro .lead{max-width:530px}
+.offices{border-block:1px solid var(--line);margin:28px 0 24px;padding:17px 0}
+.stepper{height:46px;overflow:hidden}
+.stepper button{width:44px;height:100%;color:#96caff}
+.stepper input{width:48px;outline-offset:-3px;border:0;text-align:center;padding:0;height:100%;border-radius:0;font-size:1.15rem;font-weight:600;background:none;font-variant-numeric:tabular-nums}
+fieldset{padding:0;border:none;min-width:0}
+legend,label{font-size:1.1rem;letter-spacing:-.02em;padding:0}
+legend{margin-bottom:13px}
+.tools{flex-wrap:wrap;gap:10px}
+.tools button{min-height:46px;display:flex;padding:0 14px;font-size:.95rem;background:#111827}
+.tools .i{color:#9dbbe7}
+.ms,.google{width:18px;height:18px;display:inline-block;flex:none}
+.ms{background:linear-gradient(#fb6541 0 0) top left,linear-gradient(#77bb24 0 0) top right,linear-gradient(#2497ed 0 0) bottom left,linear-gradient(#fac10a 0 0) bottom right;background-size:47% 47%;background-repeat:no-repeat}
+.google{font:800 21px/.92 Arial;color:#88b9ff;background:conic-gradient(from -45deg,#fe736b 25%,#639efa 25% 50%,#44cc85 50% 70%,#ffc64c 70% 91%,#fe736b 91%);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
+.tools [aria-pressed=true],.option[aria-pressed=true],#tabs [aria-pressed=true]{border-color:#588fff;background:#132b52;color:white;box-shadow:inset 0 0 0 1px #80abff33}
+.explain{font-size:.95rem;margin:14px 0 18px;min-height:3em}
+.stage{position:relative;isolation:isolate}
+.stage:before{content:'';position:absolute;inset:-9% -8%;background:radial-gradient(ellipse,#245fde66,transparent 70%),radial-gradient(#7eafff63 1px,transparent 1px) 0 0 / 19px 19px;mask-image:radial-gradient(ellipse,#000 45%,transparent 73%);z-index:-1}
+.mock,.card,.quote,dialog{border:1px solid #7197d943;background:radial-gradient(ellipse at 100% -30%,#1c417c,transparent 60%),#0b1425;border-radius:24px;box-shadow:0 24px 70px #0003}
+.mock{background:linear-gradient(145deg,#172e55,#0c192e 55%,#0a1426);border-color:#6e9de67d;box-shadow:0 30px 95px #124baf30,inset 0 1px 0 #ffffff17}
+.sampleHead,.mockbody{padding:22px clamp(22px,2.45vw,36px)}
+.sampleHead{border-bottom:1px solid var(--line);padding-block:19px}
+.sampleHead strong,.sampleHead span{gap:9px}
+.sampleHead strong .i,.exampleTitle .i,.featureIcon{color:#88bbff}
+.sampleHead span,.meter,.demoNote,.fine{font-size:.91rem;color:var(--muted)}
+.mockbody{padding-block:30px}
+.mock h2{margin-top:5px;font-size:clamp(1.9rem,2.9vw,2.7rem)}
+.ring,.ring b{justify-content:center;aspect-ratio:1;border-radius:50%}
+.ring{width:83px;background:conic-gradient(#63dcce,#639bff var(--pct),#28416c var(--pct));box-shadow:0 0 30px #52a4fc20}
+.ring b{width:84%;font-size:1.17rem;letter-spacing:-.05em;background:#10203a}
+.meter{margin:22px 0 26px;padding-bottom:18px;border-bottom:1px solid var(--line)}
+.meter strong{color:#e0eaff}
+.sampleTabs{justify-content:space-between;gap:6px}
+.sampleTabs button{color:var(--muted);font-size:.895rem;padding:10px 0;border-bottom:2px solid transparent}
+.sampleTabs button .i{margin-right:6px;width:17px}
+.sampleTabs [aria-pressed=true]{border-color:#639aff;color:white}
+.example{background:#070e1f9c;border:1px solid var(--line);border-radius:15px;margin-top:18px;padding:20px}
+.exampleTitle{gap:10px;font-size:1.05rem}
+.example p{margin:10px 0;min-height:4.6em}
+.run{border-radius:9px;background:#193565;padding:0 16px;color:#d4e5ff;font-size:.93rem}
+.run:hover{background:#244782}
+.demoNote{text-align:center;margin:20px 0 0}
+.heading{margin-bottom:38px}
+.columns,.report{align-items:start;grid-template-columns:minmax(0,1.32fr) minmax(0,.88fr);gap:7%}
+.select{position:relative;margin:12px 0 28px}
+.select select,input,textarea{width:100%;padding:14px 16px;background:#0d1627;appearance:none;font-size:1rem}
+.select .i{position:absolute;right:17px;top:17px;pointer-events:none}
+.option{width:100%;display:flex;gap:14px;text-align:left;border:1px solid var(--line);border-radius:14px;padding:16px;margin-bottom:10px;background:#0b1220}
+.option small{font-size:.93rem;display:block;margin-top:3px}
+.option:hover,.feature:hover{border-color:#638bd2}
+.radio{flex:none;width:20px;height:20px;border:1px solid #6c7f9e;border-radius:50%;margin-top:2px}
+.option[aria-pressed=true] .radio{border:5px solid #4a87ff;background:white}
+.sticky{position:sticky;top:24px}
+.card{padding:clamp(21px,2.35vw,36px)}
+.card h2{margin:10px 0}
+.card .detail{display:flex;align-items:flex-start;gap:14px;margin:20px 0;border-top:1px solid var(--line);padding-top:20px}
+.card .detail>span,.detail>.i{margin-top:3px;color:var(--blue)}
+.detail p{margin-top:6px}
+.note{padding:15px;background:#132949;border-radius:12px;color:#c7dfff;margin:15px 0}
+.sticky .actions{margin-top:20px}
+.sticky .primary{flex:1}
+
+.suggest{background:linear-gradient(120deg,#10264b,#0d172b);border-radius:16px;border:1px solid #547bb359;padding:18px 22px}
+.suggest p{margin-top:4px;font-size:.95rem}
+.suggest button{flex:none;font-size:.94rem;padding:0 14px;min-height:44px}
+#tabs{display:flex;flex-wrap:wrap;gap:7px;margin:24px 0}
+#tabs button{padding:9px 13px;border:1px solid var(--line);border-radius:99px;color:#c7d1e4;font-size:.91rem}
+.choiceGroup>h2{font-size:1.55rem;margin:32px 0 16px}
+.feature{background:#0b1220;border:1px solid var(--line);border-radius:16px;margin:12px 0;overflow:hidden}
+.feature:has([aria-pressed=true]){background:linear-gradient(110deg,#10274d,#0c192e);border-color:#497bd5}
+.feature>button{display:grid;grid-template-columns:auto 1fr auto;align-items:start;gap:14px;text-align:left;width:100%;padding:20px 20px 4px;outline-offset:-4px}
+.featureIcon,.square{width:39px;height:39px;background:#1a3055;border-radius:11px;flex:none}
+.feature b{font-size:1.1rem;letter-spacing:-.025em}
+.value{display:block;color:#b9c9e2;margin-top:4px}
+.box{width:24px;height:24px;border-radius:7px;border:1px solid #71829f;margin-top:2px;color:transparent}
+.box .i{stroke-width:2.4}
+[aria-pressed=true] .box{color:#fff;background:#3978ff;border-color:#639bff}
+summary{list-style:none;min-height:40px;font-size:.93rem;gap:7px;color:var(--blue);font-weight:500;cursor:pointer;width:fit-content}
+summary::-webkit-details-marker{display:none}
+summary .i{height:16px}
+[open]>summary .i{transform:rotate(180deg)}
+.feature details{padding:0 20px 10px 73px}
+.feature details>p{color:#e1ebff;margin:8px 0 16px}
+.scenario{border:1px solid var(--line);background:#060d1ace;border-radius:13px;padding:16px 18px;margin-bottom:10px}
+.scenario>div+div{margin-top:12px}
+.scenario span{color:var(--green)}
+.picklist{margin:18px 0;border-block:1px solid var(--line);padding-block:12px;max-height:34vh;overflow:auto}
+.picklist button{gap:10px;width:100%;text-align:left;min-height:41px;font-size:.95rem;padding:5px 0}
+.picklist .i{color:var(--blue);width:18px}
+.picklist .i:last-child{margin-left:auto;color:var(--muted)}
+.picklist button:hover .i:last-child{color:#ffb4bc}
+.duration{padding-top:18px;margin-top:17px;border-top:1px solid var(--line)}
+.duration b{color:var(--green)}
+.quote{padding:clamp(22px,3.3vw,48px)}
+.prices{display:grid;grid-template-columns:repeat(3,1fr)}
+.prices>div+div{padding-left:12%;border-left:1px solid var(--line)}
+.prices strong{display:block;font-size:clamp(2rem,4vw,3.6rem);letter-spacing:-.06em;line-height:1.12;margin:7px 0}
+.prices small{font-size:.92rem}
+.prices>div:first-child strong{color:#89bdff}
+.own,.item{display:flex;align-items:flex-start;gap:16px;border-top:1px solid var(--line);padding-top:24px;margin-top:24px}
+.own .i{color:var(--green);font-size:1.3rem}
+.own b{color:var(--green);font-size:1.14rem}
+.own p,.report p{margin-top:7px}
+.breakdown{border-top:1px solid var(--line);margin-top:22px;padding-top:10px}
+.bill{margin-bottom:14px}
+.bill>div{display:flex;gap:15px;justify-content:space-between;font-size:.96rem;padding:5px 0;color:#d9e3f5}
+.bill b{white-space:nowrap}
+.planTools{margin:22px 0 50px}
+.report{grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr)}
+.setup{padding:24px;border-radius:16px;background:#0d1729;border:1px solid var(--line)}
+.setup h3,.setup .between+h3{margin-top:16px}
+.setup .between .link{flex:none}
+.setup p+.between{margin-top:12px}
+.setup .between h3{margin:0}
+.benefit{color:#9fc6ff}
+.roadmap{margin-top:36px}
+.roadmap h2{margin-bottom:26px}
+.roadmap article{padding:0 0 25px 24px;position:relative;border-left:1px solid #315692}
+.roadmap article:last-child{border-color:transparent}
+.roadmap article:before{content:'';position:absolute;top:7px;left:-5px;width:9px;height:9px;background:#649cff;border-radius:50%;box-shadow:0 0 14px #307fff}
+.roadmap h3{margin-top:7px}
+.finish{border-top:1px solid var(--line);margin-top:50px;padding-top:44px;text-align:center}
+.finish p{margin:14px auto 24px;max-width:530px}
+.finish .actions{justify-content:center}
+#status:not(:empty){position:fixed;bottom:22px;left:50%;transform:translateX(-50%);z-index:6;border:1px solid #628ada;background:#102954;box-shadow:0 10px 45px #06081177;padding:14px 20px;width:max-content;max-width:90%;border-radius:14px;pointer-events:none}
+dialog{color:var(--white);width:min(92%,500px);padding:26px}
+dialog::backdrop{background:#02040bbb;backdrop-filter:blur(8px)}
+dialog p{margin:15px 0}
+dialog label{display:block;font-size:1rem;margin-top:15px}
+dialog input,dialog textarea{display:block;margin-top:5px;font-weight:400;padding:10px 14px;resize:vertical}
+dialog .primary{width:100%}#sent:empty{margin:0}
+@media(min-width:901px) and (max-width:1100px){
+.wrap{width:91%}.intro,.columns,.report{gap:5%}.sampleTabs .i{display:none}.tools button{padding:0 11px}.bar{min-height:75px}nav{gap:14px}nav button{font-size:.88rem;gap:7px}
+}
+@media(max-width:900px){
+.wrap{width:90%}.bar{flex-wrap:wrap;padding-top:16px;gap:10px}.brand{font-size:1.13rem;gap:6px}.brand svg{width:31px}.call{min-height:40px;padding:0 14px}
+nav{width:100%;order:3;justify-content:space-between;gap:4px}nav button{min-height:50px;justify-content:center;flex:1;border-bottom:2px solid transparent}nav [aria-current]{border-color:#639aff}nav button.complete{border-color:#31548d}
+.intro,.columns,.report{grid-template-columns:100%;gap:30px}
+.wrap:not(.bar){max-width:650px}
+.intro h1 em{display:inline}
+.stage{margin:22px auto 0;width:min(100%,510px)}
+.sticky{position:static}
+.builder{display:contents}
+.picker{padding-bottom:85px}
+.dock{display:flex;position:fixed;z-index:3;inset:auto 0 0;padding:12px 5% calc(12px + env(safe-area-inset-bottom));background:#0b1224f7;border-top:1px solid #375683;align-items:center;justify-content:space-between;gap:8px;box-shadow:0 -8px 25px #0003}
+.compact{display:block!important;font-size:.93rem;color:#c4d5ef}
+.dock .actions{margin:0;gap:8px}.dock .primary,.dock .secondary{padding:0 13px;font-size:.94rem}
+.builder .card{grid-row:2}.picklist{max-height:none}
+.planTools{gap:10px}.planTools button{font-size:.93rem;padding:0 14px}
+.roadmap{margin-left:7px}
+main{padding:36px 0 60px}
+#status:not(:empty){bottom:100px}
+}
+@media(max-width:600px){
+nav button{font-size:.84rem;text-align:center;white-space:nowrap;gap:5px}nav button span{display:none}
+.eyebrow{font-size:.715rem;letter-spacing:.075em;margin-bottom:14px;gap:8px}.eyebrow:before{width:21px}
+.intro h1,h1{font-size:clamp(2.4rem,10.6vw,3.3rem)}
+.intro h1 em{display:block;font-size:1.14em}
+.lead{font-size:1rem;line-height:1.52;margin-top:14px}
+.offices{margin:21px 0;padding:13px 0}
+legend,label{font-size:1.02rem}
+.tools{gap:8px;display:grid;grid-template-columns:repeat(6,1fr)}
+.tools button{font-size:.9rem;grid-column:span 2;gap:6px;padding:0 6px}
+.tools button:nth-child(-n+2){grid-column:span 3}
+.tools button:nth-child(n+3) .i{display:none}
+.explain{margin:12px 0;font-size:.91rem}
+.intro .primary{width:100%}
+.stage{margin-top:0}.stage:before{inset:-15px}
+.sampleHead,.mockbody{padding:17px}
+.mock,.card,.quote{border-radius:18px}
+.sampleHead{font-size:.95rem}.sampleHead span{font-size:.85rem}
+.ring{width:67px}.ring b{font-size:1rem}.sampleTabs button{font-size:.85rem}.sampleTabs .i{display:none}
+.example{padding:16px}.heading{margin-bottom:28px}
+.suggest{align-items:flex-start;flex-direction:column;padding:17px}
+.suggest button{width:100%}
+#tabs{gap:6px}#tabs button{font-size:.875rem;padding:9px 11px}
+.feature>button{gap:10px;padding:16px 14px 2px;grid-template-columns:1fr auto}
+.featureIcon{width:32px;height:32px;border-radius:8px}.feature>button .featureIcon{display:none}
+.feature details{padding:0 14px 10px}.feature .value{font-size:1rem}
+.feature b{font-size:1.06rem}
+.compact{font-size:.85rem;max-width:125px;line-height:1.35}
+.dock .actions{flex-wrap:nowrap}
+.prices{display:block}.prices>div{display:grid;grid-template-columns:1fr auto;align-items:center;gap:0 6px}.prices>div+div{border:0;border-top:1px solid var(--line);padding:16px 0 0;margin-top:16px}
+.prices p{font-size:.9rem}.prices strong{grid-row:1/3;grid-column:2;font-size:1.67rem}.prices small{font-size:.81rem}
+.own{gap:10px}.own b{font-size:1.04rem}.own p{font-size:.96rem}
+.quote{padding:18px}
+.planTools{display:grid;grid-template-columns:1fr 1fr;margin:18px 0 34px}.planTools button{padding:0 5px;font-size:.87rem}.planTools button:first-child,.planTools button:last-child{grid-column:1/-1}
+.finish .actions{flex-direction:column}
+.finish .actions>*{width:100%}
+}
+@media(max-width:375px){
+.stepper button{width:36px}.stepper input{width:34px}.tools button{font-size:.84rem}.tools .ms,.tools .google{display:none}
+.dock .actions>*{padding:0 9px;font-size:.85rem}.prices strong{font-size:1.4rem}.prices p{font-size:.84rem}.prices small{font-size:.72rem}
+}
+@media(prefers-reduced-motion:no-preference){@keyframes show{from{opacity:0;transform:translateY(7px)}to{opacity:1;transform:none}}.intro,.heading,.example,.feature[open],.scenario{animation:show .28s both}}
+@media print{
+:root{color-scheme:light}body,.setup,.quote,.card,.bar{color:black!important;background:white!important;box-shadow:none;border-color:#bbb}
+.bar{min-height:auto}body{font-size:10pt}p,.lead,.own b,.prices strong,.prices>div:first-child strong,small,.benefit,.tiny,.eyebrow,.roadmap article>span,.bill>div,em{color:#152645!important;-webkit-text-fill-color:#152645}
+nav,.call,button,.finish,.planTools,#fallback,#status,dialog{display:none!important}.printOnly{display:block!important}
+.wrap,.wrap:not(.bar){width:100%;max-width:none}main{padding:16px 0}h1{font-size:25pt}h2{font-size:16pt}h3{font-size:12pt}.heading{margin-bottom:12px}.quote{padding:16px}
+.prices{display:flex;justify-content:space-between}.prices>div,.prices>div+div{display:block;padding:0;border:0;margin:0}.prices strong{font-size:18pt}
+.report{display:block}.report section{margin:18px 0}.item,.roadmap article,.setup,.quote{break-inside:avoid}
+.item{padding:6px 0;margin:12px 0}.featureIcon{display:none}.roadmap article{padding-bottom:10px}.lead,.fine,.bill>div{font-size:10pt}
+}
+.tools button{align-items:center}
+@media(min-width:601px){
+.tools{display:grid;grid-template-columns:repeat(6,1fr)}
+.tools button{grid-column:span 2}
+.tools button:nth-child(-n+2){grid-column:span 3}
+}
+@media(max-height:800px) and (min-width:901px){
+.picklist{max-height:calc(100dvh - 465px);min-height:110px}
+.card{padding:21px}
+}
+@media(max-width:350px){
+.sampleTabs button{font-size:.77rem}
+}
+.goals{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:22px}
+.goals button,.custom{display:flex;align-items:center;text-align:left;background:#0d1627;border:1px solid #ffffff27;border-radius:13px;font-size:1rem;font-weight:500;line-height:1.28;padding:14px;gap:12px}
+.goals button>.i{color:#8fbbff}.goals .box,.custom .box{margin:0 0 0 auto;flex:none;width:21px;height:21px}
+.goals button[aria-pressed=true],.custom[aria-pressed=true],.chips [aria-pressed=true]{background:#132d54;border-color:#629dfb;color:#fff}
+.goals button:hover,.chips button:hover,.custom:hover{border-color:#75abff}
+#suggestions,.aiDemo .between span{font-size:.91rem;color:var(--muted)}
+.intro h1{font-size:clamp(2.5rem,4.35vw,4.35rem)}
+.intro h1 em{display:block}
+.intro .offices{margin:22px 0;padding:13px 0}
+.intro .sampleTabs button .i{display:none}
+.intro .mock h2{font-size:clamp(1.7rem,2.4vw,2.4rem)}
+.sampleTabs button{min-height:44px}
+.prices{grid-template-columns:1fr 1fr}
+.terms{margin-top:14px}
+.other{border-top:1px solid var(--line);padding-top:10px}
+.other summary{min-height:48px;font-size:1rem}.other summary span{color:var(--muted)}
+.other[open]>summary .i{transform:rotate(45deg)}
+.other fieldset{margin-top:18px}
+.chips{display:flex;gap:8px;flex-wrap:wrap}
+.chips button{border:1px solid #ffffff33;border-radius:10px;color:#c6d6f1;background:#0d1627;padding:9px 13px;font-size:.94rem;min-height:43px}
+.select select{padding-right:40px;text-overflow:ellipsis}
+.find{position:relative}
+.find .i{position:absolute;top:17px;left:15px;color:var(--blue)}
+.find input{padding-left:46px}
+.find input::placeholder{color:var(--muted)}
+.filter{margin:10px 0 15px}
+.filter button{font-size:.95rem}
+.suggest{margin-bottom:20px}
+.group{margin:10px 0;border-radius:15px;background:#0c1525;border:1px solid #ffffff24}
+.group>summary{padding:16px 18px;font-size:1.1rem;width:100%;gap:15px;color:#f4f7ff;line-height:1.3}
+.group>summary .i{height:1.2em}
+.group>summary>.i{margin-left:auto;color:var(--blue)}
+.group>summary small{display:block;color:var(--muted);font-size:.88rem;margin-top:3px}
+.group>summary small.has{color:var(--green)}
+.group[open]{background:#0b1528;border-color:#527ac4}
+.group[open]>summary .featureIcon .i{transform:none}
+.group .feature{margin:0 12px 12px;border-radius:12px;scroll-margin-top:16px}
+.group .feature>button{grid-template-columns:1fr auto}
+.group .feature details{padding-left:20px}
+.custom{width:100%;padding:20px;gap:22px}
+.custom small{display:block;margin-top:6px;line-height:1.5;font-size:.95rem}
+.aiDemo{margin:12px 18px 16px;padding:15px;background:#060e1f;border-radius:13px}
+.aiDemo .chips{margin-top:12px;gap:6px}
+.aiDemo .chips button{font-size:.9rem;min-height:40px;padding:7px 10px}
+.askResult{padding:16px 0 12px}
+.askResult p{margin:7px 0 12px;color:#bbd4ff}
+.askResult small{color:var(--green);font-size:.9rem}
+.askResult .i{margin-right:5px}
+.group .feature .aiDemo details{padding:0;border-top:1px solid var(--line)}
+.aiDemo details[open] summary .i:first-child{transform:none}
+@media(min-width:901px) and (max-width:1120px){
+.goals button{font-size:.95rem;gap:8px;padding:12px}
+.goals button>.i{display:none}.sampleTabs button{font-size:.85rem}
+}
+@media(max-width:600px){
+.intro h1{font-size:10vw}.intro .lead{font-size:1rem}
+.goals{grid-template-columns:1fr;gap:7px;margin-bottom:15px}
+.goals button{font-size:.965rem;min-height:48px;padding:10px 12px;gap:10px}
+.intro .offices{margin:15px 0;padding:10px 0}
+.intro .actions{gap:7px;justify-content:center}
+.intro .primary{order:2}
+.sampleTabs{gap:5px;flex-wrap:wrap}.sampleTabs button{font-size:.86rem;flex:1 0 27%}
+.group>summary{font-size:1rem;padding:13px;gap:10px}
+.group .feature{margin:0 7px 8px}
+.group .feature details{padding-left:14px}
+.group .feature .aiDemo{margin:10px;padding:12px}
+.filter button{font-size:.88rem}
+.intro .mock h2{font-size:1.52rem}
+.select{margin:8px 0 18px}
+.intro .actions{position:sticky;bottom:0;padding:8px 0 calc(10px + env(safe-area-inset-bottom));background:#060911fa;box-shadow:0 -10px 16px #060911bf;z-index:2}
+}
+@media print{.prices{display:flex}.report section{overflow:visible}.terms{color:black!important}}
+#preview{width:100%;margin-top:12px;justify-content:center;min-height:36px}
+#sent a{text-decoration:underline;color:#a2c9ff}
+.reply{border-top:1px solid var(--line);margin-top:16px;padding-top:16px}
+.askResult .run{display:block;text-align:left;margin-top:12px;white-space:normal}
+.received{color:var(--green);grid-column:1/-1}
+@media(max-width:600px){html{scroll-padding-bottom:105px}dialog{padding:18px}dialog p,dialog label{margin:8px 0}.goals button{scroll-margin-bottom:8px}}
+
+</style>
+</head>
+<body>
+<header><div class="wrap bar">
+<a class="brand" href="../" aria-label="Cory Lawing home"><svg width="40" height="40" viewBox="0 0 42 38" aria-hidden="true"><path fill="#528aff" d="M27 3H15L2 17v11l7 7h10l4-7H12l-3-3v-5l10-10h4z"/><path fill="#a8d7ff" d="M29 3h8L24 25h-8z"/><path fill="#528aff" d="M28 28h13l-4 7H24z"/></svg>Cory Lawing</a>
+<nav aria-label="Build progress" id="progress"></nav>
+<a class="call" href="https://calendly.com/corylawing/free-discovery-call-with-cory-lawing" rel="noopener" target="_blank">Book a call</a>
+</div></header>
+<main id="main" class="wrap"><noscript>Enable JavaScript to customize your plan or <a href="mailto:corylawing@gmail.com">email Cory</a>.</noscript></main>
+<div id="status" role="status" aria-live="polite"></div>
+<dialog id="contact" aria-labelledby="dialogtitle">
+<form id="inquiry">
+<div class="between"><h2 id="dialogtitle">Get your plan</h2><button class="square" type="button" aria-label="Close dialog" id="close">×</button></div>
+<p id="summary"></p>
+<label>Your name<input name="name" autocomplete="name" maxlength="100" required></label>
+<label>Work email<input type="email" name="email" autocomplete="email" maxlength="180" required></label>
+<label>Practice name <span class="muted">(optional)</span><input name="practice" autocomplete="organization" maxlength="120"></label>
+<label>Anything else? <span class="muted">(optional)</span><textarea name="note" rows="3" maxlength="800" placeholder="Please leave out patient information."></textarea></label>
+<input type="checkbox" name="botcheck" hidden tabindex="-1" aria-hidden="true">
+<p class="fine">Send Cory your contact details, selections and estimate for review. He’ll check the scope and follow up by email. No commitment.</p>
+<button type="submit" class="primary">Send to Cory &amp; view my plan</button>
+<button type="button" class="link" id="preview">Preview without sending</button>
+<p id="sent" role="status"></p>
+</form>
+</dialog>
+<script>
+  var ICONS = {
+    "arrow-right": "M5 12h14M13 6l6 6-6 6",
+    "arrow-left": "M19 12H5M11 6l-6 6 6 6",
+    check: "M5 12.5l4.5 4.5L19 7.5",
+    x: "M6 6l12 12M18 6L6 18",
+    spark: "M12 3l1.9 5.1L19 10l-5.1 1.9L12 17l-1.9-5.1L5 10l5.1-1.9zM19 16l.8 2.2L22 19l-2.2.8L19 22l-.8-2.2L16 19l2.2-.8z",
+    mic: "M12 3a3 3 0 0 0-3 3v6a3 3 0 0 0 6 0V6a3 3 0 0 0-3-3zM5 11a7 7 0 0 0 14 0M12 18v3",
+    play: "M8 5l11 7-11 7z",
+    stop: "M7 7h10v10H7z",
+    shield: "M12 3l7 3v5c0 4.5-3 8.3-7 10-4-1.7-7-5.5-7-10V6zM9 12l2 2 4-4",
+    pin: "M12 21s7-6.2 7-11.5A7 7 0 0 0 5 9.5C5 14.8 12 21 12 21zM12 12a2.5 2.5 0 1 0 0-5 2.5 2.5 0 0 0 0 5z",
+    route: "M6 20a2 2 0 1 0 0-4 2 2 0 0 0 0 4zM18 8a2 2 0 1 0 0-4 2 2 0 0 0 0 4zM8 18h6a3 3 0 0 0 0-6h-4a3 3 0 0 1 0-6h6",
+    mail: "M4 6h16v12H4zM4 7l8 6 8-6",
+    user: "M12 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM4 21a8 8 0 0 1 16 0",
+    clock: "M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18zM12 7v5l3 2",
+    alert: "M12 4l9 16H3zM12 10v4M12 17h.01",
+    doc: "M7 3h7l5 5v13H7zM14 3v5h5M10 13h6M10 17h6",
+    chevron: "M9 6l6 6-6 6",
+    "chevron-down": "M6 9l6 6 6-6",
+    plus: "M12 5v14M5 12h14",
+    minus: "M5 12h14",
+    refresh: "M20 11a8 8 0 0 0-14.5-4.5L4 8M4 4v4h4M4 13a8 8 0 0 0 14.5 4.5L20 16M20 20v-4h-4",
+    send: "M4 12l16-8-6 16-3-7z",
+    eye: "M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12zM12 15a3 3 0 1 0 0-6 3 3 0 0 0 0 6z",
+    tool: "M14.5 6.5a4 4 0 0 0-5 5L4 17l3 3 5.5-5.5a4 4 0 0 0 5-5l-2.5 2.5-2.5-2.5z",
+    cpu: "M8 8h8v8H8zM4 10h4M4 14h4M16 10h4M16 14h4M10 4v4M14 4v4M10 16v4M14 16v4",
+    pen: "M4 20l4-1L19 8l-3-3L5 16zM14 7l3 3",
+    lock: "M6 11h12v9H6zM9 11V8a3 3 0 0 1 6 0v3",
+    calendar: "M4 6h16v14H4zM4 10h16M8 3v4M16 3v4",
+    chart: "M4 20V4M4 20h16M8 16v-5M12 16V8M16 16v-8",
+    layers: "M12 3l9 5-9 5-9-5zM3 13l9 5 9-5",
+    search: "M11 18a7 7 0 1 0 0-14 7 7 0 0 0 0 14zM20 20l-4-4",
+    flag: "M5 21V4M5 4h11l-2 4 2 4H5",
+    external: "M14 5h5v5M19 5l-8 8M11 7H6v11h11v-5",
+    database: "M4 6c0-1.7 3.6-3 8-3s8 1.3 8 3-3.6 3-8 3-8-1.3-8-3zM4 6v12c0 1.7 3.6 3 8 3s8-1.3 8-3V6M4 12c0 1.7 3.6 3 8 3s8-1.3 8-3",
+    undo: "M9 7L4 12l5 5M4 12h10a5 5 0 0 1 0 10h-2",
+    copy: "M9 9h11v11H9zM5 15V4h11",
+    filter: "M4 5h16l-6 8v6l-4-2v-4z",
+    grid: "M4 4h7v7H4zM13 4h7v7h-7zM4 13h7v7H4zM13 13h7v7h-7z",
+    message: "M4 5h16v11H9l-5 4z",
+    trend: "M3 17l6-6 4 4 8-8M15 7h6v6",
+    receipt: "M6 3h12v18l-3-2-3 2-3-2-3 2zM9 8h6M9 12h6",
+    home: "M4 11l8-7 8 7v9h-5v-6H9v6H4z",
+    inbox: "M4 13l2.5-8h11L20 13v6H4zM4 13h5l1 2h4l1-2h5",
+    upload: "M12 16V5M7 10l5-5 5 5M5 19h14",
+    download: "M12 5v11M7 11l5 5 5-5M5 19h14",
+    sliders: "M4 7h10M18 7h2M4 17h2M10 17h10M14 5v4M6 15v4",
+    users: "M9 11a3.5 3.5 0 1 0 0-7 3.5 3.5 0 0 0 0 7zM2.5 20a6.5 6.5 0 0 1 13 0M16 4.5a3.5 3.5 0 0 1 0 6.5M18 14a6 6 0 0 1 3.5 6",
+    bell: "M6 16v-5a6 6 0 0 1 12 0v5l2 2H4zM10 20a2 2 0 0 0 4 0",
+    moon: "M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5z",
+    sun: "M12 16a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM12 2v2M12 20v2M2 12h2M20 12h2M5 5l1.5 1.5M17.5 17.5L19 19M5 19l1.5-1.5M17.5 6.5L19 5",
+    help: "M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18zM9.5 9.5a2.5 2.5 0 1 1 3.5 2.3c-.7.4-1 .9-1 1.7M12 17h.01",
+    info: "M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18zM12 11v6M12 7.5h.01",
+    star: "M12 3.5l2.6 5.4 5.9.8-4.3 4.1 1 5.8L12 16.9l-5.2 2.7 1-5.8-4.300-4.100 5.900-.8z",
+    phone: "M6 3h3l2 5-2.5 1.5a11 11 0 0 0 6 6L16 13l5 2v3a3 3 0 0 1-3 3A15 15 0 0 1 3 6a3 3 0 0 1 3-3z",
+    map: "M9 4L3 6v14l6-2 6 2 6-2V4l-6 2zM9 4v14M15 6v14",
+    list: "M8 6h12M8 12h12M8 18h12M4 6h.01M4 12h.01M4 18h.01",
+    columns: "M4 4h4.5v16H4zM9.75 4h4.5v11h-4.5zM15.5 4H20v7h-4.5z",
+    bolt: "M13 3L5 13h6l-1 8 8-10h-6z",
+    target: "M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18zM12 16a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM12 12h.01",
+    dollar: "M12 3v18M16 7.5C15.5 6.3 14 5.5 12 5.5c-2.3 0-4 1.200-4 3 0 4 8.500 2 8.500 6.500 0 1.900-1.900 3.200-4.500 3.200-2.300 0-4-.9-4.500-2.300",
+    tag: "M3 12V4h8l10 10-8 8zM7.5 8h.01",
+    percent: "M19 5L5 19M7 9a2 2 0 1 0 0-4 2 2 0 0 0 0 4zM17 19a2 2 0 1 0 0-4 2 2 0 0 0 0 4z",
+    trash: "M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13M10 11v5M14 11v5",
+    more: "M5 12h.01M12 12h.01M19 12h.01",
+    menu: "M4 6h16M4 12h16M4 18h16",
+    link: "M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.700-5.700l-1 1M14 10a4 4 0 0 0-5.700 0l-3 3a4 4 0 0 0 5.700 5.700l1-1",
+    globe: "M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18zM3 12h18M12 3c2.5 2.5 3.8 5.500 3.800 9s-1.300 6.500-3.800 9c-2.500-2.500-3.800-5.500-3.800-9S9.500 5.500 12 3z",
+    building: "M5 21V4h9v17M14 9h5v12M3 21h18M8 8h3M8 12h3M8 16h3",
+    briefcase: "M3 8h18v11H3zM9 8V5h6v3M3 13h18",
+    folder: "M3 6h6l2 2h10v11H3z",
+    image: "M4 5h16v14H4zM4 16l5-5 4 4 3-3 4 4M9 9.5h.01",
+    camera: "M4 8h3l2-3h6l2 3h3v11H4zM12 17a3.5 3.5 0 1 0 0-7 3.5 3.5 0 0 0 0 7z",
+    pause: "M8 5v14M16 5v14",
+    record: "M12 19a7 7 0 1 0 0-14 7 7 0 0 0 0 14z",
+    wave: "M4 10v4M8 7v10M12 4v16M16 8v8M20 10v4",
+    "check-circle": "M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18zM8 12.5l3 3 5-6",
+    "x-circle": "M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18zM9 9l6 6M15 9l-6 6",
+    unlock: "M6 11h12v9H6zM9 11V8a3 3 0 0 1 5.8-1",
+    "zoom-in": "M11 18a7 7 0 1 0 0-14 7 7 0 0 0 0 14zM20 20l-4-4M11 8v6M8 11h6",
+    "zoom-out": "M11 18a7 7 0 1 0 0-14 7 7 0 0 0 0 14zM20 20l-4-4M8 11h6",
+    crosshair: "M12 20a8 8 0 1 0 0-16 8 8 0 0 0 0 16zM12 2v5M12 17v5M2 12h5M17 12h5",
+    navigation: "M4 11l16-7-7 16-2-7z",
+    car: "M5 16l1.5-6h11L19 16M4 16h16v3H4zM7 19v1.5M17 19v1.5M8 13h.01M16 13h.01",
+    branch: "M6 3v12M18 9a3 3 0 1 0 0-6 3 3 0 0 0 0 6zM6 21a3 3 0 1 0 0-6 3 3 0 0 0 0 6zM18 9a9 9 0 0 1-9 9",
+    code: "M8 7l-5 5 5 5M16 7l5 5-5 5M14 4l-4 16",
+    terminal: "M4 5h16v14H4zM7 9l3 3-3 3M12 15h5",
+    repeat: "M17 3l3 3-3 3M4 11V9a3 3 0 0 1 3-3h13M7 21l-3-3 3-3M20 13v2a3 3 0 0 1-3 3H4",
+    card: "M3 6h18v12H3zM3 10h18M7 15h3",
+    "thumbs-up": "M7 11v9H4v-9zM7 11l4-8a2.5 2.5 0 0 1 2.500 2.500V9h5a2 2 0 0 1 2 2.300l-1.200 7a2 2 0 0 1-2 1.700H7",
+    history: "M4 12a8 8 0 1 0 2.5-5.800L4 8.500M4 4v4.500h4.500M12 8v4.500l3 2",
+    archive: "M3 5h18v4H3zM5 9v10h14V9M10 13h4",
+    compass: "M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18zM15.5 8.5l-2 5-5 2 2-5z",
+    grip: "M9 6h.01M15 6h.01M9 12h.01M15 12h.01M9 18h.01M15 18h.01",
+    sort: "M7 4v16M3 16l4 4 4-4M17 20V4M13 8l4-4 4 4",
+    "arrow-up": "M12 19V5M6 11l6-6 6 6",
+    "arrow-down": "M12 5v14M6 13l6 6 6-6",
+    expand: "M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5",
+    logout: "M9 4H5v16h4M16 8l4 4-4 4M20 12H9",
+    bank: "M3 9l9-5 9 5M5 9v9M9.5 9v9M14.5 9v9M19 9v9M3 20h18",
+    paperclip: "M20 11l-8.5 8.5a5 5 0 0 1-7-7L13 4a3.5 3.5 0 0 1 5 5l-8.500 8.500a2 2 0 0 1-3-3L14 7",
+    hash: "M5 9h14M5 15h14M10 4L8 20M16 4l-2 16",
+    gauge: "M4 16a8 8 0 1 1 16 0M12 16l4-5M12 16h.01",
+    pie: "M12 3v9h9a9 9 0 1 1-9-9zM15 3.5A9 9 0 0 1 20.5 9H15z",
+    activity: "M3 12h4l3-8 4 16 3-8h4",
+    heart: "M12 20s-7-4.5-7-10a4 4 0 0 1 7-2.500A4 4 0 0 1 19 10c0 5.500-7 10-7 10z",
+    gift: "M4 11h16v9H4zM3 7h18v4H3zM12 7v13M12 7c-1.5-3-5-3-5-.5S10 7 12 7zM12 7c1.500-3 5-3 5-.5S14 7 12 7z",
+    signature: "M3 18c3-6 5-10 7-10s0 8 2 8 3-5 5-5 2 4 4 4M3 21h18",
+    shuffle: "M3 7h4l10 10h4M17 21l4-4-4-4M3 17h4l3-3M14 10l3-3h4M17 3l4 4-4 4",
+    save: "M5 4h11l3 3v13H5zM8 4v5h7V4M8 20v-6h8v6",
+    smartphone: "M8 3h8v18H8zM11 18h2",
+    award: "M12 14a5.5 5.5 0 1 0 0-11 5.5 5.5 0 0 0 0 11zM8.5 13L7 21l5-3 5 3-1.500-8",
+    trophy: "M8 4h8v5a4 4 0 0 1-8 0zM8 6H5a3 3 0 0 0 3 4M16 6h3a3 3 0 0 1-3 4M12 13v4M8 20h8M10 17h4",
+    bulb: "M9 18h6M10 21h4M12 3a6 6 0 0 0-4 10.5c.7.7 1 1.500 1 2.500h6c0-1 .3-1.800 1-2.500A6 6 0 0 0 12 3z"
+  };
+const groups=['Daily operations','Team & HR','Performance','Office resources'];
+// Each choice defines its deliverable, operational value, and a concrete example for the owner.
+const modules=[
+['day',0,'check-circle','Opening & closing checklists','See which offices need help before the first appointment.','Create each shift’s checklist, assign duties by role and flag overdue items to the office lead.','A room check is still open at 7:45.','The lead gets a reminder. Signing off clears the alert and records who completed the check.'],
+['chat',0,'message','Team chat','Keep decisions with the people who need them, even across shifts.','Give each office and team its own conversations, with mentions, unread messages and follow-up assignments.','An assistant reports a broken scanner in the office chat.','The lead assigns the message to a teammate. The thread gets an update when the work is done.'],
+['tasks',0,'layers','Requests & recurring tasks','Give every request an owner so the manager can stop chasing updates.','Route requests by office and category. Repeat scheduled work, remind the assignee and escalate late items.','An office requests extra supplies.','The request goes to the supply lead. The office can follow progress without an email chain.'],
+['brief',0,'mail','Morning brief','Start the day knowing which decisions need attention across offices.','Summarize outstanding items from the features you choose and deliver a role-specific email each morning.','Two items from yesterday still need a decision.','The manager opens one brief with links to both items. Each office sees only its own work.'],
+['schedule',1,'calendar','Staff scheduling & coverage','Catch coverage gaps before publishing the weekly schedule.','Compare shifts, office assignments and required roles. Flag double bookings and notify staff when a change is approved.','An assistant is scheduled at two locations on Friday.','Both shifts are flagged. The coordinator moves one shift and the affected team sees the update.'],
+['leave',1,'users','Time off & approvals','Give staff a clear answer and help managers protect coverage.','Route requests to the right manager, show overlapping absences and update the leave calendar after approval.','Two assistants request the same afternoon off.','The manager sees the overlap before deciding. Each requester receives the decision privately.'],
+['pay',1,'receipt','Payroll preparation','Close each pay period with fewer missing submissions.','Collect adjustments by office, remind leads about missing entries and export a reviewed payroll file. Your payroll provider still processes pay.','One office has yet to confirm overtime.','Only the missing office gets a reminder. The reviewer sees what changed before exporting the file.'],
+['learn',1,'award','Onboarding & training','Give new hires a consistent first week at every location.','Assign role-specific training and policies, collect acknowledgments and flag overdue steps.','A coordinator joins the practice.','Their first-week checklist appears with due dates. The manager sees which training still needs a sign-off.'],
+['score',2,'chart','Production & office scorecards','Spot a change in performance without merging spreadsheets.','Compare daily production, visits and starts against office goals using the data source you choose. Flag missing totals separately.','One location shows no production for Tuesday.','The owner sees whether the report is missing or the submitted amount was actually zero.'],
+['consult',2,'trend','Consult follow-up','See where new consults stall and who needs to follow up.','Track consult stages, next actions and overdue work by coordinator. Keep patient details in your practice system.','A consult has no next step by the agreed deadline.','The coordinator sees a follow-up reminder. The manager sees an overdue count by location.'],
+['report',2,'doc','Monthly owner reports','Walk into the monthly review with comparable numbers for every office.','Collect approved totals, highlight changes from last month and assemble an owner-only report for review.','A location changes its monthly figures after review.','The report flags the revision so the owner can verify the change before sharing it.'],
+['referrals',2,'target','Referral & marketing tracking','See which referral sources lead to treatment starts.','Group consult and start counts by referral source, compare them with campaign spending and flag missing sources.','One campaign brings in more consults but fewer starts.','The review shows both conversion rates and cost per start so the team can reconsider spending.'],
+['supplies',3,'grid','Inventory & purchasing','Catch shortages and budget overruns before placing orders.','Track quantities and spending by office. Draft reorder requests below minimum stock and route exceptions for approval.','Gloves fall below the reorder level.','A draft order goes to the buyer with the remaining budget. A person approves the purchase.'],
+['service',3,'tool','Equipment & maintenance','Keep a repair from getting lost between the office and a vendor.','Record equipment by location, create recurring service reminders and track repair tickets through completion.','A scanner needs service next month.','The office lead receives a reminder with vendor details. The completed repair joins the equipment history.'],
+['renew',3,'shield','Compliance logs & renewals','See upcoming deadlines and find the proof of completion in one place.','Schedule logs, assign renewals, collect supporting documents and remind the owner when evidence is missing.','A staff certificate expires next month.','The staff member gets a renewal reminder. The manager can review the new certificate and close the item.'],
+['docs',3,'folder','Documents & policies','Help each team find the current policy and see who has read it.','Organize files by role and office. Notify affected staff of a revised policy and track acknowledgments.','A new opening procedure is published.','The right team gets the current version. The lead can follow up only with people who have yet to acknowledge it.']
+].map(([id,group,icon,title,value,action,before,after])=>({id,group,icon,title,value,action,before,after}));
+const priorities=[
+ ['day','Start each day with a clear plan','check-circle',['day','brief','tasks'],0],
+ ['people','Cover shifts and time off','calendar',['schedule','leave'],1],
+ ['team','Keep messages and tasks together','message',['chat','tasks'],2],
+ ['growth','Track consults and office performance','trend',['consult','score','report'],3],
+ ['office','Stay ahead of supplies and renewals','grid',['supplies','renew'],4]
+];
+const workspaces={
+ ms:['Microsoft 365 / Outlook','Use existing work accounts and Outlook for notifications. I’ll check which Microsoft services your plan includes.'],
+ google:['Google Workspace / Gmail','Use your existing Google accounts for sign-in and Gmail for team updates.'],
+ both:['Microsoft and Google','Choose one main sign-in and connect the other workspace for email and shared files.'],
+ exchange:['Exchange / hosted Outlook','Keep your current email. I’ll check whether staff can use their existing sign-in.'],
+ zoho:['Zoho Mail / Workplace','Keep Zoho for notifications. I’ll check which sign-in options are available.'],
+ apple:['Apple / iCloud Mail','Use individual platform accounts and send updates to the team’s existing addresses.'],
+ personal:['Personal or shared email accounts','Give each person their own access so a shared inbox never becomes a shared password.'],
+ other:['Another provider','I’ll check the provider with you and plan individual access for each team member.'],
+ none:['No work email yet','Set up individual accounts, a shared file area and a way to receive reminders.'],
+ unsure:['I’m not sure','I’ll check how everyone signs in today and confirm the simplest setup with your team.']
+};
+const vendors=['Cloud 9','Ortho2 Edge','Dolphin','OrthoTrac','topsOrtho','Greyfinch','Open Dental','Dentrix','Dentrix Ascend','Eaglesoft','Curve Dental','CareStack','Denticon','Easy Dental','SoftDent','Excel or Google Sheets','Other system','Multiple systems','Not sure','No practice software'];
+const routes={
+ unknown:['I’m not sure. Help me check.','I’ll verify how we can access the reports. For the estimate, I’ve assumed your team can export a file.'],
+ api:['Our vendor already lets apps connect (API)','I’ll use the vendor’s approved connection to bring in daily totals and flag failed updates.'],
+ request:['We can ask the vendor for access','I’ll help you ask for a connection (API). Vendor charges and time spent waiting for approval are separate.'],
+ file:['We can download a report or spreadsheet','Your team drops a report into the platform. It checks for missing rows and duplicates before updating the dashboard.'],
+ browser:['We need the platform to download reports for us','If your vendor permits it, I’ll automate the download, check the totals and alert your team if the reporting screen changes. This adds one build month.'],
+ manual:['We’ll enter totals ourselves','Your team enters office totals in one place. No access to your scheduling system is needed.']
+};
+const extraTools=[
+ ['Team messages',['Microsoft Teams','Slack','Google Chat','WhatsApp','Basecamp','GroupMe','Text messages','Other chat'],'Decide which updates stay in your existing channels and which belong in the new platform.'],
+ ['Shared files',['SharePoint','OneDrive','Google Drive','Dropbox','Box','Local server','Paper files','Other file storage'],'Identify which files to keep in place and who should have access.'],
+ ['Staff & payroll',['ADP','BambooHR','Gusto','Paychex','Paylocity','UKG','Deputy','When I Work','Other HR tools'],'Map staff lists and any payroll export your team needs to review.'],
+ ['Tasks & training',['Asana','Monday.com','Trello','ClickUp','Trainual','Notion','Other task tools'],'Bring over the checklists and training steps your team wants to keep.'],
+ ['Purchasing & finance',['Dentira','Method','ZenSupplies','QuickBooks','Xero','Spreadsheets','Other finance tools'],'Agree on which totals and approval steps to carry forward.'],
+ ['Reporting & follow-up',['Gaidge','OrthoFi','OrthoAI','Dental Intelligence','Weave','NexHealth','RevenueWell','Other reporting tools'],'Check which reports can supply the numbers your practice uses.']
+];
+const contentByRole={
+ day:'Office leads can see what still needs attention before the first appointment.',
+ chat:'Staff can find the original conversation and see who is following up.',
+ tasks:'Operations can see overdue requests across offices without calling each location.',
+ brief:'Doctors can check the decisions that need them between appointments.',
+ schedule:'Coordinators can resolve double bookings before the schedule goes out.',
+ leave:'Managers can check for overlapping absences before approving leave.',
+ pay:'Payroll reviewers can see missing adjustments before the cutoff.',
+ learn:'Supervisors can see which new hires still need training.',
+ score:'Doctors and owners can compare office results and spot missing reports.',
+ consult:'Coordinators know which consults need a next step.',
+ report:'Owners can review monthly changes without merging office spreadsheets.',
+ referrals:'The leadership team can compare referral sources by treatment starts.',
+ supplies:'Buyers can flag stock shortages before placing duplicate orders.',
+ service:'Office leads can see who is handling a repair and when service is due.',
+ renew:'Operations can see upcoming deadlines and collect proof of renewal.',
+ docs:'Teams can check the latest policy and track who has read it.'
+};
+const starter=['day','chat','tasks','brief','schedule','leave','score','report'];
+const RATE=9750;
+// Additional choices are grouped by the work people do, without tying the platform to a particular vendor.
+const sections=[
+ ['Run the office day','check-circle','day brief huddle stations tasks escalation streak'],
+ ['Schedules & coverage','calendar','doctors schedule rules leave timeline meetings events'],
+ ['Chat & teamwork','message','chat media alerts directory board feedback'],
+ ['Staff, payroll & training','users','records clock pay bonus docpay learn academy'],
+ ['Consults & patient flow','phone','consult calls slots voice reconcile pipeline'],
+ ['Office results & finances','chart','score targets excel report yearly insights late referralMoney profit'],
+ ['Practice data & AI','spark','central ai history visits capacity active sync'],
+ ['Equipment & compliance','shield','supplies budget service tickets renew audit incidents agreements'],
+ ['Marketing & growth','trend','campaigns campaignscores referrals launches'],
+ ['Files, access & apps','folder','docs drive access guest apphub existing guide custom']
+];
+const moreModules=[
+ ['huddle','users','Morning huddle screen','Doctors and staff can see who’s in, where to work and what’s outstanding in one meeting.','Combine the day’s assignments, schedule changes and open duties in a full-screen view.','A visiting assistant arrives for the morning.','The huddle shows their station and the lead they should check in with.'],
+ ['stations','grid','Station rotations','Give everyone a clear assignment while accounting for training.','Rotate stations among trained staff and attach the right checklist to each assignment.','The scheduled assistant calls out.','The lead sees eligible replacements and can approve a swap.'],
+ ['escalation','bell','Overdue alerts & handovers','Office leads can follow up on the few duties still open.','Check due times, remind the assigned person and carry unresolved work into the next shift.','A closing task is late.','The shift lead receives the task and can reassign it.'],
+ ['streak','award','Team milestones','Recognize consistent work and make progress visible across the team.','Track completed office days and celebrate agreed milestones.','Every required check is signed off for the fifth day.','The team sees its new streak at the morning huddle.'],
+ ['doctors','calendar','Doctor schedules','See who’s treating at each office, including half days and rotating weeks.','Build a doctor calendar around office hours, closures, recurring rotations and exceptions.','A doctor changes their clinic day.','Affected offices and possible scheduling conflicts are highlighted.'],
+ ['rules','route','Automatic staff assignments','Save the scheduler from rebuilding the roster whenever doctor days change.','Propose shifts using staffing minimums, travel limits, days off, skills and rotation rules.','A second doctor opens a clinic day.','The scheduler gets a coverage proposal with any unfilled roles highlighted for review.'],
+ ['timeline','clock','Office hours & closures','Give reception one reliable answer about which office is open.','Keep office hours, lunchtime closures, admin days, holidays and special events on a shared calendar.','An office closes for training.','The change appears on the shared day and week views.'],
+ ['meetings','users','Meetings & video calls','Help staff find the next meeting without hunting through email.','Organize invitations, recurring meetings, attendance and approved video links by team.','The monthly manager meeting moves.','Invited team members see the new time and link.'],
+ ['events','flag','Annual calendar & reminders','Keep recurring events and preparation deadlines from sneaking up on the team.','Repeat events each year, assign preparation tasks and remind the relevant people in advance.','An annual training date approaches.','The organizer gets the list of people due and outstanding preparations.'],
+ ['media','mic','Voice, photos & video in chat','Let a busy team explain an equipment problem without typing a long message.','Support short recordings, photos and replies inside the right team discussion.','A staff member records a noisy machine.','The office lead receives the clip with the message and can reply in context.'],
+ ['alerts','bell','Mentions & phone alerts','Help staff spot messages meant for them without reading every conversation.','Route mentions and unread alerts to the selected device, with individual notification settings.','A team member is mentioned while away from their desk.','Their device shows an alert that opens the discussion.'],
+ ['directory','phone','Staff directory','Find a colleague’s office and contact details without maintaining another spreadsheet.','Use one staff list for contact cards, office assignments, roles and work details.','A new hire joins an office.','Their contact card appears in the right teams.'],
+ ['board','layers','Team projects & events','Keep tasks, messages and due dates together for larger projects.','Set up project workspaces with milestones, assigned work, files and updates.','The practice plans a team event.','The organizer sees what is ready and which decisions are still open.'],
+ ['feedback','inbox','Staff feedback & requests','Give staff a direct route to report problems or suggest improvements.','Collect feedback from any page, route it to a reviewer and track the response.','A manager spots a problem in a monthly report.','The reviewer sees which page it came from and can close the loop.'],
+ ['records','user','Employee records','Keep employee documents and key dates together with limited access.','Organize hire dates, emergency contacts, documents and employment changes in individual staff files.','A person moves to a new office.','Their assignment changes while restricted HR files stay with authorized staff.'],
+ ['clock','clock','Clock in & clock out','Give payroll one reviewed set of hours for each pay period.','Record time by location, identify missing punches and prepare a file for payroll review.','Someone forgets to clock out.','The manager gets an exception before hours are exported.'],
+ ['bonus','receipt','Overtime, holidays & bonuses','Help payroll catch missed adjustments before payday.','Apply the practice’s pay rules to approved hours and flag unusual amounts for review.','A holiday falls during a pay period.','The reviewer sees the holiday entry alongside overtime and approved bonuses.'],
+ ['docpay','dollar','Doctor compensation','Give authorized reviewers a consistent way to check doctor pay.','Apply agreed rates by date and assignment and separate doctor pay from general staff views.','A rate changes partway through the month.','The review shows which rate applied to each period.'],
+ ['academy','award','Training library & quizzes','Let staff revisit short lessons and let trainers see where help is needed.','Organize videos, handouts, quizzes and progress by job role.','A new team member finishes a lesson.','The next quiz opens and the trainer sees the result.'],
+ ['calls','phone','Daily call list','Give treatment coordinators a clear list of who needs a follow-up today.','Build the callback queue from due dates and record the outcome of each attempt in the approved system.','A family asks for another call next week.','The reminder returns on the agreed day.'],
+ ['slots','calendar','Open consult slots','Help reception find unused consult capacity across offices.','Compare appointment availability with planned consult slots and highlight open times.','A consult is canceled.','The opening appears in the coordinator’s list of available slots.'],
+ ['voice','mic','Dictated follow-up notes','Let coordinators capture the next action while the conversation is fresh.','Provide reviewed voice-to-text notes inside an approved workflow, separate from reporting AI.','A coordinator dictates a callback reminder.','They review the note before saving the next action.'],
+ ['reconcile','check-circle','Consult reconciliation','Give office leads a way to spot consults missing from the monthly totals.','Compare consult logs against approved source reports and flag differences for a person to check.','The tracker and source report show different counts.','The manager gets an exception list before closing the month.'],
+ ['pipeline','trend','Calls to treatment starts','See where prospective patients drop out of the process.','Compare call, exam, attendance and start counts by office and period.','Exam bookings rise but completed exams fall.','The team sees which stage needs attention.'],
+ ['targets','target','Office benchmarks & goals','Give each office a fair comparison based on its capacity and history.','Set main and stretch goals and compare progress against agreed benchmarks.','A smaller office misses the group average.','Its own history and available chairs give the doctor a better comparison.'],
+ ['excel','grid','Production workbook sync','Enter figures once and keep the dashboard and workbook aligned.','Validate office submissions, match spreadsheet rows and flag conflicting edits before updating the approved workbook.','A manager corrects a monthly figure.','The dashboard and workbook show the same reviewed total.'],
+ ['yearly','chart','Trends & year-to-date views','See whether a slow week is part of a longer trend.','Chart monthly results, compare periods and highlight changes against the prior year.','Starts fall this month.','The team can compare the same month last year and the full quarter.'],
+ ['insights','database','OrthoFi reporting','Bring approved finance and start counts together for each office.','Use available OrthoFi reports to fill agreed monthly fields and flag missing information.','A new set of finance totals arrives.','The report updates and lists only the remaining manual fields.'],
+ ['late','receipt','Collections & aging','Help finance see where overdue balances are rising.','Summarize receivables and payment trends by office and age range for authorized reviewers.','Older balances increase at one location.','The monthly review highlights the change and the office to check.'],
+ ['referralMoney','dollar','Payment trends','Help owners understand changes in how treatment is financed.','Compare payment methods, down payments and financing trends from approved totals.','The mix of payment plans changes.','Finance sees the month-by-month difference before discussing it.'],
+ ['profit','lock','Private owner dashboard','Keep financial decisions separate from the team’s day-to-day view.','Compare profit and loss with budget, and flag material differences for authorized owners.','One office goes over budget.','The owner sees it in a restricted view.'],
+ ['central','database','One reporting hub','Give doctors, operations and owners the same figures without passing spreadsheets around.','Bring selected reports into one place, match offices and dates, and show when each source was updated.','Two systems use different office names.','The report matches them to the same location and flags anything uncertain.'],
+ ['ai','spark','Instant answers across your practice','Ask “Where are we losing starts?” See the office, the change and the source in seconds. Ask a follow-up without opening a spreadsheet.','Connect an approved AI assistant such as Claude to a central set of reporting totals. Limit answers to the offices and measures each person can access.','A doctor asks where treatment starts declined.','The answer shows the change, comparison period and source totals.'],
+ ['history','history','Historical figures & checks','Keep trend charts meaningful when switching systems.','Import agreed historical reports and compare the totals with the original source by month.','A historical month is incomplete.','The gap is labeled before it distorts a comparison.'],
+ ['visits','users','Visits by treating doctor','Show doctors who actually saw each visit, even with shared patient coverage.','Count completed visits by treating provider and compare totals across periods.','A covering doctor sees another doctor’s appointment.','The visit contributes to the treating doctor’s count.'],
+ ['capacity','clock','Chair time & open appointments','Show the scheduling team where capacity is going unused.','Compare booked time, completed visits and available chair hours across locations.','One clinic has empty afternoons while another is full.','The scheduler sees the available time side by side.'],
+ ['active','chart','Active treatment counts','Help doctors plan staffing as the number of active cases changes.','Track approved treatment counts by office and compare changes over time.','One location’s active caseload grows.','The trend appears alongside previous periods for planning.'],
+ ['sync','bell','Data update alerts','Tell managers when a report is stale before they rely on it.','Check scheduled imports and notify the responsible person when a source fails or totals look incomplete.','A nightly export fails.','The report shows the last successful refresh and a person is alerted.'],
+ ['budget','dollar','Supply budgets','Show purchasing leads how much each office has left to spend.','Compare approved purchases to office budgets and highlight exceptions.','An order would exceed the monthly limit.','The buyer sees the gap before ordering.'],
+ ['tickets','tool','IT & facility requests','Give staff one place to report a broken computer or a building issue.','Route tickets by location and issue type and escalate overdue repairs.','The front desk reports a printer failure.','The right person gets the request and reception can track its status.'],
+ ['audit','check-circle','Sterilization & equipment logs','Help leads find missing checks without sorting through paper binders.','Record required checks and supporting evidence by station and date, with reminders for outstanding entries.','A routine log has no entry.','The designated lead gets a prompt to review it.'],
+ ['incidents','shield','Incident reports','Help operations respond promptly to a reported incident.','Route a private report to authorized reviewers and record follow-up actions.','A staff member submits a report.','The assigned reviewer is notified without posting details to team chat.'],
+ ['agreements','doc','Vendor agreements & leases','Keep renewal decisions from being overlooked.','Track agreements, renewal dates, notice periods and the responsible person.','A vendor contract approaches its notice deadline.','The decision maker receives a reminder and a link to the agreement.'],
+ ['campaigns','calendar','Marketing calendar','Show teams which posts, promotions and events are planned at each office.','Organize ideas, scheduled work and completed campaigns by date and location.','An event date moves.','The office calendar and campaign board stay aligned.'],
+ ['campaignscores','target','Campaign results','See which promotions are worth repeating.','Compare campaign outcomes with targets and record lessons for the next event.','A promotion ends.','The owner of the campaign gets a prompt to enter results and review performance.'],
+ ['launches','flag','New office launches','Give leadership a clear view of what could delay an opening.','Work backward from launch day to schedule milestones, assign responsibilities and flag blockers.','A vendor misses a target date.','The launch team sees which dependent tasks are at risk.'],
+ ['drive','folder','Connected file library','Keep the current version of each file available in one place.','Link approved Drive, SharePoint or other folders and organize access by office and team.','A policy changes in the source folder.','The team opens the updated file from the same link.'],
+ ['access','lock','Role and office permissions','Let administrators manage access as people change roles.','Manage office and team access in one console, preview each role and record permission changes.','A team member becomes a manager.','An administrator can check their new view before granting access.'],
+ ['guest','user','Guest access & offboarding','Give temporary staff just the tools they need.','Invite approved guests, limit their access and provide an offboarding checklist.','A temporary assignment ends.','The administrator can revoke access across the connected platform.'],
+ ['apphub','grid','Your own app library','Bring the tools your doctors already use into one menu.','Show each team member their approved apps and shortcuts in a common workspace.','A new tool is ready for one office.','The manager makes it available to that team first.'],
+ ['existing','code','Connect tools you’ve built','Keep useful custom apps working together as the practice grows.','Review existing tools and plan shared sign-in, a common staff directory and approved data access.','A doctor creates an internal tool.','The team can agree what it may access before connecting it.'],
+ ['guide','help','In-app help','Give new staff a quick answer without interrupting their manager.','Add step-by-step guides to the everyday tasks each role performs.','Someone needs to submit payroll for the first time.','The relevant instructions appear where the person is working.'],
+ ['custom','spark','Something unique to your practice','Bring a process that your current software can’t handle.','Describe it in your project inquiry. I’ll confirm feasibility, effort and timing separately.','Your team still runs an unusual workflow in a spreadsheet.','We’ll walk through the steps and decide what belongs in your build.']
+];
+for(const [id,icon,title,value,action,before,after] of moreModules){modules.push({id,icon,title,value,action,before,after});contentByRole[id]=value}
+sections.forEach(([label,ic,ids],i)=>ids.split(' ').forEach(id=>modules.find(m=>m.id===id).group=i));
+groups.splice(0,groups.length,...sections.map(s=>s[0]));
+priorities.push(['ask','Ask questions across my practice and get instant answers','spark',['central','ai'],5]);
+
+
+function estimate(s){
+ const items=modules.filter(m=>s.picks.includes(m.id));
+ const extra=s.route==='browser'?['Set up and monitor permitted report downloads']:[];
+ const months=4+extra.length;
+ return {items,months,total:RATE*months,extra};
+}
+
+const $=q=>document.querySelector(q);
+const icon=k=>'<svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="'+ICONS[k]+'"/></svg>';
+const money=n=>'$'+n.toLocaleString('en-US');
+const empty=()=>({offices:4,work:'unsure',vendor:'Not sure',route:'unknown',picks:[],goals:[],extras:[]});
+const own=(o,k)=>Object.prototype.hasOwnProperty.call(o,k);
+let state=empty(),page=0,notice,activeExample=0,sentPlan='',sending=false;
+const officeLabel=()=>state.offices+(state.offices===1?' office':' offices');
+const dest=()=> {
+ const p=new URLSearchParams({v:'1',goals:state.goals.join(','),toolsUsed:state.extras.join(','),offices:state.offices,tools:state.work,pms:state.vendor,data:state.route,features:modules.filter(m=>state.picks.includes(m.id)).map(m=>m.id).join(',')});
+ return '#plan?'+p;
+};
+const planURL=()=>location.origin+location.pathname+dest();
+function readPlan(fragment=location.hash,draft=false){
+ if(!fragment.startsWith('#plan?'))return false;
+ const q=new URLSearchParams(fragment.slice(6));
+ const offices=Number(q.get('offices')),work=q.get('tools'),vendor=q.get('pms'),route=q.get('data');
+ const ids=(q.get('features')||'').split(',').filter(Boolean);
+ const picks=modules.filter(m=>ids.includes(m.id)).map(m=>m.id);
+ if(q.get('v')!=='1'||!Number.isInteger(offices)||offices<1||offices>99||!own(workspaces,work)||!vendors.includes(vendor)||!own(routes,route)||(vendor==='No practice software'&&route!=='manual')||(!draft&&!picks.length)||picks.length!==ids.length)return false;
+ const goals=priorities.map(g=>g[0]).filter(id=>(q.get('goals')||'').split(',').includes(id));
+ const validTools=extraTools.flatMap(([,items],i)=>items.map((_,j)=>i+'-'+j));
+ const extras=validTools.filter(id=>(q.get('toolsUsed')||'').split(',').includes(id));
+ state={offices,work,vendor,route,picks,goals,extras};return true;
+}
+function say(t){clearTimeout(notice);$('#status').textContent=t;notice=setTimeout(()=>$('#status').textContent='',3200)}
+const steps=['Priorities','Tools','Features','Your plan'];
+function allowed(n){
+ return n<3||state.picks.length>0;
+}
+function progress(){
+ try{if(state.work)sessionStorage.setItem('practiceDraft',dest());else sessionStorage.removeItem('practiceDraft')}catch{}
+ $('#progress').innerHTML=steps.map((s,i)=>`<button data-page="${i}" ${allowed(i)?'':'disabled'} ${page===i?'aria-current="step"':''} class="${i<page?'complete':''}"><span>${i<page?icon('check'):i+1}</span>${s}</button>`).join('');
+}
+function go(n,replace=false){
+ $('#status').textContent='';
+ if(!allowed(n))return;
+ page=n;mine=false;query='';
+ const fragment=n===3?dest():['','#systems','#features'][n];
+ history[replace?'replaceState':'pushState']({page:n},'',location.pathname+fragment);
+ render();window.scrollTo({top:0,behavior:'instant'});$('h1').focus({preventScroll:true});
+}
+function render(){
+ progress();$('#main').innerHTML=[practice,systems,features,plan][page]();
+ if(page===2)updatePicks();
+ document.title=steps[page]+' | Practice platform by Cory Lawing';
+}
+function next(name,ok,back=true){
+ return `<div class="actions">${back?`<button class="secondary" data-page="${page-1}">Back</button>`:''}<button class="primary" data-page="${page+1}" id="next" ${ok?'':'disabled'}>${name}</button></div>`;
+}
+const suggested=()=>new Set(priorities.filter(([id])=>state.goals.includes(id)).flatMap(p=>p[3]));
+function practice(){
+ return `<div class="intro">
+ <div><p class="eyebrow">Dental &amp; orthodontic practices</p>
+ <h1 tabindex="-1">What would make <em>your day easier?</em></h1>
+ <p class="lead">Pick what matters to your practice. I’ll suggest tools, show how they work and give you a monthly build estimate.</p>
+ <div class="offices between"><label for="locations">How many offices?</label><div class="stepper">
+ <button data-adjust="-1" aria-label="Remove one office" ${state.offices===1?'disabled':''}>${icon('minus')}</button>
+ <input type="text" inputmode="numeric" id="locations" value="${state.offices}" maxlength="2" aria-describedby="range">
+ <button data-adjust="1" aria-label="Add one office" ${state.offices===99?'disabled':''}>${icon('plus')}</button></div></div>
+ <span class="sr" id="range">From 1 to 99 offices</span>
+ <div class="goals" role="group" aria-label="Choose any priorities">${priorities.map(([id,label,ic])=>`<button data-goal="${id}" aria-pressed="${state.goals.includes(id)}">${icon(ic)}${label}<span class="box">${icon('check')}</span></button>`).join('')}</div>
+ <div class="actions"><button class="primary" data-page="1">Next, your tools</button><span id="suggestions" aria-live="polite">${pickHint()}</span></div>
+ </div>
+ <div class="stage"><div class="mock" id="sample">${sample()}</div>
+ <p class="demoNote">Try an example · Sample data</p></div></div>`;
+}
+const pickHint=()=>state.picks.length?state.picks.length+(state.picks.length===1?' feature to review':' features to review'):'Choose any or skip ahead';
+const workText=()=>workspaces[state.work][1];
+const scenes=[
+ ['check-circle','Opening','Morning checklist','The first appointment is in 20 minutes. One room check is still open.','Remind the office lead','Office lead notified','The lead gets the open item. When they sign off, everyone sees the updated checklist.'],
+ ['users','Shifts','A shift needs cover','A manager approves time off. The schedule flags a gap before Friday’s shifts are published.','Assign a substitute','Coverage assigned','The shift appears on the calendar. The team members involved receive a notification.'],
+ ['message','Chat','Scanner issue in chat','An assistant reports a problem in the office chat. Turn the message into a tracked request.','Assign to office lead','Assigned to office lead','The request links back to the original message. The team gets an update when the lead closes it.'],
+ ['chart','Results','Missing production figures','Tuesday’s numbers are missing. The dashboard flags a missing report instead of showing zero production.','Request an update','Request sent','The office lead receives a reminder. Doctors and owners can see which numbers are pending.'],
+ ['grid','Stock','Stock below minimum','The last box of gloves was opened. The inventory rule flags the shortage.','Prepare reorder','Reorder ready for review','The buyer sees a draft with the quantity and remaining budget. Nothing is purchased automatically.']
+];
+scenes.push(['spark','Ask AI','Where did we lose starts?','Ask across your offices and get an instant answer from your latest approved numbers, with the source attached.','Show me the answer','West accounted for the drop','West fell from 50 to 42 starts last month (−16%). All other offices held steady. Source · Office scorecards.']);
+let done=new Set();
+let deeper=false;
+function sample(){
+ const [symbol,label,title,before,action,after,benefit]=scenes[activeExample],handled=done.has(activeExample);
+ const ai=activeExample===5,follow=ai&&handled&&deeper;
+ const total=state.offices*12,left=scenes.length-done.size;
+ return `<div class="between sampleHead"><strong>${icon('layers')} Operations</strong><span>${icon('building')} ${officeLabel()}</span></div>
+ <div class="mockbody"><div class="between"><div><p class="tiny">Morning brief</p><h2>${left?left+(left===1?' item to review':' items to review'):'All reviewed'}</h2></div><div class="ring" style="--pct:${100*(total-left)/total}%"><b>${left?Math.min(99,Math.round(100*(total-left)/total)):100}%</b></div></div>
+ <div class="meter"><span>Daily items reviewed</span><strong>${total-left} of ${total}</strong></div>
+ <div class="sampleTabs">${scenes.map(([ic,l],i)=>`<button data-scene="${i}" aria-pressed="${activeExample===i}">${icon(done.has(i)?'check':ic)}${l}</button>`).join('')}</div>
+ <div class="example" aria-live="polite"><div class="exampleTitle">${icon(handled?'check-circle':symbol)}<strong>${follow?'Consults stayed flat':handled?after:ai&&state.offices===1?'Starts fell last month':title}</strong></div>
+ <p>${follow?'100 consults in both months. Starts per 100 consults fell from 50 to 42. Check follow-up on undecided cases first. Source · Consult report.':handled?ai&&state.offices===1?'Starts fell from 50 to 42 last month (−16%). Source · Monthly scorecard.':benefit:before}</p>
+ <button class="run" data-run>${ai&&handled&&!follow?'Did we see fewer consults?':handled?'Reset example':action}</button></div></div>`;
+}
+function dropdown(id,title,options,value){
+ return `<label for="${id}">${title}</label><div class="select"><select id="${id}">${Object.entries(options).map(([k,name])=>`<option value="${k}" ${k===value?'selected':''}>${name}</option>`).join('')}</select>${icon('chevron-down')}</div>`;
+}
+const labels=obj=>Object.fromEntries(Object.entries(obj).map(([k,text])=>[k,text[0]]));
+function systems(){
+ return `<div class="heading"><p class="eyebrow">Your tools</p><h1 tabindex="-1">What do you <em>use today?</em></h1>
+ <p class="lead">I’ll work with the tools your team already knows. It’s fine to leave anything you’re unsure about for me to check.</p></div>
+ <div class="columns"><div>
+ ${dropdown('work','Where do you get work email?',labels(workspaces),state.work)}
+ ${dropdown('vendor','Which software do you use for appointments?',Object.fromEntries(vendors.map(v=>[v,v])),state.vendor)}
+ <div id="connections" ${state.vendor==='No practice software'?'hidden':''}>
+ ${dropdown('route','How can we get daily office totals?',labels(routes),state.route)}
+ </div>
+ <details class="other"><summary>${icon('plus')} Add other tools <span>(optional)</span></summary>
+ <p>Pick any you use so I can plan what to keep. I’ll confirm any extra connections and costs with you first.</p>
+ ${extraTools.map(([group,items],i)=>`<fieldset><legend>${group}</legend><div class="chips">${items.map((name,j)=>`<button data-tool="${i}-${j}" aria-pressed="${state.extras.includes(i+'-'+j)}">${name}</button>`).join('')}</div></fieldset>`).join('')}</details>
+ </div><aside class="sticky"><div class="card" id="systemDetails" aria-live="polite">${connection()}</div>${next('Review features',true)}</aside></div>`;
+}
+const toolNames=()=>state.extras.map(code=>{const [i,j]=code.split('-');return extraTools[i][1][j]});
+function connection(){
+ return `<p class="tiny">What that means for you</p>
+ <div class="detail">${icon('mail')}<div><b>Team access</b><p>${workText()}</p></div></div>
+ <div class="detail">${icon('chart')}<div><b>Daily office numbers</b><p>${routes[state.route][1]}</p></div></div>
+ ${state.extras.length?`<p class="note">Tools to review together · ${toolNames().join(', ')}</p>`:''}
+ <p class="fine">No passwords or patient information needed.</p>`;
+}
+
+const examples=[
+ ['Operations','Where should I send help this morning?','North has 6 open requests, including all 3 overdue items. West has 2, both due tomorrow. Start with North.','Team requests · Today','What’s overdue?','Two equipment checks and one supply request. All three are assigned to the office lead.','Overdue tasks · Today'],
+ ['Doctor','How many consults became starts?','Of 100 consults last month, 62 led to a start. That’s 62%, up from 57% the month before.','Monthly consult and start counts','What happened to the other 38?','26 are still deciding and 12 declined. Of the 26 still deciding, 15 have no next call scheduled.','Consult follow-up report · Last month'],
+ ['Owner','Where did starts fall last month?','West dropped from 50 starts to 42, down 16%. North stayed at 55.','Office scorecards · Last two months','Did West have fewer consults?','No. West saw 100 consults in each month. Starts per 100 consults fell from 50 to 42. Check follow-up before spending more on marketing.','Consult report · Last two months'],
+ ['Privacy','Can I see the patient list?','No. This connection only has approved summary numbers. It cannot retrieve patient records.','Request blocked · No records returned']
+];
+const privacy='I’ll limit each person to approved office summaries, block access to patient records and private files, suppress small groups that could identify someone and test permissions before launch. The connection is read-only.';
+let question=1,followUp=false;
+function answer(){
+ const [,q,a,source,q2,a2,source2]=examples[question];
+ return `<div class="askResult" aria-live="polite"><b>${q}</b><p>${a}</p><small>${icon(question===3?'lock':'database')} ${source}</small>${q2?followUp?`<div class="reply"><b>${q2}</b><p>${a2}</p><small>${icon('database')} ${source2}</small></div>`:`<button class="run" data-follow>${q2}</button>`:''}</div>`;
+}
+function aiDemo(){
+ return `<div class="aiDemo"><div class="between"><b>Try a question</b><span>Sample data</span></div>
+ <div class="chips">${examples.map(([title],i)=>`<button data-question="${i}" aria-pressed="${question===i}">${title}</button>`).join('')}</div>
+ <div id="answer">${answer()}</div>
+ <details><summary>${icon('shield')} How access works ${icon('chevron-down')}</summary><p>${privacy}</p><p>We’ll review your AI provider, data handling and permissions together. Any provider subscription is separate.</p></details></div>`;
+}
+
+function selection(){
+ const {items,months}=estimate(state);
+ return `<div class="between"><p class="tiny">Your platform</p><button class="link" data-clear ${items.length?'':'hidden'}>Clear all</button></div>
+ <h2>${items.length} ${items.length===1?'feature':'features'}</h2>
+ <p class="muted">${officeLabel()} · ${state.vendor==='Not sure'?'Software to confirm':state.vendor}</p>
+ <div class="picklist">${items.map(m=>`<button data-remove="${m.id}" aria-label="Remove ${m.title}">${icon(m.icon)} ${m.title} ${icon('x')}</button>`).join('')||'<p class="muted">Pick your first feature or add the starter set. You can change any selection.</p>'}</div>
+ <p class="fine">Every build includes role-based access, a shared office directory, testing, training and source code handover.</p>
+ ${items.length?`<div class="between duration" role="status"><span>Estimated build</span><b>${months} months</b></div>`:''}`;
+}
+const compact=()=>state.picks.length?state.picks.length+(state.picks.length===1?' feature':' features')+' · '+estimate(state).months+' months':'Select a feature to continue';
+function features(){
+ return `<div class="heading"><p class="eyebrow">Your platform</p>
+ <h1 tabindex="-1">Choose what <em>helps your team.</em></h1>
+ <p class="lead">${state.picks.length?'I’ve selected a starting point based on your priorities. Change any choice.':'Explore one area at a time, or start with eight common features.'} Open “How it works” to see an example.</p></div>
+ <div class="columns picker"><div>
+ <div class="suggest between" ${state.picks.length?'hidden':''}><div><b>Start with the essentials</b><p>Daily tasks, team chat, scheduling and reporting.</p></div><button class="secondary" data-starter>Add starter set</button></div>
+ <div class="find"><label class="sr" for="find">Find a feature</label>${icon('search')}<input type="search" id="find" placeholder="Find a feature, like payroll or chat" autocomplete="off"></div>
+ <div class="between filter"><button class="link" data-mine aria-pressed="false">Show my picks</button><button class="link" data-special>Try the AI example</button></div>
+ <div id="choices">${choices()}</div>
+ <button class="custom" data-pick="custom" aria-pressed="${state.picks.includes('custom')}"><span><b>Need something else?</b><small>Add a custom request. You can describe it when you send your plan.</small></span><span class="box">${icon('check')}</span></button>
+ </div>
+ <aside class="sticky builder"><div id="selection" class="card">${selection()}</div>
+ <div class="dock"><div class="compact" id="compact" aria-live="polite">${compact()}</div>${next('See my plan',state.picks.length)}</div></aside></div>`;
+}
+let query='',mine=false;
+const countByGroup=i=>modules.filter(m=>m.id!=='custom'&&m.group===i&&state.picks.includes(m.id)).length;
+function countText(i){
+ const n=countByGroup(i);return n?n+' selected':sections[i][2].split(' ').filter(id=>id!=='custom').length+' options';
+}
+function choices(){
+ const found=sections.map(([g,ic,ids],i)=>{
+  const items=ids.split(' ').map(id=>modules.find(m=>m.id===id)).filter(m=>m.id!=='custom'&&(!mine||state.picks.includes(m.id))&&(!query||[g,m.title,m.action,m.value,contentByRole[m.id],m.id==='ai'?'AI Claude':'' ].join(' ').toLowerCase().includes(query)));
+  if(!items.length)return '';
+  return `<details class="group" data-group="${i}" ${query||mine?'open':''}><summary><span class="featureIcon">${icon(ic)}</span><span><b>${g}</b><small data-count="${i}">${countText(i)}</small></span>${icon('chevron-down')}</summary>
+  ${items.map(m=>`<article class="feature" data-id="${m.id}"><button data-pick="${m.id}" aria-pressed="${state.picks.includes(m.id)}">
+  <span><b>${m.title}</b><span class="value">${contentByRole[m.id]}</span></span><span class="box">${icon('check')}</span></button>
+  ${m.id==='ai'?aiDemo():`<details><summary>How it works ${icon('chevron-down')}</summary><p>${m.action}</p>
+  <div class="scenario"><div><span>When</span><p>${m.before}</p></div><div><span>Then</span><p>${m.after}</p></div></div></details>`}</article>`).join('')}</details>`;
+ }).join('');
+ return found||'<p class="muted">No matching features. Clear the search or add your own request below.</p>';
+}
+function updatePicks(){
+ document.querySelectorAll('[data-pick]').forEach(b=>b.setAttribute('aria-pressed',state.picks.includes(b.dataset.pick)));
+ document.querySelectorAll('[data-count]').forEach(el=>{el.textContent=countText(+el.dataset.count);el.classList.toggle('has',!!countByGroup(+el.dataset.count))});
+ $('#selection').innerHTML=selection();$('#compact').textContent=compact();$('#next').disabled=!state.picks.length;
+ $('[data-mine]').disabled=!state.picks.length;
+ $('[data-mine]').textContent=mine?'Show all areas':'Show my picks ('+state.picks.length+')';
+ $('[data-mine]').setAttribute('aria-pressed',mine);
+ $('.suggest').hidden=state.picks.length>0;
+ const full=starter.every(id=>state.picks.includes(id));$('[data-starter]').disabled=full;$('[data-starter]').textContent=full?'Starter set added':'Add starter set';progress();
+}
+function phases(e){
+ const rows=[['Agree on the day-to-day workflow',`Walk through the work with your team, confirm access and build a first dashboard for ${officeLabel()}.`]];
+ if(state.route==='browser')rows.push(['Automate report downloads','Check vendor permission, validate the totals and test alerts when the reporting screen changes.']);
+ const groupsSelected=groups.filter((g,i)=>e.items.some(m=>m.group===i&&m.id!=='custom'));
+ const split=Math.ceil(groupsSelected.length/2);
+ rows.push(['Build with your team',(groupsSelected.slice(0,split).join(' · ')||'Shared dashboard')+'. Try the first workflows together and test permissions.']);
+ rows.push(['Pilot at one office',(groupsSelected.slice(split).join(' · ')||'Team feedback')+'. Test real working scenarios and refine the exceptions.'+(state.picks.includes('ai')?' Check AI responses against approved reports and test blocked questions.':'')]);
+ rows.push(['Roll out & hand over','Train the team and transfer the code, documentation and administrator access to your practice.']);
+ return rows;
+}
+function dailyValue(items){
+ const verbs=['run the office day','plan coverage','coordinate the team','manage staff and pay','follow up on consults','review results','compare practice data','track supplies and deadlines','plan campaigns','manage files and apps'];
+ const selected=[...new Set(items.map(m=>m.group))];
+ const list=selected.slice(0,3).map(i=>verbs[i]);
+ if(items.some(m=>m.id==='ai')){const idx=list.indexOf(verbs[6]);if(idx>=0)list.splice(idx,1);list.unshift('get instant answers across your practice')}
+ if(items.every(m=>m.id==='custom'))return 'manage a workflow unique to your practice';
+ return new Intl.ListFormat('en').format(list.slice(0,3));
+}
+
+function plan(){
+ const e=estimate(state),provisional=e.items.length>12||state.picks.includes('custom')||state.route==='unknown'||state.route==='request'||state.route==='browser'||state.work==='unsure'||['Other system','Multiple systems','Not sure'].includes(state.vendor)||state.offices>8;
+ return `<div class="heading resultHead"><p class="eyebrow">Your practice platform</p><h1 tabindex="-1">Your <em>build plan.</em></h1>
+ <p class="lead">One place for your team to ${dailyValue(e.items)}. Built around ${state.offices===1?'your office':officeLabel()}.</p></div>
+ <div class="quote"><div class="prices">
+ <div><p>Estimated build fee</p><strong>${money(RATE)}</strong><small>USD per month</small></div>
+ <div><p>Estimated timeline</p><strong>${e.months} months</strong><small>From kickoff to handover</small></div>
+ </div>
+ <div class="own">${icon('check-circle')}<div><b>When the build ends, you own the platform.</b><p>You keep control of your data. After final payment, your practice owns the custom software, code and documentation, with full admin access. My build fee ends. Hosting, vendor subscriptions and third-party licenses stay separate.</p></div></div>
+ <p class="fine terms">Planning estimate for a first release. ${e.items.length>12||state.picks.includes('custom')?'You’ve selected a broader scope. We’ll agree on the first release together and price any later phases separately.':'I’ll confirm scope and data access with you before we start.'} ${state.route==='browser'?'Includes one extra month for permitted automated report downloads.':''} ${state.picks.includes('ai')?'AI setup is included. Provider fees are separate.':''}</p>
+ <details class="breakdown"><summary>Full estimate and timing ${icon('chevron-down')}</summary>
+ <div class="bill"><div><span>${e.months} payments of ${money(RATE)}</span><b>${money(e.total)} estimated total</b></div><div><span>Design, development, pilot &amp; handover</span><b>4 months</b></div>${e.extra.map(t=>`<div><span>${t}</span><b>+1 month</b></div>`).join('')}</div>
+ <p class="fine">${provisional?'This estimate is provisional. We’ll confirm access, office needs and scope before agreeing on a price.':'We’ll confirm scope and data access before agreeing on a price.'} The schedule assumes timely access and feedback. Vendor approval delays, taxes, extra integrations and ongoing support are excluded.</p></details></div>
+ <div class="planTools">${sentPlan===dest()?'<strong class="received">✓ Plan sent to Cory</strong>':'<button class="primary" data-contact>Send my plan to Cory</button>'}<button class="secondary" data-share>${icon('link')} Copy plan link</button><button class="secondary" data-print>${icon('doc')} Print / Save PDF</button><button class="link" data-page="2">Edit features</button></div>
+ <div id="fallback" hidden><label for="shareurl">Copy this link</label><input id="shareurl" readonly></div>
+ <div class="report">
+ <section><div class="between"><h2>Your selected features</h2><button class="link" data-page="2">Edit features</button></div>
+ <p class="lead">A shared dashboard with office totals, role-based access, a team directory and a record of changes across ${officeLabel()}.</p>
+ ${e.items.map(m=>`<article class="item"><div class="featureIcon">${icon(m.icon)}</div><div><h3>${m.title}</h3><p>${m.action}</p><p class="benefit">${contentByRole[m.id]}</p>${m.id==='ai'?`<p>${privacy}</p>`:''}</div></article>`).join('')}
+ </section>
+ <div><section class="setup"><div class="between"><h2>Your setup</h2><button class="link" data-page="0">Edit priorities</button></div>
+ <h3>${state.work==='unsure'?'Email setup to confirm':workspaces[state.work][0]}</h3><p>${workText()}</p><div class="between"><h3>${state.vendor==='Not sure'?'Practice software to confirm':state.vendor}</h3><button class="link" data-page="1">Edit tools</button></div><p>${routes[state.route][1]}</p>
+ ${extraTools.map(([group,names,note])=>{const values=names.filter(name=>toolNames().includes(name));return values.length?`<h3>${values.join(', ')}</h3><p>${note}</p>`:''}).join('')}
+ ${state.extras.length?'<p class="fine">I’ll review these tools with you. Any extra integrations will be quoted separately.</p>':''}</section>
+ <section class="roadmap"><h2>Delivery timeline</h2>${phases(e).map(([k,t],i)=>`<article><span>Month ${i+1}</span><h3>${k}</h3><p>${t}</p></article>`).join('')}</section></div></div>
+ <div class="finish"><h2>Want a confirmed price and timeline?</h2><p>I’ll check what your systems support, confirm the timeline and flag any extra costs before we start.</p>
+ <div class="actions">${sentPlan===dest()?'':'<button class="primary" data-contact>Send my plan to Cory</button>'}<a class="secondary" href="https://calendly.com/corylawing/free-discovery-call-with-cory-lawing" target="_blank" rel="noopener">Book a call</a><button class="link" data-reset>Start over</button></div></div>
+ <p class="printOnly">Cory Lawing · corylawing@gmail.com · corylawing.github.io/cory-lawing/practice/</p>`;
+}
+function officeChange(n){
+ state.offices=Math.min(99,Math.max(1,parseInt(n,10)||1));
+ $('#locations').value=state.offices;
+ $('[data-adjust="-1"]').disabled=state.offices===1;$('[data-adjust="1"]').disabled=state.offices===99;
+ $('#sample').innerHTML=sample();progress();
+}
+function updateSystem(){
+ $('#connections').hidden=state.vendor==='No practice software';
+ $('#route').value=state.route;
+ $('#systemDetails').innerHTML=connection();$('#next').disabled=!allowed(2);progress();
+}
+document.addEventListener('change',e=>{
+ if(['work','route'].includes(e.target.id)){state[e.target.id]=e.target.value;updateSystem()}
+ if(e.target.id==='vendor'){
+  if(e.target.value==='No practice software')state.route='manual';
+  else if(e.target.value==='Excel or Google Sheets')state.route='file';
+  else if(state.vendor==='No practice software')state.route='unknown';
+  state.vendor=e.target.value;updateSystem();
+ }
+ if(e.target.id==='locations')officeChange(e.target.value);
+});
+document.addEventListener('input',e=>{
+ if(e.target.id==='find'){query=e.target.value.toLowerCase().trim();$('#choices').innerHTML=choices();updatePicks()}
+ if(e.target.id==='locations'){
+  e.target.value=e.target.value.replace(/\D/g,'');
+  if(+e.target.value>0)officeChange(e.target.value);
+ }
+});
+document.addEventListener('click',async e=>{
+ const b=e.target.closest('button');if(!b||b.disabled)return;
+ const d=b.dataset;
+ if('page' in d){
+  if(+d.page===3&&page!==3&&dest()!==sentPlan)openContact();
+  else go(+d.page);
+  return;
+ }
+ if(d.adjust)officeChange(state.offices+Number(d.adjust));
+ if(d.goal){
+  const before=suggested(),on=state.goals.includes(d.goal);
+  state.goals=on?state.goals.filter(k=>k!==d.goal):[...state.goals,d.goal];
+  const after=suggested();
+  if(on)state.picks=state.picks.filter(k=>!before.has(k)||after.has(k));
+  else state.picks=[...new Set([...state.picks,...priorities.find(g=>g[0]===d.goal)[3]])];
+  activeExample=priorities.find(g=>g[0]===d.goal)[4];$('#sample').innerHTML=sample();
+  b.setAttribute('aria-pressed',!on);$('#suggestions').textContent=pickHint();progress();
+ }
+ if(d.tool){
+  const on=state.extras.includes(d.tool);
+  state.extras=on?state.extras.filter(k=>k!==d.tool):[...state.extras,d.tool];
+  b.setAttribute('aria-pressed',!on);updateSystem();
+ }
+ if('scene' in d||'run' in d){
+  if('scene' in d)activeExample=+d.scene;
+  else if(activeExample===5&&done.has(5)&&!deeper)deeper=true;
+  else if(done.has(activeExample)){done.delete(activeExample);deeper=false}else done.add(activeExample);
+  $('#sample').innerHTML=sample();$('scene' in d?'[data-scene="'+activeExample+'"]':'[data-run]').focus({preventScroll:true});
+ }
+
+ if('question' in d){
+  followUp=false;question=+d.question;document.querySelectorAll('[data-question]').forEach(x=>x.setAttribute('aria-pressed',x===b));$('#answer').innerHTML=answer();
+ }
+ if('follow' in d){followUp=true;$('#answer').innerHTML=answer()}
+ if('mine' in d||'special' in d){
+   mine='mine' in d?!mine:false;query='';$('#find').value='';$('#choices').innerHTML=choices();updatePicks();
+   if('special' in d){const a=$('[data-id="ai"]');a.closest('.group').open=true;a.scrollIntoView({block:'start'});a.querySelector('button').focus({preventScroll:true})}
+ }
+ if('pick' in d||'remove'in d||'starter'in d||'clear'in d){
+  const id=d.pick||d.remove;
+  if('starter'in d)state.picks=[...new Set([...state.picks,...starter])];
+  else if('clear'in d)state.picks=[];
+  else state.picks=state.picks.includes(id)?state.picks.filter(k=>k!==id):[...state.picks,id];
+  if(mine){if(!state.picks.length)mine=false;$('#choices').innerHTML=choices()}
+  updatePicks();
+  if('starter'in d)say('Starter set added. Choose any extras below.');
+  if('remove'in d)($('#selection [data-remove]')||$('[data-starter]')).focus({preventScroll:true});
+ }
+ if('share'in d){
+  try{await navigator.clipboard.writeText(planURL());say('Plan link copied')}
+  catch{$('#fallback').hidden=false;$('#shareurl').value=planURL();$('#shareurl').select()}
+ }
+ if('print'in d){$('.breakdown').open=true;window.print()}
+ if('reset'in d){sentPlan='';deeper=false;followUp=false;question=1;state=empty();done.clear();activeExample=0;$('#inquiry').reset();go(0)}
+ if('contact'in d)openContact();
+ if(b.id==='preview'){$('#contact').close();go(3)}
+ if(b.id==='close')$('#contact').close();
+});
+function openContact(){
+ const e=estimate(state),preview=page!==3;
+ $('#dialogtitle').textContent=preview?'Get your build plan':'Send your plan to Cory';
+ $('#summary').textContent=officeLabel()+' · '+e.items.length+(e.items.length===1?' feature':' features')+' · Estimated '+e.months+' months at '+money(RATE)+' USD per month';
+ $('#preview').hidden=!preview;
+ $('#inquiry button[type=submit]').textContent=preview?'Send to Cory & view my plan':'Send my plan to Cory';
+ $('#sent').textContent='';$('#contact').showModal();
+}
+function leadMessage(data){
+ const price=estimate(state);
+ return [
+  'Practice — '+(data.get('practice').trim()||'Not provided')+' · '+officeLabel(),
+  'Priorities — '+(priorities.filter(([id])=>state.goals.includes(id)).map(p=>p[1]).join(' / ')||'Picked features directly'),
+  'Email — '+workspaces[state.work][0],
+  'Practice software — '+state.vendor,
+  'Data access — '+routes[state.route][0],
+  'Other tools — '+(toolNames().join(', ')||'None selected'),
+  'Requested features ('+price.items.length+')',
+  ...sections.flatMap(([label],i)=>{const items=price.items.filter(m=>m.group===i);return items.length?[label+' — '+items.map(m=>m.title).join(', ')]:[]}),
+  'Initial estimate — '+price.months+' months at '+money(RATE)+' USD per month, '+money(price.total)+' estimated total',
+  ...price.extra,
+  ...phases(price).map(([title],i)=>'Month '+(i+1)+' — '+title),
+  'Notes — '+(data.get('note').trim()||'None'),
+  'Review the complete plan',planURL()
+ ].join('\n');
+}
+$('#contact').addEventListener('cancel',e=>{if(sending)e.preventDefault()});
+$('#inquiry').addEventListener('submit',async e=>{
+ e.preventDefault();
+ const form=e.target,data=new FormData(form),msg=$('#sent'),submit=form.querySelector('button[type=submit]');
+ if(data.get('botcheck')||sending)return;
+ if(!data.get('name').trim()){msg.textContent='Please enter your name.';return}
+ const snapshot=dest(),controller=new AbortController(),timer=setTimeout(()=>controller.abort(),15000);
+ sending=submit.disabled=$('#preview').disabled=$('#close').disabled=true;msg.textContent='Sending…';
+ try{
+  const result=await fetch('https://api.web3forms.com/submit',{signal:controller.signal,method:'POST',headers:{'Content-Type':'application/json',Accept:'application/json'},body:JSON.stringify({access_key:'59ba68c1-4fa5-42d8-bdcb-5ec79796e2cb',name:data.get('name').trim(),email:data.get('email'),subject:'Practice platform plan from Cory Lawing’s website',from_name:'Practice planner',message:leadMessage(data)})});
+  if(!result.ok||!(await result.json()).success)throw Error();
+  sentPlan=snapshot;form.reset();$('#contact').close();
+  if(dest()===snapshot){if(page!==3)go(3);else render()}
+  say('Plan sent to Cory.');
+ }catch{
+  msg.textContent='Delivery unconfirmed. Try again or ';
+  const link=document.createElement('a');link.textContent='email your plan to Cory';link.href='mailto:corylawing@gmail.com?subject=Practice%20platform%20plan&body='+encodeURIComponent(planURL());msg.append(link,'.');
+ }finally{clearTimeout(timer);sending=submit.disabled=$('#preview').disabled=$('#close').disabled=false}
+});
+function restore(){
+ if($('#contact').open)$('#contact').close();
+ const valid=readPlan();
+ if(!valid&&['#systems','#features'].includes(location.hash))try{readPlan(sessionStorage.getItem('practiceDraft')||'',true)}catch{}
+ page=valid?3:location.hash==='#features'&&allowed(2)?2:location.hash==='#systems'&&allowed(1)?1:0;
+ if(location.hash&&!page){if(location.hash.startsWith('#plan'))say('This plan link is incomplete. Please make a new plan.');history.replaceState({},'',location.pathname)}
+ mine=false;query='';render();
+}
+window.addEventListener('popstate',restore);restore();
+
+</script>
+</body>
+</html>
