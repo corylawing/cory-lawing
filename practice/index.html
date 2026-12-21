@@ -779,6 +779,64 @@ main:has(.showroom){padding-top:34px;padding-bottom:140px}
 }
 @media(prefers-reduced-motion:no-preference){.homeChart{animation:show .2s ease-out}}
 @media print{#returns .returnLine p,#returns .fine,#returns .returnLine b{color:#1c3143}.impact td span{display:inline}.roiGrid #returns{break-inside:avoid}}
+/* Compare a normal workday with the two-year payback target. */
+.roi>.fine{max-width:76ch;margin-top:8px}
+.roiGrid>*{min-width:0}
+.timeControl{scroll-margin-top:24px}
+.timeControl .between{flex-wrap:nowrap}
+.timeControl label{font-size:1.04rem;line-height:1.27}
+#dayValue{color:#aaceff;white-space:nowrap;font-size:1.28rem;font-weight:600;letter-spacing:-.03em}
+#dayMinutes{display:block;width:100%;margin:1px 0;min-height:44px;background:transparent;accent-color:#79afff;cursor:pointer;padding:0;border:0}
+.roiGrid .valuePanel p:not(.tiny){margin-top:7px;line-height:1.42}
+#tracking{margin-top:0}
+.valueFacts{display:grid;grid-template-columns:1fr 1.15fr;gap:12px;border-top:1px solid var(--line);margin:18px 0 10px;padding-top:16px}
+.valueFacts strong{display:block;letter-spacing:-.045em;font-size:clamp(1.42rem,2.1vw,2rem);font-weight:550;line-height:1.25}
+.valueFacts span{display:block;font-size:.86rem;color:#c1d3eb;margin-top:4px;line-height:1.35}
+.valueFacts>div:first-child strong{color:var(--green)}
+.valueGoal{border:1px solid #6f9be266;border-radius:14px;background:#1f417644;margin:18px 0 6px;padding:15px 16px}
+.valueGoal>b{font-size:1.07rem;letter-spacing:-.02em;line-height:1.36;display:block}
+.valueGoal p{font-size:.95rem;color:#d4e4ff}
+.valueGoal button{display:flex;align-items:center;gap:8px;background:#c8e0ff;color:#09254b;padding:9px 14px;min-height:44px;border-radius:10px;font-size:.96rem;margin-top:12px}
+.valueGoal button:hover{color:#06122b;background:#f3f9ff}
+#returns .returnLine .between{display:grid;grid-template-columns:1.25fr 1fr;gap:10px;margin:12px 0!important;line-height:1.3}
+.returnLine .between strong{text-align:right}
+.yearDetails summary{min-height:50px;width:100%;justify-content:space-between}
+@media(max-width:900px){.roiGrid>.valuePanel{grid-row:1}.roiGrid{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:500px){
+ .timeControl label{font-size:1rem}
+ .valueGoal{padding:13px}
+ .valueFacts strong{font-size:1.4rem}
+ .valueFacts span{font-size:.81rem}
+ .cashInput{grid-template-columns:minmax(0,1fr) 132px;font-size:.92rem}
+ .amount input{font-size:16px}
+}
+@media print{
+ #dayMinutes,.timeControl button,.valueGoal button{display:none!important}
+ .valuePanel,.valuePanel *{color:#121e35!important;background:none}
+ .valueFacts,.valueGoal{margin:5px 0;padding:5px}
+ .valuePanel .returnLine,.yearDetails summary{padding:3px 0;min-height:0}
+ .roiGrid>.valuePanel{break-inside:avoid}
+}
+.seatPicker{margin:12px 0 16px}
+.seatPicker h3{margin:12px 0 7px}
+.seatRows{margin:13px 0 10px;display:grid;gap:6px}
+.seatLine{padding:10px 12px;display:flex;align-items:center;gap:11px;font-size:.98rem;line-height:1.28;cursor:pointer;background:#0c1626;border:1px solid var(--line);border-radius:11px}
+.seatLine input{width:20px;height:20px;margin:0;accent-color:#478aff;flex:none}
+.seatLine:has(:checked){background:#11284a;border-color:#528ada}
+.seatLine small,.workMath small{display:block;font-weight:400;margin-top:3px}
+.seatLine b{margin-left:auto;text-align:right;font-size:.93rem}
+#seatHint{color:#b4d4ff}
+.annualFees{margin:13px 0 9px;font-size:.95rem;color:#c6d6ef}
+.annualFees b{color:var(--green)}
+.workMath{padding:6px 0;border-bottom:1px solid var(--line)}
+.workMath small{font-size:.84rem}
+.workMath span:first-letter{text-transform:uppercase}
+@media(min-width:901px){.valuePanel{position:sticky;top:15px;align-self:start}}
+@media print{.seatLine:not(:has(:checked)){display:none}.seatLine{background:none;color:black;padding:3px}.seatLine small,.annualFees b,#seatHint{color:#142434}.valuePanel{position:static}}
+.compareApps{display:none}
+.seatPicker{scroll-margin:20px}
+@media(max-width:900px){.compareApps{display:flex;align-items:center;gap:8px;min-height:44px}}
+@media print{.compareApps{display:none!important}}
 
 </style>
 </head>
@@ -1418,8 +1476,8 @@ function systems(){
  <div class="tiles">${mailChoices(Object.keys(mailTitles).slice(2))}</div></details></fieldset>
  <div id="connections">${connections()}</div>
  <div id="writeback">${writeback()}</div>
- <details class="other"><summary>${icon('plus')} Other tools you use <span>(optional)</span></summary>
- <p>Pick any you want to keep. I’ll check how they fit together.</p>
+ <details class="other"><summary>${icon('plus')} Which other tools do you pay for? <span>(optional)</span></summary>
+ <p>Pick your current tools. I’ll show which subscriptions the app could replace, and you can adjust the savings.</p>
  ${extraTools.map(([group,items],i)=>`<fieldset><legend>${group}</legend><div class="chips">${items.map((name,j)=>`<button data-tool="${i}-${j}" aria-pressed="${state.extras.includes(i+'-'+j)}">${name}</button>`).join('')}</div></fieldset>`).join('')}</details>
  </div><aside class="sticky builder"><div class="card" id="systemDetails" aria-live="polite">${connection()}</div>
  <div class="dock"><div class="compact" id="sysCount">${compact()}</div><div class="actions"><button class="secondary" data-page="0">Back</button><button class="primary" data-page="3">See my plan ${icon('arrow-right')}</button></div></div></aside></div>`;
@@ -1566,26 +1624,90 @@ function extraSummary(e){
 }
 const blankROI=()=>({});let roi=blankROI();
 const fields=[
- ['tools','Subscriptions you could cancel','USD / month'],
+ ['tools','Monthly subscriptions you’d cancel','USD / month'],
  ['cost','Hosting, AI and other new fees','USD / month'],
  ['support','Optional support from month 4','USD / month'],
  ['hours','Time saved across the whole team','hours / week'],
  ['wage','Average hourly staff cost','USD / hour'],
- ['paid','Of those hours, how many would cut payroll?','hours / week']
+ ['paid','Of those hours, how many would cut payroll?','hours / week'],
+ ['other','Other expenses you could avoid','USD / month']
 ];
 const dollars=x=>(x<0?'−':'')+money(Math.round(Math.abs(x)));
+// USD list price examples per paid user per month, reviewed December 2026.
+// A product is only suggested when a selected feature can replace the relevant use.
+const rateCards=[
+ ['Slack','Pro',7.25,'chat','chat','https://slack.com/pricing'],
+ ['Asana','Starter',10.99,'tasks','day tasks board tickets','https://asana.com/pricing'],
+ ['Trello','Standard',5,'tasks','day tasks board tickets','https://trello.com/pricing'],
+ ['ClickUp','Core',9,'tasks','day tasks board tickets','https://clickup.com/faqs'],
+ ['Monday.com','Basic',9,'tasks','day tasks board tickets','https://monday.com/pricing'],
+ ['Notion','Plus',10,'docs','day docs guide board','https://www.notion.com/pricing'],
+ ['Deputy','Lite',5,'shifts','schedule clock rules','https://www.deputy.com/pricing?country_code=US'],
+ ['When I Work','',null,'shifts','schedule clock rules','https://wheniwork.com/pricing']
+];
+function softwareModel(e){
+ const used=toolNames(),seen=new Set(),rows=[];
+ for(const [name,plan,price,kind,ids,link] of rateCards){
+  if(!ids.split(' ').some(id=>state.picks.includes(id)))continue;
+  const rate=price??(state.offices===1?2.5:5);
+  const selected=own(roi,'seat_'+name)?roi['seat_'+name]:used.includes(name)&&!seen.has(kind);
+  if(selected)seen.add(kind);
+  rows.push({name,link,rate,selected,kind,label:name+(plan?' '+plan:''),period:kind==='shifts'?'monthly':'annual billing'});
+ }
+ const seats=roi.seats??8*state.offices;
+ const total=Math.round(rows.filter(r=>r.selected).reduce((sum,r)=>sum+r.rate*seats,0)*100)/100;
+ return {rows,seats,total};
+}
+function softwareOptions(e){
+ const {rows,seats}=softwareModel(e);
+ if(!rows.length)return '';
+ return `<div class="seatPicker"><h3 tabindex="-1">What could you stop paying for?</h3>
+ <p class="fine">Select paid plans you can cancel. Uncheck tools you’ll keep.</p>
+ <label class="cashInput" for="paidSeats"><span>Paid users per app across all offices</span><span class="amount"><input id="paidSeats" type="text" inputmode="numeric" maxlength="5" value="${seats}"><small>users</small></span></label>
+ <p class="fine">The example starts with 8 users per office.</p>
+ <div class="seatRows">${rows.map(r=>`<label class="seatLine"><input type="checkbox" data-product="${r.name}" ${r.selected?'checked':''}><span>${r.label}<small>${usd(r.rate)}/user per month${r.period==='annual billing'?', billed yearly':''}</small></span><b data-bill="${r.name}">${usd(r.rate*seats)}/mo</b></label>`).join('')}</div>
+ <p class="fine" id="seatHint" aria-live="polite">${seatNote(e)}</p><button class="link compareApps" data-roi>See updated results ${icon('arrow-right')}</button></div>`;
+}
+function seatNote(e){
+ const {total,rows}=softwareModel(e);
+ if(own(roi,'tools'))return 'Using the monthly bill you entered below. Change a plan or the user count to use list prices again.';
+ return rows.some(r=>r.selected)?usd(total*12)+' per year in subscription fees if you cancel the selected plans.':'No software savings counted yet. Select a plan or enter your actual monthly bill below.';
+}
+function refreshSoftware(e){
+ const {rows,seats}=softwareModel(e);
+ if(!rows.length)return;
+ if(document.activeElement!==$('#paidSeats'))$('#paidSeats').value=seats;
+ document.querySelectorAll('[data-product]').forEach((el,i)=>el.checked=rows[i].selected);
+ document.querySelectorAll('[data-bill]').forEach((el,i)=>el.textContent=usd(rows[i].rate*seats)+'/mo');
+ $('#seatHint').textContent=seatNote(e);
+}
+// Each entry describes one office's weekly routine. The largest applicable
+// activity per area counts, to avoid stacking overlapping steps.
+const activities=[
+ ['day',10,2,3,'opening and closing handoffs'],
+ ['brief',5,1,7,'morning updates'],['huddle',5,3,3,'team huddles'],['tasks',10,1,3,'task follow-ups'],
+ ['schedule',5,2,5,'staffing changes'],['rules',5,1,6,'shift assignments'],['leave',3,2,4,'leave requests'],
+ ['chat',5,4,3,'daily message searches'],['alerts',5,2,2,'missed message follow-ups'],
+ ['pay',1,1,30,'payroll reviews'],['clock',5,1,5,'time entry checks'],
+ ['consult',10,1,4,'consult follow-ups'],['calls',10,1,3,'call list updates'],
+ ['score',5,1,8,'office scorecard updates'],['report',1,1,25,'report reviews'],
+ ['central',5,1,8,'report exports'],['ai',5,1,10,'report lookups'],['writeback',10,1,3,'duplicate entries'],
+ ['supplies',3,1,7,'stock checks'],['referrals',5,1,4,'referral updates'],['docs',5,1,3,'policy searches']
+];
 function basis(e){
- const weights=[20,30,15,20,20,25,25,15,15,10];
- const areas=sections.map(([g],i)=>{
-  const n=e.items.filter(m=>m.group===i&&m.id!=='custom').length;
-  return [g,n?Math.round(weights[i]*(1+.5*Math.min(n-1,3))):0];
- }).filter(a=>a[1]);
+ const areas=[];
+ sections.forEach(([label],i)=>{
+  const items=e.items.filter(m=>m.group===i&&m.id!=='custom');
+  if(!items.length)return;
+  const best=activities.filter(([id])=>items.some(m=>m.id===id)).map(([,times,people,minutes,work])=>[work,times*people*minutes,times,people,minutes]).sort((a,b)=>b[1]-a[1])[0];
+  areas.push(best||[items[0].title,15,3,1,5]);
+ });
  const hours=Math.round(areas.reduce((sum,a)=>sum+a[1],0)*state.offices/6)/10;
- const pairs=[['chat','Slack Basecamp'],['tasks','Asana Monday.com Trello ClickUp Basecamp'],['schedule','Deputy'],['learn','Trainual'],['records','BambooHR'],['score','Gaidge'],['supplies','Dentira Method ZenSupplies']];
- const candidates=toolNames().filter(n=>pairs.some(([id,tools])=>state.picks.includes(id)&&tools.split(' ').includes(n))||(n==='When I Work'&&state.picks.includes('schedule'))||(n==='Dental Intelligence'&&state.picks.includes('score')));
- const tools=candidates.length*50*state.offices;
+ const {total:tools,rows}=softwareModel(e);
+ const pairs=[['chat','Basecamp'],['tasks','Basecamp'],['learn','Trainual'],['records','BambooHR'],['score','Gaidge'],['score','Dental Intelligence'],['supplies','Dentira'],['supplies','Method'],['supplies','ZenSupplies']];
+ const candidates=toolNames().filter(n=>pairs.some(([id,name])=>state.picks.includes(id)&&name===n));
  const cost=50+state.offices*10+(state.picks.includes('ai')?50:0)+state.systems.length*10;
- return {areas,candidates,defaults:{hours,wage:30,paid:0,tools,cost,support:0}};
+ return {areas,candidates,rows,defaults:{hours,wage:30,paid:0,tools,cost,support:0,other:0}};
 }
 function inputs(e){
  const values={...basis(e).defaults,...roi};
@@ -1593,7 +1715,7 @@ function inputs(e){
 }
 function forecast(e,r=inputs(e)){
  const hours=Number(r.hours),paid=Math.min(hours,Number(r.paid)),wage=Number(r.wage),support=Number(r.support)||0;
- const early=(Number(r.tools)-Number(r.cost))*12+paid*wage*52;
+ const early=(Number(r.tools)+Number(r.other||0)-Number(r.cost))*12+paid*wage*52;
  const annual=early-support*12;
  const time=(hours-paid)*52*wage,free=(hours-paid)*52;
  function recover(value){
@@ -1607,73 +1729,117 @@ function forecast(e,r=inputs(e)){
 }
 function targets(e){return money(Math.ceil(e.total/24))}
 function durationText(n){
- return !n?'Never at this rate':n>60?'Beyond 5 years':n+' '+(n===1?'month':'months');
+ return !n?'No payback at this rate':n>60?'Over 5 years':n+' '+(n===1?'month':'months');
 }
 const qty=n=>n.toLocaleString('en-US',{maximumFractionDigits:2});
 const usd=n=>'$'+qty(n);
-function roiOutput(e){
- const v=inputs(e),f=forecast(e,v),weekly=f.free/52;
- const payroll=f.paid*v.wage*52/12;
- const change=amt=>Math.abs(amt)<.005?'Your costs stay the same':('You '+(amt>0?'save ':'spend ')+usd(Math.abs(amt))+(amt<0?' more':''));
- const activity=state.picks.some(k=>['consult','calls','pipeline'].includes(k))?'following up with families':state.picks.includes('schedule')?'helping patients at the front desk':'helping patients';
- const timeLabel=qty(weekly)+' '+(qty(weekly)==='1'?'hour':'hours');
- const lower=payroll?'Bills and payroll':'Lower bills alone';
- const five=f.years[4]+e.total;
- const monthly=v.tools?'You could cancel '+usd(v.tools)+' in monthly subscriptions':'You keep your current subscriptions';
- const balance=x=>{
-  const n=Math.round(Math.abs(x));
-  return n?`<td class="${x<0?'minus':'plus'}">${money(n)} <span>${x<0?'left':'ahead'}</span></td>`:'<td>Paid back</td>';
- };
- return `<h3>How long to cover the ${money(e.total)} build?</h3>
- <p class="fine payStart">Savings start after the ${e.months}-month build.</p>
- <div class="bothReturns"><div><small>${lower}</small><strong>${durationText(f.payback)}</strong></div>${f.time?`<div><small>Counting staff time too</small><strong>${durationText(f.withTime)}</strong></div>`:''}</div>
- <div class="returnLine"><b>${change(f.first/12)}${v.support?' per month on average in year 1':' each month'}</b>
- <p>${monthly}.${payroll?' You also save about '+usd(payroll)+' a month on payroll.':''} The app costs ${usd(v.cost)} a month to run.${v.support?' Support adds '+usd(v.support)+' a month starting in month 4.':''}</p>
- <p>${v.support?change(f.first)+' in year 1. From year 2, '+change(f.annual).toLowerCase()+' each year.':change(f.first)+' per year.'}${five>0&&five<e.total?' Over five years, that covers '+dollars(five)+' of the '+money(e.total)+' build.':''}</p></div>
- ${weekly>0?`<div class="returnLine"><b>Your team gets ${timeLabel} back each week</b>
- <p>That’s about ${Math.round(f.free).toLocaleString('en-US')} hours a year for work like ${activity}.${f.time?' At '+usd(v.wage)+' an hour, that’s about '+dollars(f.time)+' worth of staff time.':''}</p>
- <p>${f.time&&f.withTime&&f.withTime<=60&&f.withTime!==f.payback?'The '+f.withTime+'-month estimate assumes your team puts all of that time to use. ':''}You still pay for those hours.</p></div>`:''}
- <p class="chartHead"><b>How much of the build is left to cover?</b></p>
- <p class="fine chartKey">“Left” is what you still need to recover. “Ahead” is the benefit beyond the build cost.${f.time?' Only the last column counts time saved.':''}</p>
- <table class="impact"><thead><tr><th scope="col">Year</th><th scope="col">Money alone</th>${f.time?'<th scope="col">Money + staff time</th>':''}</tr></thead><tbody>
- ${f.years.map((n,i)=>`<tr><th scope="row">${i+1}</th>${balance(n)}${f.time?balance(n+(i+1)*f.time):''}</tr>`).join('')}</tbody></table>`;
+function valueExample(e){
+ if(state.picks.includes('day')&&e.items.length<=2)return ['See which opening and closing checks are still missing. The office lead can follow up before the first appointment or before the team goes home.','Example for opening and closing. The team member and office lead each save 3 minutes per handoff. That adds up to 12 minutes a day.'];
+ const example=e.items.find(m=>m.id==='schedule')||e.items.find(m=>m.id==='consult')||e.items.find(m=>m.id==='ai')||e.items[0];
+ return [example?example.value:'Estimate the time your team could save.', 'Count the minutes your team spends chasing updates, looking for information and entering the same details twice.'];
 }
+// Count paid hours and hours that can be reused only once. The target is total
+// minutes per office over 24 months, including the three months of free support.
+function twoYearGoal(e,v,f){
+ const needed=e.total+24*(v.cost-v.tools-(v.other||0))+21*v.support;
+ const perMinute=v.wage*state.offices*5*104/60;
+ const minutes=needed<=0?0:perMinute?Math.ceil(needed/perMinute-1e-9):null;
+ const cashGap=Math.max(0,Math.ceil(-f.years[1]/24-1e-9));
+ return {minutes,cashGap};
+}
+function timeOfDay(v){return v.hours*60/(5*state.offices)}
+function minuteText(n){return qty(n)+(n===1?' minute':' minutes')}
+
 function quickPayback(e){
- const f=forecast(e);return 'Money saved alone · '+durationText(f.payback)+(f.time?'<br>Counting staff time too · '+durationText(f.withTime):'');
+ const f=forecast(e);
+ return (f.time?'Including staff time · '+durationText(f.withTime)+'<br>':'')+'Cash payback · '+(f.payback?durationText(f.payback):'Not covered by savings');
+}
+function roiOutput(e){
+ const v=inputs(e),f=forecast(e,v),goal=twoYearGoal(e,v,f);
+ const hours=v.hours*52,net=f.first+f.time,avg=f.first/12;
+ const sample=!own(roi,'hours');
+ const costText=Math.abs(avg)<.005?'No change':usd(Math.abs(avg))+(avg<0?' more':' less');
+ const five=f.years[4]+f.time*5;
+ const timeText=goal.minutes===null?'Enter an hourly staff cost to see a time target.':goal.minutes===0?'Your other savings already cover the build and running costs within two years.':
+  'The target is '+minuteText(goal.minutes)+' per office each day at '+usd(v.wage)+' per hour.';
+ const within=f.years[1]+2*f.time>=-1e-7;
+ const balance=x=>Math.abs(x)<.5?'$0':(x<0?'−':'+')+dollars(Math.abs(x));
+ return `<div class="valueFacts"><div><strong>${qty(Math.round(hours*10)/10)} ${Math.round(hours*10)===10?'hour':'hours'}</strong><span>Saved per year for ${officeLabel()}</span></div>
+ <div><strong>${balance(net)}</strong><span>Annual value after running costs${v.support?' in year one':''}</span></div></div>
+ ${v.tools? `<div class="annualFees"><b>${usd(v.tools*12)} per year</b> in subscriptions you could cancel</div>`:''}
+ <p class="fine valueMath">${dollars(hours*v.wage)} in staff time${v.tools+v.other?' plus '+dollars(12*(v.tools+v.other))+' in expenses avoided':''} minus ${dollars(v.cost*12+v.support*9)} to run the app in year one. This excludes the one-time build cost. ${f.free?'Payroll only drops if you cut paid hours.':hours?'These hours would all reduce payroll.':''}</p>
+ ${softwareModel(e).rows.length?`<button class="link compareApps" data-compare>Check software savings ${icon('arrow-right')}</button>`:''}
+ <div class="returnLine"><b>When would you recover ${money(e.total)}?</b>
+ ${f.time?`<div class="between"><span>Including staff time</span><strong>${durationText(f.withTime)}</strong></div>`:''}
+ <div class="between"><span>Cash payback</span><strong>${f.payback?durationText(f.payback):'Not covered by savings'}</strong></div>
+ <p>${costText} in monthly expenses${v.support?' on average':''} in year one, excluding the build.</p>
+ ${five>=.5?`<p class="fiveBenefit"><b>${dollars(five)} ahead after five years</b>${f.time?', including the value of staff time.':' in cash savings.'} That’s after paying for the build and ongoing costs.</p>`:''}
+ </div>
+ <div class="valueGoal"><b>${within?'The numbers cover the build within two years':'What would bring payback down to two years?'}</b>
+ <p>${timeText} ${goal.minutes?((sample?'This example uses ':'Your estimate uses ')+minuteText(timeOfDay(v))+'.'):''}</p>
+ ${!within&&goal.minutes!==null&&goal.minutes>0&&goal.minutes<=240?`<button class="link" data-try-minutes="${goal.minutes}">Try ${minuteText(goal.minutes)} a day ${icon('arrow-right')}</button>`:''}</div>
+ <details class="yearDetails"><summary>See the five-year breakdown ${icon('chevron-down')}</summary>
+ <p class="fine">Each year shows the total since launch, after the ${money(e.total)} build and ongoing costs. A minus sign means costs still outweigh savings.${f.time?' The last column also counts the value of paid hours your team can use elsewhere.':''}</p>
+ <table class="impact"><thead><tr><th scope="col">Year</th><th scope="col">Cash only</th>${f.time?'<th scope="col">Cash + time</th>':''}</tr></thead><tbody>
+ ${f.years.map((n,i)=>`<tr><th scope="row">${i+1}</th><td>${balance(n)}</td>${f.time?`<td>${balance(n+(i+1)*f.time)}</td>`:''}</tr>`).join('')}</tbody></table>
+ <p class="fine">Year one starts after the ${e.months}-month build. ${goal.cashGap?'For a two-year payback in cash alone, you’d need another '+money(goal.cashGap)+' in monthly savings.':''} ${v.support?'Optional support starts in month four.':''}</p></details>`;
+}
+function timeControl(e){
+ const minutes=timeOfDay(inputs(e));
+ return `<div class="timeControl"><div class="between"><label for="dayMinutes">Minutes saved per office each workday</label><output for="dayMinutes" id="dayValue">${qty(minutes)} min</output></div>
+ <input type="range" min="0" max="${Math.max(60,Math.ceil(minutes))}" step="1" value="${Math.round(minutes)}" id="dayMinutes" aria-describedby="tracking">
+ <p id="tracking" class="fine">${valueExample(e)[1]}</p>
+ <button class="link" data-reset-time ${own(roi,'hours')?'':'hidden'}>Restore starting time</button></div>`;
 }
 function roiPanel(e){
- const {areas,candidates,defaults}=basis(e),values=inputs(e);
- return `<section class="roi" id="savings"><p class="eyebrow">Your estimated savings</p><h2>When would this <em>pay for itself?</em></h2>
- <p class="lead">These are sample numbers for ${officeLabel()} based on your ${e.items.length===1?'selected feature':e.items.length+' selected features'}. Change any number to see how it affects your estimate.</p>
+ const {areas,candidates,defaults,rows}=basis(e),values=inputs(e);
+ return `<section class="roi" id="savings"><p class="eyebrow">Time and money</p><h2>What does your practice <em>get back?</em></h2>
+ <p class="lead">${valueExample(e)[0]}</p>
+ <p class="fine">Based on ${officeLabel()}. Adjust these examples to match a typical workday.</p>
  <div class="roiGrid"><div>
  <div class="between"><b id="mode">${Object.keys(roi).length?'Your numbers':'Adjust the estimates'}</b><button class="link" data-recalc>Reset estimates</button></div>
- ${fields.map(([id,title,unit],i)=>`<label class="cashInput" for="v-${id}"><span>${title}</span><span class="amount"><input id="v-${id}" data-amount="${id}" inputmode="decimal" type="text" maxlength="9" value="${values[id]}" autocomplete="off"><small>${unit}</small></span></label>${i===0?`<p class="fine">${candidates.length?'Your app might replace '+candidates.join(', ')+'. Check your bills and enter only fees you can cancel.':'Keep this at zero unless the app would replace a paid subscription.'}</p>`:i===2?'<p class="fine">I include three months of service and maintenance after launch. Leave this at $0 if you won’t need additional help.</p>':i===5?'<p class="fine">For example, if you save 10 hours but only cut 2 hours of overtime, enter 2. If payroll stays the same, enter 0.</p>':''}`).join('')}
+ ${softwareOptions(e)}
+ ${fields.map(([id,title,unit],i)=>`<label class="cashInput" for="v-${id}"><span>${title}</span><span class="amount"><input id="v-${id}" data-amount="${id}" inputmode="decimal" type="text" maxlength="9" value="${+values[id].toFixed(2)}" autocomplete="off"><small>${unit}</small></span></label>${i===0?`<p class="fine">${candidates.length?'Check the actual bill for '+candidates.join(', ')+'. ':''}Enter the total you can stop paying across all offices. This total overrides the list prices.</p>`:i===2?'<p class="fine">I include three months of service and maintenance after launch. Leave this at $0 if you won’t need additional help.</p>':i===6?'<p class="fine">Count only costs you can verify, such as repeat delivery fees. Leave out subscriptions, staff time and payroll already counted above.</p>':i===5?'<p class="fine">For example, if you save 10 hours but only cut 2 hours of overtime, enter 2. If payroll stays the same, enter 0.</p>':''}`).join('')}
  <div class="mobileReturns" id="livePayback" aria-live="polite">${quickPayback(e)}</div>
  <p class="fine" id="paidHint" role="status"></p>
- <details class="math"><summary>Where the numbers come from ${icon('chevron-down')}</summary><p>Here’s how much time each office might save in a week. I limit the estimate for tasks that overlap.</p>
- ${areas.map(([name,time])=>`<div class="between"><span>${name}</span><b>${time} min</b></div>`).join('')}
- <p>${defaults.hours} hours across ${officeLabel()}, valued at $30 per hour. I assume your team keeps the same paid hours unless you tell me otherwise.</p>
- <p>For each matching tool, we allow $50 per office per month as an example. Running costs start at $50 per month plus $10 per office, $10 per listed practice system and $50 if you select AI. Check actual prices with your providers.</p>
- <p>I subtract the cost of running the app from what you save on subscriptions and payroll. I count each hour only once, either as lower payroll or as time your staff can spend on other work.</p><p>To recover the build cost in two years from bills and payroll alone, you’d need to save ${targets(e)} per month after expenses.</p></details>
- </div><div class="card" id="returns" aria-live="polite">${roiOutput(e)}</div></div>
- <p class="fine assumptions">USD estimates assume 52 weeks per year and steady usage. Taxes, financing and transition costs are excluded. Your edits appear in the PDF and any plan you send me. Shared links use the starting assumptions.</p>
+ <details class="math"><summary>Where the numbers come from ${icon('chevron-down')}</summary><p>Weekly examples for one office. Each row counts how often a task happens, who spends time on it and the minutes saved per person. Only one task per area counts to limit overlap.</p>
+ ${areas.map(([name,time,times,people,minutes])=>`<div class="between workMath"><span>${name}<small>${times} × ${people} ${people===1?'person':'people'} × ${minutes} min</small></span><b>${time} min</b></div>`).join('')}
+ <p>${defaults.hours} ${defaults.hours===1?'hour':'hours'} across ${officeLabel()}, valued at $30 per hour. I assume your team keeps the same paid hours unless you tell me otherwise.</p>
+ ${rows.length?`<p>Monthly USD examples per paid user, checked in December 2026. Pricing may depend on billing terms, minimum seats or discounts. Check your bill before counting a cancellation.</p>${rows.map(r=>`<div class="between"><a class="link" href="${r.link}" target="_blank" rel="noopener">${r.label} ${icon('external')}</a><span>${usd(r.rate)} · ${r.period}</span></div>`).join('')}`:''}
+ <p>Running costs start at $50 per month plus $10 per office, $10 per listed practice system and $50 if you select AI. Check actual prices with your providers.</p>
+ <p>I subtract running costs from the expenses and payroll you can avoid. I count each hour only once, either as lower payroll or as time your staff can spend on other work.</p><p>To recover the build cost in two years from bills and payroll alone, you’d need to save ${targets(e)} per month after expenses.</p></details>
+ </div><div class="card valuePanel">${timeControl(e)}<div id="returns" aria-live="polite">${roiOutput(e)}</div></div></div>
+ <p class="fine assumptions">The example uses five workdays per week and 52 weeks per year. The time target rounds up to a whole minute. All amounts are in USD. Taxes, financing and transition costs are excluded. Your edits appear in the PDF and any plan you send me. Shared links use the starting assumptions.</p>
  <div class="actions"><button class="primary" data-contact>Review the numbers with Cory</button><button class="secondary" data-print>Save as PDF</button></div></section>`;
 }
 function roiEmail(e){
- const f=forecast(e),v=inputs(e);
+ const f=forecast(e),v=inputs(e),goal=twoYearGoal(e,v,f);
  return ['Estimated savings after launch',
- ...fields.map(([k,label,units])=>label+' — '+(k==='paid'?f.paid:v[k])+' '+units+(own(roi,k)?' (edited)':' (suggested)')),
- 'Hours available for other work each year — '+Math.round(f.free),'First-year savings on bills and payroll, excluding the build fee — '+dollars(f.first),
+ ...(!own(roi,'tools')?softwareModel(e).rows.filter(r=>r.selected).map(r=>'Potential replacement — '+r.label+' at '+usd(r.rate)+' × '+softwareModel(e).seats+' paid users'):[]),
+ 'Minutes saved per office per workday — '+qty(timeOfDay(v))+(own(roi,'hours')?' (scenario)':' (suggested)'),
+ 'Minutes needed per office per workday for two-year payback including staff time — '+(goal.minutes===null?'hourly cost needed':goal.minutes),
+ 'Additional monthly savings needed for two-year cash payback — '+money(goal.cashGap),
+ ...fields.map(([k,label,units])=>label+' — '+(k==='paid'?+f.paid.toFixed(2):+v[k].toFixed(2))+' '+units+(own(roi,k)?' (edited)':' (suggested)')),
+ 'Hours available for other work each year — '+Math.round(f.free),'First-year cash savings, excluding the build fee — '+dollars(f.first),
  'Time to cover the build from money saved — '+durationText(f.payback),
  'Time to cover the build counting staff time too — '+durationText(f.withTime),
  'Money saved minus the build cost at the end of years 1–5 — '+f.years.map(dollars).join(', '),'Money saved plus staff time minus the build cost at the end of years 1–5 — '+f.years.map((n,i)=>dollars(n+(i+1)*f.time)).join(', ')];
 }
 function updateROI(reset=false){
  const e=estimate(state),v=inputs(e);
- if(reset)document.querySelectorAll('[data-amount]').forEach(x=>x.value=v[x.dataset.amount]);
+ if(reset)document.querySelectorAll('[data-amount]').forEach(x=>x.value=+v[x.dataset.amount].toFixed(2));
+ refreshSoftware(e);
  $('#mode').textContent=Object.keys(roi).length?'Your numbers':'Adjust the estimates';
  $('#paidHint').textContent=v.paid>v.hours?'Only the hours your team saves can count toward lower payroll.':'';
- $('#returns').innerHTML=roiOutput(e);$('#livePayback').innerHTML=quickPayback(e);
+ const slider=$('#dayMinutes'),minutes=timeOfDay(v);
+ if(reset||minutes>Number(slider.max))slider.max=Math.max(60,Math.ceil(minutes));
+ slider.value=Math.round(minutes);
+ slider.setAttribute('aria-valuetext',minuteText(minutes)+' per office per workday');
+ $('#dayValue').textContent=qty(minutes)+' min';
+ $('[data-reset-time]').hidden=!own(roi,'hours');
+ const expanded=$('.yearDetails')?.open;
+ $('#returns').innerHTML=roiOutput(e);$('.yearDetails').open=!!expanded;
+ $('#livePayback').innerHTML=quickPayback(e);
  if(sentPlan!==quoteKey()&&$('.received'))$('.received').outerHTML='<button class="primary" data-contact>Send updated plan to Cory</button>';
 }
 function pricingReason(e){
@@ -1745,8 +1911,27 @@ document.addEventListener('keydown',e=>{
 });
 document.addEventListener('change',e=>{
  if(e.target.id==='locations')officeChange(e.target.value);
+ if(e.target.dataset.product){
+  document.querySelectorAll('[data-product]').forEach(x=>roi['seat_'+x.dataset.product]=x.checked);
+  delete roi.tools;
+  $('#v-tools').value=inputs(estimate(state)).tools;
+  updateROI();
+ }
 });
+function useMinutes(minutes){
+ if(minutes===null)delete roi.hours;
+ else roi.hours=minutes*state.offices*5/60;
+ $('#v-hours').value=+inputs(estimate(state)).hours.toFixed(2);
+ updateROI();
+}
 document.addEventListener('input',e=>{
+ if(e.target.id==='paidSeats'){
+  e.target.value=e.target.value.replace(/\D/g,'');
+  roi.seats=Number(e.target.value)||0;delete roi.tools;
+  $('#v-tools').value=inputs(estimate(state)).tools;
+  updateROI();return;
+ }
+ if(e.target.id==='dayMinutes'){useMinutes(Number(e.target.value));return}
  if(e.target.dataset.amount){
   const el=e.target;
   el.value=el.value.replace(/,(?=\d{3}(?:[,.]|$))/g,'').replace(/,/g,'.').replace(/[^0-9.]/g,'').replace(/(\..*)\./g,'$1').replace(/(\.\d{2}).*/, '$1');
@@ -1838,13 +2023,20 @@ document.addEventListener('click',async e=>{
   state.goals=priorities.filter(p=>p[3].every(id=>state.picks.includes(id))).map(p=>p[0]);
   if(mine){if(!state.picks.length)mine=false;refreshCatalog()}else updatePicks();
  }
+ if('compare'in d){$('.seatPicker h3').focus({preventScroll:true});$('.seatPicker').scrollIntoView({block:'start'});return}
  if('roi'in d)$('#savings').scrollIntoView({block:'start'});
+ if('tryMinutes'in d||'resetTime'in d){
+  useMinutes('resetTime'in d?null:Number(d.tryMinutes));
+  $('#dayMinutes').focus({preventScroll:true});
+  $('.timeControl').scrollIntoView({block:'start'});
+  return;
+ }
  if('recalc'in d){roi=blankROI();updateROI(true)}
  if('share'in d){
   try{await navigator.clipboard.writeText(planURL());say('Plan link copied')}
   catch{$('#fallback').hidden=false;$('#shareurl').value=planURL();$('#shareurl').select()}
  }
- if('print'in d){$('.breakdown').open=true;$('.math').open=true;window.print()}
+ if('print'in d){$('.breakdown').open=true;$('.math').open=true;$('.yearDetails').open=true;window.print()}
  if('reset'in d){roi=blankROI();try{sessionStorage.removeItem('plannerOffer')}catch{}featureReturn=0;sentPlan='';stages.fill(0);viewer=0;fromHome=-1;activeArea=0;followUp=false;question=2;state=empty();$('#inquiry').reset();go(0)}
  if('contact'in d){
   const code=$('#main [data-code]');
