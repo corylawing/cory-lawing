@@ -488,6 +488,184 @@ nav,.call,button,.finish,.planTools,#fallback,#status,dialog{display:none!import
 .thread{background:#0d1729;padding:14px;border:1px solid var(--line);border-radius:11px;margin:12px 0;font-size:.95rem;color:#c5d6ef}
 .thread b{color:#f9fbff}.thread small{margin-left:7px}.thread .reply{padding:0 0 0 12px;border-top:0;border-left:2px solid #639df4;margin-top:12px}.assigned{color:var(--green);margin-top:7px}
 @media print{.amount,.amount input,.roi h2,.capacity b,.chartHead,.roiGrid h2,.year b,.payback b{color:#121e35!important;background:white!important}}
+main:has(.showroom){padding-top:34px;padding-bottom:140px}
+.showIntro{padding-bottom:30px}
+.showIntro h1{font-size:clamp(2.75rem,4.35vw,4.25rem)}
+.showIntro .lead{max-width:900px;margin-top:12px;font-size:1.07rem}
+.showIntro .eyebrow{margin-bottom:11px}
+.displayGrid{display:grid;grid-template-columns:226px minmax(0,1fr);gap:clamp(23px,3vw,44px);align-items:start;scroll-margin-top:15px}
+.collection{min-width:0}
+.guideNav{position:sticky;top:17px;max-height:calc(100dvh - 118px);overflow:auto;scrollbar-width:thin;padding:3px}
+.guideNav .find input{padding:11px 6px 11px 38px}
+.guideNav .find .i{left:10px;top:13px;width:18px}
+.sideList{display:grid;gap:3px;margin-top:14px;min-width:0}
+.sideList .between{padding:6px 5px 13px;font-size:.95rem}
+.sideList .between small{font-size:.84rem}
+.sideList>button{display:flex;align-items:center;text-align:left;gap:10px;font-size:.965rem;line-height:1.22;min-height:44px;padding:8px 10px;border:1px solid transparent;border-radius:11px;color:#c6d3e8}
+.sideList>button .i{color:var(--accent)}
+.sideList>button:hover,.sideList>button.here{background:#102449;border-color:#4274ce99;color:white}
+.sideList>button>small{margin-left:auto}
+.sideList .has{color:var(--green);font-weight:600}
+.sideList button[data-starter]{color:var(--blue);padding:8px 2px 2px;margin-top:8px}
+.sideList>small{font-size:.85rem}
+.guideNav .mobileGuide{display:none}
+.chapter{scroll-margin-top:18px;margin:0 0 46px;min-width:0}
+.story{position:relative;display:grid;grid-template-columns:1fr minmax(0,1.08fr);align-content:center;align-items:center;gap:20px 5%;border:1px solid color-mix(in srgb,var(--accent) 38%,transparent);border-radius:24px;padding:clamp(21px,2.4vw,36px);background:radial-gradient(ellipse at 92% 10%,color-mix(in srgb,var(--accent) 23%,transparent),transparent 74%),linear-gradient(125deg,#0d1930,#091329);overflow:hidden;isolation:isolate}
+.story:after{content:'';position:absolute;inset:0;background:radial-gradient(#bed9ff40 1px,transparent 1px) 0 0/14px 14px;mask-image:linear-gradient(100deg,transparent 39%,black);pointer-events:none;z-index:-1}
+.storycopy{align-self:end}
+.storycopy .tiny{color:var(--accent);display:flex;align-items:center;gap:8px;margin-bottom:16px}
+.storycopy h2{font-size:clamp(1.65rem,2.46vw,2.4rem);text-wrap:balance;letter-spacing:-.05em;line-height:1.1}
+.storycopy>p:last-child{font-size:1rem;margin-top:15px;color:#c4d2e8;line-height:1.55}
+.bundle{align-self:start;display:grid;gap:11px;justify-items:start}
+.bundle button{font-size:1.04rem;min-height:47px}
+.bundle button[aria-pressed=true]{background:#113839;border-color:#51d5b6;color:#96f4d8;box-shadow:none}
+.bundle small{font-size:.89rem;line-height:1.38;color:#b9c9e3}
+.sim{grid-row:1/3;grid-column:2;min-width:0}
+.screen,.sim .aiDemo{border-radius:18px;border:1px solid #8eaff75c;background:linear-gradient(130deg,#142544,#091224 80%);box-shadow:0 12px 35px #02081570,inset 0 1px #ffffff18;overflow:hidden}
+.sim .aiDemo{margin:0;padding:16px}
+.sim .aiDemo .chips button{font-size:.82rem;padding:6px 8px;min-height:38px}
+.sim .askResult .run{padding:8px 10px}
+.sim .aiDemo details p{font-size:.94rem;margin-bottom:12px}
+.simhead{display:flex;align-items:center;gap:8px;padding:14px 16px;border-bottom:1px solid var(--line);font-size:.96rem}
+.simhead .i,.room{color:var(--accent)}
+.simhead small{margin-left:auto;font-size:.78rem}
+.screenbody{padding:3px 17px 4px;line-height:1.35}
+.simrow,.appointment,.success,.simtask{display:flex;align-items:center;gap:11px;padding:14px 0;font-size:.93rem}
+.simrow+.simrow,.appointment+.simrow{border-top:1px solid var(--line)}
+.simrow small,.appointment small{display:block;color:#a8bbd8;margin-top:4px;font-size:.84rem}
+.simrow strong,.flag{font-size:.8rem;margin-left:auto;color:var(--blue);text-align:right}
+.avatar,.dateBlock{display:grid;place-items:center;flex:none;width:36px;height:36px;border-radius:50%;font-weight:600;font-size:.82rem;letter-spacing:-.02em;color:#bedafe;background:#243f69}
+.dateBlock{width:44px;height:52px;border-radius:9px;font:500 .69rem var(--mono);letter-spacing:.03em;padding:6px;background:#d7e9ff;color:#152643}
+.dateBlock b{font:650 1.15rem Geist,Arial,sans-serif}
+.flag{background:#512e28;color:#ffcba6;border-radius:20px;padding:5px 10px}
+.screen .warn{color:#ffbd91}.screen .good,.success{color:var(--green)}
+.screen .quiet{color:#a7b6ce}.avatar.good,.flag.good{background:#12443f}.avatar.warn{background:#482f2a}
+.simtask,.success{border-top:1px solid var(--line);font-size:.9rem}
+.room{padding:13px 0 0;font-weight:600}
+.simbar{display:grid;gap:7px;margin:14px 0 17px;font-size:.9rem}
+.simbar strong{font-size:.84rem;font-weight:500}
+.simbar>div:last-child{background:#ffffff17;border-radius:8px;height:7px}
+.simbar i{display:block;height:100%;border-radius:8px;background:var(--accent)}
+.simbar.good i{background:#55dcb8}.simbar.warn i{background:#ffb081}
+.simulate{width:calc(100% - 32px);margin:0 16px 16px;display:flex;align-items:center;justify-content:center;gap:10px;padding:9px;border-radius:10px;border:1px solid #7ab2f969;background:#193761;color:#deebff;min-height:43px;font-weight:550;font-size:.95rem}
+.simulate:hover{background:#234e88}
+.chapterLabel,.tileName,.planDock button[data-mine]{display:flex;align-items:center;gap:12px}
+.chapterLabel{justify-content:space-between;margin:22px 0 14px}
+.chapterLabel h3{font-size:1.25rem}
+.chapterLabel span{font-size:.88rem;color:#adc2df;flex:none}
+.optionsGrid{display:grid;grid-template-columns:1fr 1fr;gap:11px;align-items:start}
+.optionTile{border:1px solid var(--line);background:#0b1424;border-radius:15px;min-width:0}
+.optionTile:hover{border-color:#6688bd}
+.optionTile:has([data-pick][aria-pressed=true]){background:linear-gradient(145deg,#132c51,#0c1e39);border-color:#609eff}
+.optionTile>button{text-align:left;padding:15px 17px 2px;width:100%;min-height:121px;display:block;align-content:start}
+.tileName{justify-content:space-between;font-size:1.08rem;line-height:1.23;letter-spacing:-.024em}
+.toggleMark{display:grid;place-items:center;flex:none;background:#142b4c;border:1px solid #6697df88;border-radius:50%;width:29px;height:29px;color:#9ac8ff}
+.toggleMark .i{width:17px}
+[aria-pressed=true] .toggleMark{background:#316eea;color:#fff}
+.optionTile>button>span+span{display:block;color:#bfcee5;font-size:.96rem;line-height:1.45;margin-top:8px}
+.optionTile details{padding:0 17px 4px;font-size:.94rem}
+.optionTile details>p{margin:4px 0 10px}
+.tileExample{background:#050e20;border-radius:10px;margin-bottom:12px;padding:13px}
+.tileExample p{margin-top:5px}
+.filterNote{display:flex;align-items:center;justify-content:space-between}
+.customArea{margin-top:14px}
+.customArea button{min-height:0}
+.planDock{position:fixed;inset:auto 0 0;z-index:6;border-top:1px solid #8baeee4a;background:#081121f5;backdrop-filter:blur(20px);box-shadow:0 -8px 30px #04091452;padding:14px 0 calc(14px + env(safe-area-inset-bottom))}
+.planDock button[data-mine]{min-height:46px;color:#b6d6ff;font-size:1.03rem;font-weight:550}
+.planDock button[data-mine]:disabled{opacity:.84}
+#buildTime{margin-right:auto;border-left:1px solid var(--line);padding-left:17px;color:#bed0e6;font-size:.97rem}
+#status:not(:empty){bottom:100px;z-index:9}
+#directory{padding:20px}
+#directory .secondary{width:100%;margin-top:16px}
+#directory .sideList{grid-template-columns:1fr 1fr}
+#directory .sideList button{font-size:.9rem;padding:8px 3px;gap:6px}
+.toolsPromo{margin:0 0 25px;border-bottom:1px solid var(--line);padding:0 0 20px}
+.systemGrid .offices{margin-top:0;border-top:0;padding-top:0}
+.referral .codeBox{margin-top:9px}
+.referral .codeBox input{max-width:340px}
+.promo .discount{padding:8px 14px;border:1px solid #58caad55;border-radius:12px;background:#102e32}
+.totalLine{margin-top:20px;border-top:1px solid var(--line);padding-top:17px}
+.totalLine strong{font-size:clamp(1.42rem,2.2vw,2.15rem);letter-spacing:-.05em}
+.returnLine{padding:15px 0;border-bottom:1px solid var(--line)}
+.returnLine p,.math p,.math .between{font-size:.93rem;margin:6px 0!important}
+.math{margin-top:10px}.math .between{gap:12px}.math .between b{flex:none}
+.roiGrid .returnLine b{color:#b4d4ff}
+@media(min-width:901px) and (max-width:1130px){
+ .displayGrid{grid-template-columns:193px minmax(0,1fr);gap:18px}.story{gap:16px;padding:18px;grid-template-columns:.94fr 1.06fr}
+ .showroom .screenbody{padding-inline:11px}.story .simrow,.story .appointment{gap:7px;font-size:.86rem}
+ .story .simhead{padding:13px 10px;font-size:.88rem}.simhead small{font-size:.71rem}
+}
+@media(max-width:900px){
+ .guideNav{z-index:4;display:flex;gap:9px;top:0;padding:10px 0;background:#060911f7;max-height:none;overflow:visible}
+ .guideNav .mobileGuide{display:flex;min-height:44px;padding:0 12px;font-size:.93rem;gap:7px;flex:none}
+ .guideNav .sideList{display:none}.guideNav .find{flex:1;min-width:0}
+ .guideNav .find input{padding-left:33px;padding-right:2px}
+ .displayGrid{display:block;scroll-margin-top:0}
+ .showIntro{padding-bottom:7px}.chapter{scroll-margin-top:70px}
+ .screenbody{padding-inline:12px}
+ .simhead{padding:13px 11px}
+ .story{gap:16px 4%;padding:20px}
+ .simrow,.appointment{gap:7px;font-size:.89rem}
+ #status:not(:empty){bottom:100px}
+ .planDock{padding:9px 0 calc(9px + env(safe-area-inset-bottom))}
+ .planDock .wrap{gap:6px}
+ .planDock .primary{padding:0 13px;font-size:.94rem}
+ .planDock button[data-mine]{gap:7px;font-size:.94rem}
+ #buildTime{font-size:.85rem;padding-left:9px}
+ .roiGrid #returns{grid-row:1}
+}
+@media(max-width:680px){
+ main:has(.showroom){padding-top:21px;padding-bottom:110px}
+ .showIntro h1{font-size:clamp(2.22rem,9.3vw,3rem);line-height:1.01}
+ .showIntro .eyebrow{font-size:.67rem}
+ .showIntro .lead{font-size:.97rem;margin-top:11px;line-height:1.42}
+ .story{grid-template-columns:1fr;border-radius:18px;padding:17px;gap:15px}
+ .storycopy h2{font-size:1.68rem}.storycopy .tiny{margin-bottom:10px;font-size:.7rem}
+ .storycopy>p:last-child{font-size:.95rem;line-height:1.4;margin-top:9px}
+ .bundle{grid-row:3;gap:8px}.bundle .primary{width:100%}.bundle small{font-size:.82rem}
+ .sim{grid-column:1;grid-row:2}.screen,.sim .aiDemo{border-radius:13px}
+ .sim .simrow,.sim .appointment{padding-block:10px}
+ .simhead{padding:10px 12px}
+ .simulate{margin:0 11px 11px;width:calc(100% - 22px)}
+ .optionsGrid{grid-template-columns:1fr;gap:9px}.optionTile>button{min-height:0;padding:12px 14px 0}
+ .optionTile details{padding:0 14px 2px}.chapterLabel h3{font-size:1.12rem}
+ .optionTile>button>span+span{margin-top:6px}
+ .chapter{margin-bottom:30px}
+ .planDock .wrap{display:grid;grid-template-columns:1fr auto;gap:0 9px}
+ .planDock button[data-mine]{min-height:29px;align-self:end}
+ .planDock .primary{grid-row:1/3;grid-column:2;min-height:48px}
+ #buildTime{border:0;padding:0;font-size:.78rem;line-height:1.2}
+ .totalLine{gap:8px}.totalLine .fine{font-size:.8rem}
+ .systemGrid .offices{margin-bottom:15px}
+}
+@media(max-width:369px){
+ .planDock .primary .i,.guideNav .mobileGuide .i,.planDock button[data-mine] .i{display:none}
+ .guideNav .mobileGuide{padding:0 9px}.guideNav .find input{font-size:16px}
+ .story{padding:13px}.sim .avatar{width:29px;height:29px}.simhead{font-size:.83rem}
+}
+@media(prefers-reduced-motion:no-preference){.screenbody,.success{animation:show .23s ease-out}.toggleMark{transition:background .15s}}
+@media print{.referral,.planDock{display:none!important}.totalLine strong,.returnLine b{color:#161e27!important}.roiGrid .card{break-inside:avoid}.discount{background:white!important}.roi{break-after:auto}}
+.bothReturns{display:grid;grid-template-columns:1fr 1fr;gap:12px;padding:17px 0 8px}
+.bothReturns strong{font-size:clamp(1.1rem,1.8vw,1.62rem);letter-spacing:-.04em;display:block;margin-top:3px}
+.bothReturns>div:first-child strong{color:var(--green)}
+.bothReturns small{font-size:.9rem}
+.impact{border-collapse:collapse;font-variant-numeric:tabular-nums;width:100%;margin:12px 0 16px;line-height:1.35;font-size:.96rem}
+.impact td,.impact th{border-bottom:1px solid var(--line);padding:8px 0;text-align:right;font-weight:510}
+.impact th{font-weight:450;color:#b5c6e1}.impact tr th:first-child{text-align:left}
+.impact .minus{color:#ffb598}.impact .plus{color:var(--green)}
+@media(max-width:600px){.bothReturns small{font-size:.81rem}.impact{font-size:.875rem}}
+@media print{.impact th,.impact td,.bothReturns strong{color:black!important}.impact td,.impact th{padding:2px 0}.bothReturns{padding:5px 0}}
+.mobileReturns{display:none}
+@media(max-width:900px){.mobileReturns{display:block;color:var(--blue);font-size:.92rem;margin:14px 0}.guideNav{top:0}}
+@media(max-width:680px){
+ .showIntro h1{font-size:clamp(2rem,8.55vw,2.9rem);text-wrap:balance}
+ .showIntro .eyebrow{display:none}
+ .showIntro .lead{margin-top:7px}
+ .bundle{grid-row:2}.sim{grid-row:3}
+ .storycopy .tiny{margin-bottom:7px}.story{gap:12px}
+ .bundle .primary{min-height:44px}
+}
+@media print{.mobileReturns{display:none}}
 
 </style>
 </head>
@@ -860,7 +1038,7 @@ function readPlan(fragment=location.hash,draft=false){
  return true;
 }
 function say(t){clearTimeout(notice);$('#status').textContent=t;notice=setTimeout(()=>$('#status').textContent='',3200)}
-const steps=['Your needs','Your tools','Features','Your plan'];
+const steps=['Features','Your tools','Features','Your plan'];
 function allowed(n){return n===0||n===2||state.picks.length>0}
 function progress(){
  try{sessionStorage.setItem('practiceDraft',dest());if(state.referred)sessionStorage.setItem('plannerOffer',dest())}catch{}
@@ -870,58 +1048,142 @@ function progress(){
 function go(n,replace=false){
  $('#status').textContent='';
  if(!allowed(n))return;
- if(n===2)featureReturn=page;page=n;mine=page===2&&!!state.picks.length;query='';
+ if(n===2)featureReturn=page;if(n===0)featureReturn=0;activeArea=0;page=n;mine=false;query='';
  const fragment=n===3?dest():['','#systems','#features'][n];
  history[replace?'replaceState':'pushState']({page:n,from:featureReturn},'',location.pathname+fragment);
  render();window.scrollTo({top:0,behavior:'instant'});$('h1').focus({preventScroll:true});
 }
 function render(){
  progress();$('#main').innerHTML=[practice,systems,features,plan][page]();
- if(page===2)updatePicks();if(page===1){matching();updateSystem()}
+ if(spy)spy.disconnect();if(page===2||page===0){updatePicks();watchAreas()}if(page===1){matching();updateSystem()}if(page===3)updateROI(true)
  document.title=steps[page]+' | Practice platform by Cory Lawing';
 }
-function launch(){
- const n=state.picks.length;
- return n?`<button class="primary" data-page="1">Next, your tools ${icon('arrow-right')}</button><button class="link" data-page="2">Review ${n} ${n===1?'feature':'features'} or add more</button>`:`<button class="secondary" data-page="2">Explore all ${modules.length-1} features ${icon('arrow-right')}</button>`;
-}
-const suggested=()=>new Set(priorities.filter(([id])=>state.goals.includes(id)).flatMap(p=>p[3]));
-function practice(){
- return `<div class="intro">
- <div><p class="eyebrow">Dental &amp; orthodontic practices</p>
- <h1 tabindex="-1">What would make <em>your day easier?</em></h1>
- <p class="lead">Tap a priority to add the features that help. Choose as many as you like, then see your price, timeline and potential savings.</p>
- <div class="offices between"><label for="locations">How many offices?</label><div class="stepper">
- <button data-adjust="-1" aria-label="Remove one office" ${state.offices===1?'disabled':''}>${icon('minus')}</button>
- <input type="text" inputmode="numeric" id="locations" value="${state.offices}" maxlength="2" aria-describedby="range">
- <button data-adjust="1" aria-label="Add one office" ${state.offices===99?'disabled':''}>${icon('plus')}</button></div></div>
- <span class="sr" id="range">From 1 to 99 offices</span>
- <div class="goals" role="group" aria-label="Choose any priorities">${priorities.map(([id,label,ic])=>`<button data-goal="${id}" aria-pressed="${state.goals.includes(id)}">${icon(ic)}${label}<span class="box">${icon('check')}</span></button>`).join('')}</div>
- <div class="actions" id="suggestions" aria-live="polite">${launch()}</div>
- </div>
- <div class="stage"><div class="mock" id="sample">${sample()}</div>
- <p class="demoNote">Try an example · Sample data</p></div></div>`;
-}
-const scenes=[
- ['check-circle','Opening','Morning checklist','The first appointment is in 20 minutes. One room check is still open.','Remind the office lead','Office lead notified','The lead gets the open item. When they sign off, everyone sees the updated checklist.'],
- ['users','Shifts','A shift needs cover','A manager approves time off. The schedule flags a gap before Friday’s shifts are published.','Assign a substitute','Coverage assigned','The shift appears on the calendar. The team members involved receive a notification.'],
- ['message','Chat','#front-desk · Scanner issue','An assistant flags a broken scanner in the office channel. Assign the fix right from the thread.','Assign to office lead','Assigned to office lead','The request links back to the original message. The team gets an update when the lead closes it.'],
- ['chart','Results','Missing production figures','Tuesday’s numbers are missing. The dashboard flags a missing report instead of showing zero production.','Request an update','Request sent','The office lead receives a reminder. Doctors and owners can see which numbers are pending.'],
- ['grid','Stock','Stock below minimum','The last box of gloves was opened. The inventory rule flags the shortage.','Prepare reorder','Reorder ready for review','The buyer sees a draft with the quantity and remaining budget. Nothing is purchased automatically.']
+const stories=[
+ [1,'Scheduling','An assistant calls out at 7:12 AM.','See who’s available and trained to cover the shift. Approve once and everyone gets the new schedule.','schedule rules leave','Find cover','Find a substitute','Assign Maya','Shift covered. Maya and the office lead get the updated schedule.'],
+ [6,'Data & AI','“Where did we lose starts?”','Ask across your offices. Get the numbers, check the source and ask a follow-up while you still have everyone in the room. Each person sees only approved summaries.','central ai','Ask your practice'],
+ [4,'Consults','The consult went well. Who’s calling back?','Give every undecided family a next step. Each coordinator starts the day with a call list that shows what’s due and what slipped through.','consult calls pipeline','Follow-up','Build today’s call list','Assign the 5 calls','Five callbacks are on the coordinator’s list. Each one needs an outcome or a new date.'],
+ [2,'Team chat','“Has anyone fixed the scanner?”','The answer lives in the same thread as the problem. Keep office channels, direct messages, files and assigned work together, even across shifts.','chat media alerts','Team chat','Turn this into a task','Assign to Sam','Sam owns the repair. Everyone in the thread can follow its progress.'],
+ [0,'Daily routines','Walk into the huddle already knowing what needs you.','See who’s working, which rooms are ready and what still needs a decision. Follow up on exceptions instead of reading every checklist.','day brief huddle tasks','Morning huddle','Check what’s missing','Notify the room lead','The room lead gets the unfinished check. It stays open until someone signs off.'],
+ [5,'Results','Did production drop, or is a report missing?','Compare each office against its goal. See missing figures before they distort the month, then ask for the right update.','score targets report','Office results','Check the gap','Request the report','The West lead gets a reminder. Group totals remain marked incomplete until the report arrives.'],
+ [3,'People & pay','Catch the missing hours before payday.','Bring time off, clock entries and adjustments into one review. Payroll sees the exceptions and who needs to resolve them.','clock pay bonus','Payroll review','Find the exception','Request a correction','The shift lead gets the missing punch. Payroll stays pending until the hours are verified.'],
+ [7,'Supplies & upkeep','Two offices. One box left. No duplicate orders.','See stock, open orders and budgets together. Check the other office before placing another order with your supplier.','supplies budget tasks','Supply check','Check nearby stock','Request a transfer','The other office gets a transfer request. No new purchase was made.'],
+ [8,'Growth','Which referral sources actually lead to starts?','Track referrals past the initial call. See which relationships bring families into treatment and decide where the next visit should be.','referrals campaignscores','Referral results','Compare starts','Plan a follow-up','The marketing lead gets a reminder to visit the source with the most starts.'],
+ [9,'Files & apps','One sign-in. The right tools for each role.','Give a new hire the current policies, training files and apps for their office. Revoke guest access when coverage ends.','docs access apphub guest','Team access','Preview access','Confirm access','The new coordinator gets the office tools. Finance and HR files stay restricted.']
 ];
-scenes.push(['spark','Ask AI','Where did we lose starts?','Ask across your offices and get an instant answer from your latest approved numbers, with the source attached.','Show me the answer','West accounted for the drop','West fell from 50 to 42 starts last month (−16%). All other offices held steady. Source · Office scorecards.']);
-let done=new Set();
-let deeper=false;
-function sample(){
- const [symbol,label,title,before,action,after,benefit]=scenes[activeExample],handled=done.has(activeExample);
- const ai=activeExample===5,follow=ai&&handled&&deeper;
- const total=state.offices*12,left=scenes.length-done.size;
- return `<div class="between sampleHead"><strong>${icon('layers')} Operations</strong><span>${icon('building')} ${officeLabel()}</span></div>
- <div class="mockbody"><div class="between"><div><p class="tiny">Morning brief</p><h2>${left?left+(left===1?' item to review':' items to review'):'All reviewed'}</h2></div><div class="ring" style="--pct:${100*(total-left)/total}%"><b>${left?Math.min(99,Math.round(100*(total-left)/total)):100}%</b></div></div>
- <div class="meter"><span>Daily items reviewed</span><strong>${total-left} of ${total}</strong></div>
- <div class="sampleTabs">${scenes.map(([ic,l],i)=>`<button data-scene="${i}" aria-pressed="${activeExample===i}">${icon(done.has(i)?'check':ic)}${l}</button>`).join('')}</div>
- <div class="example" aria-live="polite"><div class="exampleTitle">${icon(handled?'check-circle':symbol)}<strong>${follow?'Consults stayed flat':handled?after:ai&&state.offices===1?'Starts fell last month':title}</strong></div>
- ${activeExample===2?`<div class="thread"><div><b>Alex</b> <small>8:12 AM</small></div>Scanner two is down. Can someone call support?<div class="reply"><b>Sam</b> <small>8:14 AM</small><br>I moved the next scan to room three. ${handled?'<div class="assigned">✓ Assigned to the office lead</div>':''}</div></div>`:`<p>${follow?'100 consults in both months. Starts per 100 consults fell from 50 to 42. Check follow-up on undecided cases first. Source · Consult report.':handled?ai&&state.offices===1?'Starts fell from 50 to 42 last month (−16%). Source · Monthly scorecard.':benefit:before}</p>`}
- <button class="run" data-run>${ai&&handled&&!follow?'Did we see fewer consults?':handled?'Reset example':action}</button></div></div>`;
+const accents=['#87bdff','#c4a4ff','#55dfcb','#90abff','#fac783','#74d9fa','#b4acff','#79dfaf','#ffaf99','#91bcff'];
+const lookup=id=>modules.find(m=>m.id===id);
+const pack=i=>stories[i][4].split(' ');
+const hasPack=i=>pack(i).every(id=>state.picks.includes(id));
+let stages=stories.map(()=>0),query='',mine=false,activeArea=0;
+function scenePanel(i){
+ const [group,,,,,topic,first,second,finish]=stories[i],n=stages[i],mid=n===1,done=n===2;
+ if(group===6)return aiDemo();
+ const row=(tag,title,detail,stat='',mode='')=>`<div class="simrow"><span class="avatar ${mode}">${tag}</span><div><b>${title}</b><small>${detail}</small></div><strong class="${mode}">${stat}</strong></div>`;
+ const meter=(name,amt,value,mode='')=>`<div class="simbar ${mode}"><div class="between"><b>${name}</b><strong>${amt}</strong></div><div><i style="width:${value}%"></i></div></div>`;
+ let html='';
+ if(group===1)html=`<div class="appointment"><span class="dateBlock">FRI<b>12</b></span><div><b>West · Chairside assistant</b><small>8 AM – 4 PM</small></div><span class="flag ${done?'good':''}">${done?'Covered':'Open'}</span></div>`+(n?row('MR','Maya R.','Available · Role matched',done?'Assigned':'Best fit','good')+(done?'':row('EL','Evan L.','Assigned at North','Busy','quiet')):row('JD','Jamie D.','Called out · 7:12 AM','1 gap','warn'));
+ if(group===4)html=meter('Consults this week','18',100)+meter('Started treatment','11',61,'good')+meter('Still deciding','7',39,'warn')+(n?row(icon('phone'),'5 calls due today','2 already scheduled',done?'Assigned':'Open',done?'good':'warn'):'');
+ if(group===2)html=`<div class="room"># front-desk</div>`+row('AJ','Alex · 8:12 AM','Scanner 2 is down again.')+row('SM','Sam · 8:14 AM','I can call support after huddle.','','good')+(n?`<div class="simtask">${icon('check-circle')} Scanner repair · ${done?'Sam · Due today':'Needs an owner'}</div>`:'');
+ if(group===0)html=meter('Opening checks','11 of 12',92,'good')+row(icon('check'),'Front desk','All checks complete','Ready','good')+row(icon('clock'),n?'Room 3 · Scanner check':'Clinical rooms',n?'Sign-off still needed':'One check left',done?'Sent':'Pending','warn');
+ if(group===5)html=meter('North','$92k of $100k',92,'good')+meter('West','$59k of $100k',59,'warn')+meter('South','$88k of $100k',88)+(n?'<div class="simtask">West · Tuesday’s report is missing</div>':'');
+ if(group===3)html=row('AT','Ari T.','North · 40 hours','Ready','good')+row('JM','Jo M.',n?'Thursday · No clock-out':'West · 32 hours',done?'Sent':'Review','warn')+row('LK','Lee K.','West · 38 hours','Ready','good');
+ if(group===7)html=row(icon('grid'),'Gloves · Medium','West · Minimum 4 boxes','1 left','warn')+row(icon('doc'),'Open orders','No deliveries pending','0')+(n?row(icon('building'),'North · 12 boxes','4 above minimum',done?'Requested':'Available','good'):'');
+ if(group===8)html=meter('Lake Dental',n?'9 starts':'12 referrals',n?90:60,'good')+meter('Oak Dental',n?'6 starts':'20 referrals',n?60:100)+meter('Pine Dental',n?'4 starts':'10 referrals',n?40:50);
+ if(group===9)html=row('SL','Sam L.','Treatment coordinator · North')+row(icon('folder'),'Office guides & apps',n?'7 approved resources':'Role-based access',n?'Visible':'','good')+row(icon('lock'),'Private files','Finance & HR',n?'Hidden':'','quiet');
+ return `<div class="screen" data-live="${i}"><div class="simhead">${icon(sections[group][1])}<b>${topic}</b><small>Sample data</small></div>
+ <div class="screenbody" aria-live="polite">${html}${done?`<p class="success">${icon('check-circle')}${finish}</p>`:''}</div>
+ <button class="simulate" data-act="${i}">${done?'Reset example':mid?second:first}${icon(done?'undo':'arrow-right')}</button></div>`;
+}
+const pickLabel=i=>hasPack(i)?icon('check')+' Added to my plan':icon('plus')+' I want this';
+function story(i){
+ const [g,label,title,desc]=stories[i];
+ return `<div class="story">
+ <div class="storycopy"><p class="tiny">${icon(sections[g][1])} ${label}</p><h2>${title}</h2><p>${desc}</p></div>
+ <div class="sim" id="sim-${i}">${scenePanel(i)}</div>
+ <div class="bundle"><button class="primary" data-pack="${i}" aria-pressed="${hasPack(i)}">${pickLabel(i)}</button><small>Includes ${new Intl.ListFormat('en').format(pack(i).map(k=>lookup(k).title.toLowerCase()))}.</small></div></div>`;
+}
+function tile(m){
+ const included=state.picks.includes(m.id);
+ return `<article class="optionTile" data-id="${m.id}"><button type="button" data-pick="${m.id}" aria-pressed="${included}"><span class="tileName"><b>${m.title}</b><span class="toggleMark">${icon(included?'check':'plus')}</span></span><span>${contentByRole[m.id]}</span></button>
+ <details><summary>How it works ${icon('chevron-down')}</summary><p>${m.action}</p><div class="tileExample"><b>${m.before}</b><p>${m.after}</p></div>${m.id==='ai'?'<p>'+privacy+'</p>':''}</details></article>`;
+}
+function matches(m){
+ const words=[sections[m.group][0],m.title,m.value,m.action,m.before,m.after,contentByRole[m.id],({chat:'Slack instant messaging channels',writeback:'PMS writeback two way sync',ai:'AI Claude',dressup:'dress-up dressup outfits spirit week'})[m.id]||''].join(' ').toLowerCase();
+ return query.split(/\s+/).every(t=>words.includes(t));
+}
+function choices(){
+ const result=stories.map(([g,name],i)=>{
+  const items=sections[g][2].split(' ').map(lookup).filter(m=>m.id!=='custom'&&(!mine||state.picks.includes(m.id))&&(!query||matches(m)));
+  if(!items.length)return '';
+  return `<section class="chapter" id="area-${i}" style="--accent:${accents[i]}">
+  ${mine||query?'':story(i)}
+  <div class="chapterLabel"><h3>${sections[g][0]}</h3><span>${items.length} ${items.length===1?'feature':'features'}</span></div>
+  <div class="optionsGrid">${items.map(tile).join('')}</div></section>`;
+ }).join('');
+ const custom=(!mine||state.picks.includes('custom'))&&(!query||matches(lookup('custom')));
+ return (result||(!query&&custom?'':'<p class="note">No matches. Try a shorter search or describe a custom request.</p>'))+`<div class="customArea" id="customArea">${custom||!result?tile(lookup('custom')):''}</div>`;
+}
+function areaList(){
+ return stories.map(([g,title],i)=>`<button data-jump="${i}" style="--accent:${accents[i]}">${icon(sections[g][1])}<span>${title}</span><small data-count="${i}"></small></button>`).join('');
+}
+function practice(){return features()}
+function features(){
+ return `<div class="showroom">
+ <div class="showIntro"><p class="eyebrow">Dental &amp; orthodontic practices</p><h1 tabindex="-1">Build <em>your practice platform.</em></h1>
+ <p class="lead">Try the examples. Pick what you want to automate and see your price, timeline and potential savings.</p></div>
+ <div class="displayGrid">
+ <aside class="guideNav"><div class="find">${icon('search')}<input type="search" aria-label="Find a feature" id="find" placeholder="Search 70 features" autocomplete="off"></div>
+ <button class="secondary mobileGuide" data-menu>${icon('grid')} All areas</button>
+ <div class="sideList"><div class="between"><b>All 10 areas</b><small>70 features</small></div>${areaList()}
+ <button class="link" data-starter>${icon('plus')} Add 8 essentials</button><small>Daily tasks, chat, schedules and reports</small></div></aside>
+ <div class="collection"><div class="filterNote" hidden><b id="matchSummary"></b><button class="link" data-full>Show everything</button></div>
+ <div id="choices">${choices()}</div></div></div>
+ <div class="planDock"><div class="wrap between"><button data-mine aria-pressed="false"></button><span id="buildTime" aria-live="polite"></span><button class="primary" id="next" data-page="${featureReturn===3?3:1}">${featureReturn===3?'Update plan':'Next, your tools'} ${icon('arrow-right')}</button></div></div>
+ <dialog id="directory" aria-label="Practice areas"><div class="between"><h2>All 10 areas</h2><button class="square" data-hide aria-label="Close areas">${icon('x')}</button></div><div class="sideList">${areaList()}</div>
+ <button class="secondary" data-starter>Add 8 essentials</button><p class="fine">Daily tasks, chat, schedules and reports</p></dialog>
+ </div>`;
+}
+const compact=()=>state.picks.length?state.picks.length+(state.picks.length===1?' feature':' features')+' · '+estimate(state).months+' months':'Select a feature to continue';
+let spy=null;
+function watchAreas(){
+ if(spy)spy.disconnect();
+ if(!window.IntersectionObserver||query||mine)return;
+ spy=new IntersectionObserver(entries=>{
+  const hit=entries.find(x=>x.isIntersecting);
+  if(hit){activeArea=+hit.target.id.split('-')[1];highlightArea()}
+ },{rootMargin:'-100px 0px -'+Math.max(0,window.innerHeight-180)+'px 0px'});
+ document.querySelectorAll('.chapter').forEach(el=>spy.observe(el));
+}
+function highlightArea(){document.querySelectorAll('[data-jump]').forEach(x=>x.classList.toggle('here',+x.dataset.jump===activeArea&&!mine&&!query))}
+function updatePicks(){
+ const n=state.picks.length,est=estimate(state);
+ document.querySelectorAll('[data-pick]').forEach(b=>{
+  const on=state.picks.includes(b.dataset.pick);
+  if(b.getAttribute('aria-pressed')!==String(on)){b.setAttribute('aria-pressed',on);b.querySelector('.toggleMark').innerHTML=icon(on?'check':'plus')}
+ });
+ document.querySelectorAll('[data-pack]').forEach(b=>{b.setAttribute('aria-pressed',hasPack(+b.dataset.pack));b.innerHTML=pickLabel(+b.dataset.pack)});
+ document.querySelectorAll('[data-count]').forEach(el=>{
+  const g=stories[+el.dataset.count][0],num=est.items.filter(m=>m.group===g&&m.id!=='custom').length;
+  el.textContent=num||'';el.classList.toggle('has',!!num);
+ });
+ const button=$('[data-mine]');
+ button.innerHTML=icon(mine?'arrow-left':'layers')+(mine?'All features':n?'My picks ('+n+')':'Your plan');
+ button.disabled=!n;button.setAttribute('aria-pressed',mine);
+ $('#buildTime').textContent=n?est.months+' months est.':'Choose a feature to start';
+ $('#next').disabled=!n;
+ const full=starter.every(id=>state.picks.includes(id));
+ document.querySelectorAll('[data-starter]').forEach(b=>{b.disabled=full;b.textContent=full?'Essentials added':'Add 8 essentials'});
+ $('.filterNote').hidden=!(mine||query);$('#matchSummary').textContent=mine?'My picks ('+n+')':document.querySelectorAll('.optionTile:not([data-id="custom"])').length+' matches';
+ highlightArea();progress();
+}
+function refreshCatalog(){
+ $('#choices').innerHTML=choices();updatePicks();watchAreas();
+}
+function jump(i=0){
+ mine=false;query='';$('#find').value='';activeArea=i;
+ if($('#directory').open)$('#directory').close();
+ if(!$('#area-'+i)||!$('#area-'+i+' .story'))refreshCatalog();
+ highlightArea();$('#area-'+i).scrollIntoView({block:'start'});
 }
 const routeTitles={unknown:'Check for me',api:'Already connected by API',request:'Ask our vendor for access',file:'We export reports',manual:'We enter totals',browser:'Automate screen downloads'};
 const mailTitles={ms:'Microsoft 365',google:'Google Workspace',exchange:'Exchange',zoho:'Zoho',apple:'iCloud Mail',personal:'Personal or shared email',other:'Other provider',none:'No email yet'};
@@ -945,6 +1207,13 @@ function systems(){
  return `<div class="heading setupIntro"><p class="eyebrow">Your tools</p><h1 tabindex="-1">What’s already <em>in place?</em></h1>
  <p class="lead">Tap everything your offices use. Skip anything you’re unsure about.</p></div>
  <div class="columns systemGrid"><div>
+ <div class="offices between"><label for="locations">How many offices?</label><div class="stepper">
+ <button data-adjust="-1" aria-label="Remove one office" ${state.offices===1?'disabled':''}>${icon('minus')}</button>
+ <input type="text" inputmode="numeric" id="locations" value="${state.offices}" maxlength="2" aria-describedby="range">
+ <button data-adjust="1" aria-label="Add one office" ${state.offices===99?'disabled':''}>${icon('plus')}</button></div></div>
+ <span class="sr" id="range">From 1 to 99 offices</span>
+ <div class="promo toolsPromo" aria-live="polite">${referral()}</div>
+ 
  <fieldset><legend>What do you use for appointments?</legend>
  <p class="caption">Choose as many practice systems as you need.</p>
  <div class="tiles" id="popular">${pmsChoices(catalog.slice(0,6))}</div>
@@ -979,6 +1248,7 @@ function connection(){
  ${state.mail.length?`<div class="detail">${icon('mail')}<div><b>${mailLabel()}</b><p>${workText()}</p></div></div>`:''}
  ${state.extras.length?`<p class="note">Also in use · ${toolNames().join(', ')}</p>`:''}
  ${extraSummary(estimate(state))}
+ <div class="between duration"><span>Monthly build estimate</span><b>${money(estimate(state).rate)}</b></div>
  <div class="between duration"><span>Estimated build</span><b>${estimate(state).months} months</b></div>`;
 }
 function writeback(){
@@ -1012,11 +1282,11 @@ function refreshSystems(){
 const examples=[
  ['Operations','Where should I send help this morning?','North has 6 open requests, including all 3 overdue items. West has 2, both due tomorrow. Start with North.','Team requests · Today','What’s overdue?','Two equipment checks and one supply request. All three are assigned to the office lead.','Overdue tasks · Today'],
  ['Doctor','How many consults became starts?','Of 100 consults last month, 62 led to a start. That’s 62%, up from 57% the month before.','Monthly consult and start counts','What happened to the other 38?','26 are still deciding and 12 declined. Of the 26 still deciding, 15 have no next call scheduled.','Consult follow-up report · Last month'],
- ['Owner','Where did starts fall last month?','West dropped from 50 starts to 42, down 16%. North stayed at 55.','Office scorecards · Last two months','Did West have fewer consults?','No. West saw 100 consults in each month. Starts per 100 consults fell from 50 to 42. Check follow-up before spending more on marketing.','Consult report · Last two months'],
+ ['Owner','Where did we lose starts last month?','West dropped from 50 starts to 42, down 16%. North stayed at 55.','Office scorecards · Last two months','Did West have fewer consults?','No. West saw 100 consults in each month. Starts per 100 consults fell from 50 to 42. Check follow-up before spending more on marketing.','Consult report · Last two months'],
  ['Privacy','Can I see the patient list?','No. This connection only has approved summary numbers. It cannot retrieve patient records.','Request blocked · No records returned']
 ];
 const privacy='I’ll limit each person to approved office summaries, block access to patient records and private files, suppress small groups that could identify someone and test permissions before launch. The connection is read-only.';
-let question=1,followUp=false;
+let question=2,followUp=false;
 function answer(){
  const [,q,a,source,q2,a2,source2]=examples[question];
  return `<div class="askResult" aria-live="polite"><b>${q}</b><p>${a}</p><small>${icon(question===3?'lock':'database')} ${source}</small>${q2?followUp?`<div class="reply"><b>${q2}</b><p>${a2}</p><small>${icon('database')} ${source2}</small></div>`:`<button class="run" data-follow>${q2}</button>`:''}</div>`;
@@ -1028,57 +1298,6 @@ function aiDemo(){
  <details><summary>${icon('shield')} How access works ${icon('chevron-down')}</summary><p>${privacy}</p><p>We’ll review your AI provider, data handling and permissions together. Any provider subscription is separate.</p></details></div>`;
 }
 
-function selection(){
- const {items,months,core,extra}=estimate(state);
- return `<div class="between"><p class="tiny">Your platform</p><button class="link" data-clear ${items.length?'':'hidden'}>Clear all</button></div>
- <h2>${items.length} ${items.length===1?'feature':'features'}</h2>
- <p class="muted">${officeLabel()} · ${software()}</p>
- <div class="picklist">${items.map(m=>`<button data-remove="${m.id}" aria-label="Remove ${m.title}">${icon(m.icon)} ${m.title} ${icon('x')}</button>`).join('')||'<p class="muted">Pick your first feature or add the starter set. You can change any selection.</p>'}</div>
- <p class="fine">Every build includes role-based access, a shared office directory, testing, training and source code handover.</p>
- ${items.length?`<div class="between duration" role="status"><span>Estimated build</span><b>${months} months</b></div>${extra.length?`<p class="fine">${core} months for your features plus ${extra.length} for setup and testing.</p>`:''}`:''}`;
-}
-const compact=()=>state.picks.length?state.picks.length+(state.picks.length===1?' feature':' features')+' · '+estimate(state).months+' months':'Select a feature to continue';
-function features(){
- return `<div class="heading"><p class="eyebrow">Your platform</p>
- <h1 tabindex="-1">Fine-tune <em>your platform.</em></h1>
- <p class="lead">${state.picks.length?'Your picks are ready. Review them or browse other ideas.':'Explore one area at a time, or start with eight common features.'} Open “How it works” to see an example.</p></div>
- <div class="columns picker"><div>
- <div class="suggest between" ${state.picks.length?'hidden':''}><div><b>Start with the essentials</b><p>Daily tasks, team chat, scheduling and reporting.</p></div><button class="secondary" data-starter>Add starter set</button></div>
- <div class="find"><label class="sr" for="find">Find a feature</label>${icon('search')}<input type="search" id="find" placeholder="Find a feature, like payroll or chat" autocomplete="off"></div>
- <div class="between filter"><button class="link" data-mine aria-pressed="false">Show my picks</button><button class="link" data-special>Try the AI example</button></div>
- <div id="choices">${choices()}</div><button class="secondary browseMore" data-mine ${mine?'':'hidden'}>Explore all ${modules.length-1} features ${icon('plus')}</button>
- <button class="custom" data-pick="custom" aria-pressed="${state.picks.includes('custom')}"><span><b>Need something else?</b><small>Add a custom request. You can describe it when you send your plan.</small></span><span class="box">${icon('check')}</span></button>
- </div>
- <aside class="sticky builder"><div id="selection" class="card">${selection()}</div>
- <div class="dock"><div class="compact" id="compact" aria-live="polite">${compact()}</div><div class="actions"><button class="secondary" data-page="${featureReturn===1&&state.picks.length?1:0}">Back</button><button class="primary" id="next" data-page="${featureReturn===3?3:1}">${featureReturn===3?'Update plan':featureReturn===1?'Done':'Next, your tools'}</button></div></div></aside></div>`;
-}
-let query='',mine=false;
-const countByGroup=i=>modules.filter(m=>m.id!=='custom'&&m.group===i&&state.picks.includes(m.id)).length;
-function countText(i){
- const n=countByGroup(i);return n?n+' selected':sections[i][2].split(' ').filter(id=>id!=='custom').length+' options';
-}
-function choices(){
- const found=sections.map(([g,ic,ids],i)=>{
-  const items=ids.split(' ').map(id=>modules.find(m=>m.id===id)).filter(m=>m.id!=='custom'&&(!mine||state.picks.includes(m.id))&&(!query||[g,m.title,m.action,m.value,contentByRole[m.id],m.id==='ai'?'AI Claude':m.id==='chat'?'Slack instant messaging channels':m.id==='writeback'?'PMS writeback two way sync':m.id==='dressup'?'dress-up dressup outfits spirit week':'' ].join(' ').toLowerCase().includes(query)));
-  if(!items.length)return '';
-  return `<details class="group" data-group="${i}" ${query||mine?'open':''}><summary><span class="featureIcon">${icon(ic)}</span><span><b>${g}</b><small data-count="${i}">${countText(i)}</small></span>${icon('chevron-down')}</summary>
-  ${items.map(m=>`<article class="feature" data-id="${m.id}"><button data-pick="${m.id}" aria-pressed="${state.picks.includes(m.id)}">
-  <span><b>${m.title}</b><span class="value">${contentByRole[m.id]}</span></span><span class="box">${icon('check')}</span></button>
-  ${m.id==='ai'?aiDemo():`<details><summary>How it works ${icon('chevron-down')}</summary><p>${m.action}</p>
-  <div class="scenario"><div><span>When</span><p>${m.before}</p></div><div><span>Then</span><p>${m.after}</p></div></div></details>`}</article>`).join('')}</details>`;
- }).join('');
- if(!found&&mine&&state.picks.includes('custom'))return '';return found||'<p class="muted">No matching features. Clear the search or add your own request below.</p>';
-}
-function updatePicks(){
- document.querySelectorAll('[data-pick]').forEach(b=>b.setAttribute('aria-pressed',state.picks.includes(b.dataset.pick)));
- document.querySelectorAll('[data-count]').forEach(el=>{el.textContent=countText(+el.dataset.count);el.classList.toggle('has',!!countByGroup(+el.dataset.count))});
- $('#selection').innerHTML=selection();$('#compact').textContent=compact();$('#next').disabled=!state.picks.length;
- $('[data-mine]').disabled=!state.picks.length;
- $('[data-mine]').textContent=mine?'Explore all '+(modules.length-1)+' features':'Show my picks ('+state.picks.length+')';
- $('[data-mine]').setAttribute('aria-pressed',mine);
- $('.suggest').hidden=state.picks.length>0;
- $('.browseMore').hidden=!mine;const full=starter.every(id=>state.picks.includes(id));$('[data-starter]').disabled=full;$('[data-starter]').textContent=full?'Starter set added':'Add starter set';progress();
-}
 function phases(e){
  const rows=[['Agree on the day-to-day workflow',`Walk through the work with your team, confirm access and build a first dashboard for ${officeLabel()}.`]];
  rows.push(...e.extra.filter(([t])=>!t.startsWith('Roll out')&&!t.startsWith('Expand beyond')));
@@ -1115,8 +1334,8 @@ const savings=1000;
 let applying=false;
 function quoteKey(){return dest()+(state.referred?'|referral':'')+JSON.stringify(roi)}
 function referral(){
- return state.referred?`<div class="discount"><span>${icon('check-circle')} Referral applied · ${money(savings)} off every month</span><button type="button" class="link" data-unapply>Remove</button></div>`:
- `<details class="referral"><summary>${icon('plus')} Have a referral code?</summary><div class="codeBox"><input type="text" aria-label="Referral code" placeholder="Referral code" autocorrect="off" autocomplete="off" autocapitalize="off" spellcheck="false" maxlength="64" data-code><button type="button" class="secondary" data-apply>Apply</button></div><div class="codeStatus" role="status"></div></details>`;
+ return state.referred?`<div class="discount"><span>${icon('check-circle')} Referral applied · ${money(savings)} off per month · ${money(RATE-savings)}/mo</span><button type="button" class="link" data-unapply>Remove</button></div>`:
+ `<div class="referral"><b>Referral code <small>(optional)</small></b><div class="codeBox"><input type="text" aria-label="Referral code" placeholder="Referral code" autocorrect="off" autocomplete="off" autocapitalize="off" spellcheck="false" maxlength="64" data-code><button type="button" class="secondary" data-apply>Apply</button></div><div class="codeStatus" role="status"></div></div>`;
 }
 async function validReferral(value){
  const normalized=value.trim().toLowerCase();
@@ -1143,6 +1362,7 @@ async function setDiscount(button,remove=false){
   if(!holder.isConnected||(fromDialog&&!$('#contact').open))return;
   state.referred=!remove;
   try{if(remove)sessionStorage.removeItem('plannerOffer');else sessionStorage.setItem('plannerOffer',dest())}catch{}
+  if(page===1){holder.innerHTML=referral();updateSystem();say(remove?'Referral removed.':'Referral applied · '+money(estimate(state).rate)+' per month')}
   if(fromDialog){$('#summary').textContent=priceSummary();holder.innerHTML=referral()}
   if(page===3){
    const expanded=$('.breakdown').open;render();$('.breakdown').open=expanded;
@@ -1154,77 +1374,100 @@ async function setDiscount(button,remove=false){
 function extraSummary(e){
  return e.extra.length?`<ul class="reasons">${e.extra.map(([label])=>`<li><span>${esc(label)}</span><b>+1 month</b></li>`).join('')}</ul>`:'';
 }
-const blankROI=()=>({tools:'',cost:'',hours:'',wage:'',paid:'',example:false});
-let roi=blankROI();
+const blankROI=()=>({});let roi=blankROI();
 const fields=[
- ['tools','Subscriptions you could cancel','USD / month'],
- ['cost','New running costs','USD / month'],
+ ['tools','Tool fees you can cancel','USD / month'],
+ ['cost','Hosting, AI and other new fees','USD / month'],
+ ['support','Optional support after month 3','USD / month'],
  ['hours','Team hours freed up','hours / week'],
- ['wage','Average cost per staff hour','USD / hour'],
- ['paid','Of those hours, how many would you stop paying for?','hours / week']
+ ['wage','Staff cost per hour','USD / hour'],
+ ['paid','Hours you can stop paying for','hours / week']
 ];
 const dollars=x=>(x<0?'−':'')+money(Math.round(Math.abs(x)));
-function forecast(e,r=roi){
- const hours=Number(r.hours),paid=Math.min(hours,Number(r.paid)),wage=Number(r.wage);
- const annual=(Number(r.tools)-Number(r.cost))*12+paid*wage*52;
- const payback=annual>0?Math.ceil(e.total*12/annual):null;
- const years=Array.from({length:5},(_,i)=>annual*(i+1)-e.total);
- return {annual,payback,years,paid,free:(hours-paid)*52,time:(hours-paid)*52*wage,ready:r.tools!==''&&r.cost!==''&&(!paid||r.wage!=='')};
+function basis(e){
+ const weights=[20,30,15,20,20,25,25,15,15,10];
+ const areas=sections.map(([g],i)=>{
+  const n=e.items.filter(m=>m.group===i&&m.id!=='custom').length;
+  return [g,n?Math.round(weights[i]*(1+.5*Math.min(n-1,3))):0];
+ }).filter(a=>a[1]);
+ const hours=Math.round(areas.reduce((sum,a)=>sum+a[1],0)*state.offices/6)/10;
+ const pairs=[['chat','Slack Basecamp'],['tasks','Asana Monday.com Trello ClickUp Basecamp'],['schedule','Deputy'],['learn','Trainual'],['records','BambooHR'],['score','Gaidge'],['supplies','Dentira Method ZenSupplies']];
+ const candidates=toolNames().filter(n=>pairs.some(([id,tools])=>state.picks.includes(id)&&tools.split(' ').includes(n))||(n==='When I Work'&&state.picks.includes('schedule'))||(n==='Dental Intelligence'&&state.picks.includes('score')));
+ const tools=candidates.length*50*state.offices;
+ const cost=50+state.offices*10+(state.picks.includes('ai')?50:0)+state.systems.length*10;
+ return {areas,candidates,defaults:{hours,wage:30,paid:0,tools,cost,support:0}};
+}
+function inputs(e){
+ const values={...basis(e).defaults,...roi};
+ return Object.fromEntries(fields.map(([k])=>[k,Number(values[k])||0]));
+}
+function forecast(e,r=inputs(e)){
+ const hours=Number(r.hours),paid=Math.min(hours,Number(r.paid)),wage=Number(r.wage),support=Number(r.support)||0;
+ const early=(Number(r.tools)-Number(r.cost))*12+paid*wage*52;
+ const annual=early-support*12;
+ const time=(hours-paid)*52*wage,free=(hours-paid)*52;
+ function recover(value){
+  const first=(early+value)/12,rest=(annual+value)/12;
+  if(first*3>=e.total)return Math.ceil(e.total/first);
+  if(rest<=0)return null;
+  return 3+Math.ceil((e.total-first*3)/rest);
+ }
+ const years=Array.from({length:5},(_,i)=>annual*(i+1)+support*3-e.total);
+ return {annual,first:annual+support*3,payback:recover(0),withTime:recover(time),years,paid,free,time};
 }
 function targets(e){return money(Math.ceil(e.total/24))}
-function possibleSavings(){
- const pick=id=>state.picks.includes(id);
- const candidates=[
- ['chat','team chat',['Slack','Basecamp','GroupMe']],
- ['tasks','task tracking',['Asana','Monday.com','Trello','ClickUp','Basecamp']],
- ['schedule','staff scheduling',['Deputy','When I Work']],
- ['learn','staff training',['Trainual']],
- ['records','employee records',['BambooHR']],
- ['score','reporting',['Gaidge','Dental Intelligence']],
- ['supplies','ordering',['Dentira','Method','ZenSupplies']],
- ['consult','follow-up tracking',[]],['docs','policy tracking',[]],['central','consolidated reports',[]]
- ].filter(([id])=>pick(id));
- const names=toolNames();
- const list=[...new Set(candidates.flatMap(([,cat,tools])=>{const found=tools.filter(n=>names.includes(n));return found.length?found:[cat]}))];
- return list.length?'Review '+new Intl.ListFormat('en').format(list.slice(0,5))+' first. Count only fees you can actually cancel.':'Only count fees you can cancel. Keep the cost of any software you’ll still need out of this number.';
+function durationText(n){
+ return !n?'No break-even':n>60?'Over 5 years':n+' '+(n===1?'month':'months');
 }
 function roiOutput(e){
- const f=forecast(e),scope=roi.example?'Example only · Illustrative figures':'Your scenario';
- const time=`<p class="capacity"><b>${f.free.toLocaleString('en-US')} hours back per year</b>${f.time?' · '+dollars(f.time)+' in staff time':''}<br>Time your team can use elsewhere. Excluded from cash savings.</p>`;
- if(!f.ready)return `<p class="tiny">Two-year payback target</p><h2>${targets(e)} <small>net per month</small></h2><p>That’s what you’d need to save each month to cover the build within 24 months of launch.</p>${f.free?time:''}<p class="fine">Enter your monthly cancellations and running costs, even if zero.${f.paid?' Add your hourly cost too.':''}</p>`;
- const scale=Math.max(1,...f.years.map(Math.abs)),months=f.payback;
- return `<p class="tiny">${scope}</p><h2>${dollars(f.annual)} <small>net cash / year</small></h2>
- <p class="payback">${months?`<b>Break-even ${months} ${months===1?'month':'months'} after launch</b><br>About ${months+e.months} months from kickoff, including the build.`:'<b>No cash break-even at these figures.</b><br>Running costs match or exceed the cash you’d save.'}</p>
- ${time}
- <p class="chartHead">Cumulative cash after the build cost</p>
- ${f.years.map((n,i)=>`<div class="year ${n<0?'neg':''}"><span>Year ${i+1}</span><div><i style="width:${Math.abs(n)*100/scale}%"></i></div><b>${dollars(n)}</b></div>`).join('')}
- <p class="fine">Years start at launch. Your build payments end at handover. ${f.annual>0?'Each additional year adds '+dollars(f.annual)+' if savings and costs stay the same.':'This plan needs more cash savings to pay for itself.'}</p>`;
+ const f=forecast(e);
+ return `<p class="tiny">Estimated payback after launch</p>
+ <div class="bothReturns"><div><small>Including time value</small><strong>${durationText(f.withTime)}</strong></div><div><small>Cash savings only</small><strong>${durationText(f.payback)}</strong></div></div>
+ <div class="returnLine"><b>${Math.round(f.free).toLocaleString('en-US')} hours a year to use elsewhere</b><p>${dollars(f.time)} in time value if you put those hours to productive use. Payroll stays the same unless you reduce paid hours.</p></div>
+ <div class="returnLine"><b>${dollars(f.first)} net cash in year 1 before build costs</b>
+ <p>${dollars(f.annual)} per year after that. We subtract running costs from fees and payroll you actually avoid.</p></div>
+ <p class="chartHead">Cumulative impact after the build cost</p>
+ <table class="impact"><thead><tr><th>Year</th><th>Cash only</th><th>Cash + time</th></tr></thead><tbody>
+ ${f.years.map((n,i)=>`<tr><th>${i+1}</th>${[n,n+(i+1)*f.time].map(x=>`<td class="${x<0?'minus':'plus'}">${dollars(x)}</td>`).join('')}</tr>`).join('')}</tbody></table>
+ <p class="fine">Year 1 starts after the ${e.months}-month build. For a two-year cash payback, you need an average of ${targets(e)} in net savings per month.</p>`;
+}
+function quickPayback(e){
+ const f=forecast(e);return 'Payback with time value · '+durationText(f.withTime)+'<br>Cash only · '+durationText(f.payback);
 }
 function roiPanel(e){
+ const {areas,candidates,defaults}=basis(e),values=inputs(e);
  return `<section class="roi" id="savings"><p class="eyebrow">Cost of ownership</p><h2>When would this <em>pay for itself?</em></h2>
- <p class="lead">Use totals across ${state.offices===1?'your practice':officeLabel()}. Your software belongs to you after handover. Your ongoing costs still count.</p>
+ <p class="lead">Here’s a starting scenario for ${officeLabel()} and ${e.items.length} ${e.items.length===1?'selection':'selections'}. These are illustrative assumptions, not measured savings. Edit any number.</p>
  <div class="roiGrid"><div>
- <div class="between"><b id="mode">${roi.example?'Illustrative example':'Your numbers'}</b><button class="link" data-example>Try an example</button><button class="link" data-blank>Clear</button></div>
- ${fields.map(([id,title,unit],i)=>`<label class="cashInput" for="v-${id}"><span>${title}</span><span class="amount"><input id="v-${id}" data-amount="${id}" inputmode="numeric" type="text" maxlength="7" placeholder="0" value="${roi[id]}" autocomplete="off"><small>${unit}</small></span></label>${i===0?`<p class="fine">${possibleSavings()}</p>`:i===1?'<p class="fine">Include hosting, maintenance, AI, support and new software fees.</p>':i===4?'<p class="fine">Only include real reductions like paid overtime. Leave blank if payroll won’t change.</p>':''}`).join('')}
- <p class="fine" id="paidHint" role="status"></p></div>
- <div class="card" id="returns" aria-live="polite">${roiOutput(e)}</div></div>
- <p class="fine assumptions">Planning illustration in USD. Assumes 52 weeks per year and constant costs and savings starting at launch. Excludes taxes, financing and transition costs. Your figures stay out of shared links.</p>
+ <div class="between"><b id="mode">${Object.keys(roi).length?'Adjusted assumptions':'Based on your choices'}</b><button class="link" data-recalc>Reset estimates</button></div>
+ ${fields.map(([id,title,unit],i)=>`<label class="cashInput" for="v-${id}"><span>${title}</span><span class="amount"><input id="v-${id}" data-amount="${id}" inputmode="decimal" type="text" maxlength="9" value="${values[id]}" autocomplete="off"><small>${unit}</small></span></label>${i===0?`<p class="fine">${candidates.length?'Possible replacements include '+candidates.join(', ')+'. Check your bills and enter only fees you can cancel.':'No clear tool replacement selected. Keep this at zero unless you can cancel a fee.'}</p>`:i===2?'<p class="fine">I include three months of service and maintenance. After that, allow for any support you choose. No automatic renewal.</p>':i===5?'<p class="fine">Only count paid hours you can eliminate, such as overtime. If payroll stays the same, use zero.</p>':''}`).join('')}
+ <div class="mobileReturns" id="livePayback" aria-live="polite">${quickPayback(e)}</div>
+ <p class="fine" id="paidHint" role="status"></p>
+ <details class="math"><summary>Where the numbers come from ${icon('chevron-down')}</summary><p>Starting time estimates per office each week. Related features overlap, so each area is capped.</p>
+ ${areas.map(([name,time])=>`<div class="between"><span>${name}</span><b>${time} min</b></div>`).join('')}
+ <p>${defaults.hours} hours across ${officeLabel()}, valued at $30 per hour. The starting scenario assumes no payroll reduction.</p>
+ <p>For each matching tool, we allow $50 per office per month as an example. Running costs start at $50 per month plus $10 per office, $10 per listed practice system and $50 if you select AI. These placeholders aren’t vendor quotes.</p>
+ <p>Cash savings equal canceled fees plus avoided payroll, less running costs. Time value uses the remaining hours. Both start after handover. Support costs apply from month four after launch.</p></details>
+ </div><div class="card" id="returns" aria-live="polite">${roiOutput(e)}</div></div>
+ <p class="fine assumptions">USD estimates assume 52 weeks per year and steady usage. Taxes, financing and transition costs are excluded. Your edits appear in the PDF and any plan you send me. Shared links use the starting assumptions.</p>
  <div class="actions"><button class="primary" data-contact>Review the numbers with Cory</button><button class="secondary" data-print>Save as PDF</button></div></section>`;
 }
 function roiEmail(e){
- if(!fields.some(([id])=>roi[id]!==''))return [];
- const f=forecast(e);
- return [roi.example?'Illustrative savings example, not practice figures':'Practice savings assumptions',
- ...fields.filter(([k])=>roi[k]!=='').map(([k,label,units])=>label+' — '+(k==='paid'?f.paid:roi[k])+' '+units),
- 'Redeployable hours per year — '+f.free,
- ...(f.ready?['Annual net cash — '+dollars(f.annual),f.payback?'Break-even after launch — '+f.payback+' months':'No cash break-even','Cumulative cash years 1–5 — '+f.years.map(dollars).join(', ')]:['Incomplete scenario'])];
+ const f=forecast(e),v=inputs(e);
+ return ['Illustrative savings assumptions',
+ ...fields.map(([k,label,units])=>label+' — '+(k==='paid'?f.paid:v[k])+' '+units+(own(roi,k)?' (edited)':' (suggested)')),
+ 'Hours redeployed per year — '+Math.round(f.free),'Year one cash savings before build — '+dollars(f.first),
+ 'Cash break-even after launch — '+durationText(f.payback),
+ 'Break-even with time value — '+durationText(f.withTime),
+ 'Cumulative cash years 1–5 — '+f.years.map(dollars).join(', '),'Cumulative cash plus time value years 1–5 — '+f.years.map((n,i)=>dollars(n+(i+1)*f.time)).join(', ')];
 }
 function updateROI(reset=false){
- if(reset)document.querySelectorAll('[data-amount]').forEach(x=>x.value=roi[x.dataset.amount]);
- $('#mode').textContent=roi.example?'Illustrative example':'Your numbers';
- $('#paidHint').textContent=Number(roi.paid)>Number(roi.hours)?'Paid hours are capped at the hours freed up.':'';
- $('#returns').innerHTML=roiOutput(estimate(state));
- if($('.received'))$('.received').outerHTML='<button class="primary" data-contact>Send updated plan to Cory</button>';
+ const e=estimate(state),v=inputs(e);
+ if(reset)document.querySelectorAll('[data-amount]').forEach(x=>x.value=v[x.dataset.amount]);
+ $('#mode').textContent=Object.keys(roi).length?'Adjusted assumptions':'Based on your choices';
+ $('#paidHint').textContent=v.paid>v.hours?'Paid hours are capped at the hours freed up.':'';
+ $('#returns').innerHTML=roiOutput(e);$('#livePayback').innerHTML=quickPayback(e);
+ if(sentPlan!==quoteKey()&&$('.received'))$('.received').outerHTML='<button class="primary" data-contact>Send updated plan to Cory</button>';
 }
 function plan(){
  const e=estimate(state),provisional=e.caution||!state.systems.length||state.systems.some(s=>['unknown','request','browser'].includes(s.route))||!state.mail.length;
@@ -1235,15 +1478,18 @@ function plan(){
  <div><p>Estimated timeline</p><strong>${e.months} months</strong><small>From kickoff to handover</small></div>
  </div>
  ${e.months%1?`<p class="fine terms">The final half month is prorated to ${money(e.rate/2)}.</p>`:''}
+ <div class="totalLine between"><div><b>Estimated build total</b><p class="fine">${money(e.rate)} × ${e.months} months${state.referred?' · Includes '+money(e.months*savings)+' referral savings':''}</p></div><strong>${money(e.total)}</strong></div>
  <div class="promo" aria-live="polite">${referral()}</div>
  <button class="link valueJump" data-roi>${icon('trend')} Explore savings &amp; payback ${icon('arrow-right')}</button>
- <div class="own">${icon('check-circle')}<div><b>When the build ends, you own the platform.</b><p>You keep control of your data. After final payment, your practice owns the custom software, code and documentation, with full admin access. My build fee ends. Hosting, vendor subscriptions and third-party licenses stay separate.</p></div></div>
+ <div class="own">${icon('check-circle')}<div><b>You own the platform after final payment.</b><p>You get the custom code, documentation and full administrator access. You keep control of your data. My monthly build fee ends at handover.</p></div></div>
+ <div class="own">${icon('users')}<div><b>Three months of service and maintenance included.</b><p>I stay with your team for three months after handover. I’ll answer questions, troubleshoot issues and maintain what we built at no extra charge. Further support is optional and priced separately.</p>
+ <p>Hosting, software licenses, AI usage and vendor fees are separate throughout. I’ll confirm those costs with you before kickoff.</p></div></div>
  <div class="terms"><b>What sets the timeline?</b><p class="fine">${e.core+' months for '+e.items.length+(e.items.length===1?' selection':' selections')+' across '+officeLabel()+', including testing and handover.'} ${e.caution?'That’s a tight schedule. We’ll agree on launch priorities and review progress each week.':'We’ll need access to your tools at kickoff and regular feedback from your team.'}</p>
  ${extraSummary(e)}
  <p class="fine">I’ll confirm the scope and price before work starts. ${!state.systems.length||state.systems.some(x=>x.route==='unknown')?'For unconfirmed connections, I’ve assumed your team can export a report. ':''}${state.picks.includes('custom')?'Custom requests need a separate review and are excluded from this estimate. ':''}${state.picks.includes('ai')?'AI setup is included. Provider fees are separate.':''}</p></div>
- <details class="breakdown"><summary>Full estimate and timing ${icon('chevron-down')}</summary>
+ <details class="breakdown"><summary>How the estimate works ${icon('chevron-down')}</summary>
  <div class="bill">${state.referred?`<div><span>Regular monthly fee</span><b>${money(RATE)}</b></div><div><span>Referral savings over ${e.months} months</span><b>${money(savings*e.months)}</b></div>`:''}<div><span>${e.months} months at ${money(e.rate)}/month</span><b>${money(e.total)} estimated total</b></div><div><span>Design, development, pilot &amp; handover</span><b>${e.core} months</b></div>${e.extra.map(([t])=>`<div><span>${esc(t)}</span><b>+1 month</b></div>`).join('')}</div>
- <p class="fine">${provisional?'This estimate is provisional. We’ll confirm access, office needs and scope before agreeing on a price.':'We’ll confirm scope and data access before agreeing on a price.'} The schedule assumes timely access and feedback. Vendor approval delays, taxes, extra integrations and ongoing support are excluded.</p></details></div>
+ <p class="fine">${provisional?'This estimate is provisional. We’ll confirm access, office needs and scope before agreeing on a price.':'We’ll confirm scope and data access before agreeing on a price.'} The schedule assumes timely access and feedback. Vendor delays can move the launch date. Taxes, additional integrations and support beyond the three included months are excluded.</p></details></div>
  <div class="planTools">${sentPlan===quoteKey()?'<strong class="received">✓ Plan sent to Cory</strong>':'<button class="primary" data-contact>Send my plan to Cory</button>'}<button class="secondary" data-share>${icon('link')} Copy plan link</button><button class="secondary" data-print>${icon('doc')} Print / Save PDF</button><button class="link" data-page="2">Edit features</button></div>
  ${state.referred?'<p class="fine shareHint">The PDF includes your discount. Anyone opening a shared link will need to enter the code.</p>':''}
  <div id="fallback" hidden><label for="shareurl">Copy this link</label><input id="shareurl" readonly></div>
@@ -1259,7 +1505,7 @@ function plan(){
  ${state.systems.length>1?'<p>We’ll align reporting periods, office names and definitions so you can compare results across systems.</p>':''}
  ${extraTools.map(([group,names,note])=>{const values=names.filter(name=>toolNames().includes(name));return values.length?`<h3>${values.join(', ')}</h3><p>${note}</p>`:''}).join('')}
  ${state.extras.length?'<p class="fine">I’ll review these tools with you. Any extra integrations will be quoted separately.</p>':''}</section>
- <section class="roadmap"><h2>Delivery timeline</h2>${phases(e).map(([k,t],i)=>`<article><span>${monthTitle(e,i)}</span><h3>${esc(k)}</h3><p>${esc(t)}</p></article>`).join('')}</section></div></div>
+ <section class="roadmap"><h2>Delivery timeline</h2>${phases(e).map(([k,t],i)=>`<article><span>${monthTitle(e,i)}</span><h3>${esc(k)}</h3><p>${esc(t)}</p></article>`).join('')}<article><span>First 3 months after handover</span><h3>Service &amp; maintenance included</h3><p>I’ll help the team settle in, answer questions and fix issues. No build payments during this period.</p></article></section></div></div>
  <div class="finish"><h2>Want a confirmed price and timeline?</h2><p>I’ll check what your systems support, confirm the timeline and flag any extra costs before we start.</p>
  <div class="actions">${sentPlan===quoteKey()?'':'<button class="primary" data-contact>Send my plan to Cory</button>'}<a class="secondary" href="https://calendly.com/corylawing/free-discovery-call-with-cory-lawing" target="_blank" rel="noopener">Book a call</a><button class="link" data-reset>Start over</button></div></div>
  <p class="printOnly">Cory Lawing · corylawing@gmail.com · corylawing.github.io/cory-lawing/practice/</p>`;
@@ -1268,7 +1514,7 @@ function officeChange(n){
  state.offices=Math.min(99,Math.max(1,parseInt(n,10)||1));
  $('#locations').value=state.offices;
  $('[data-adjust="-1"]').disabled=state.offices===1;$('[data-adjust="1"]').disabled=state.offices===99;
- $('#sample').innerHTML=sample();progress();
+ updateSystem();
 }
 document.addEventListener('keydown',e=>{
  if(e.key==='Enter'&&e.target.matches('[data-code]')){e.preventDefault();e.target.closest('.promo').querySelector('[data-apply]').click()}
@@ -1279,11 +1525,11 @@ document.addEventListener('change',e=>{
 document.addEventListener('input',e=>{
  if(e.target.dataset.amount){
   const el=e.target;
-  el.value=el.value.replace(/,/g,'').split('.')[0].replace(/[^0-9]/g,'').slice(0,7);
-  roi[el.dataset.amount]=el.value;updateROI();
+  el.value=el.value.replace(/,(?=\d{3}(?:[,.]|$))/g,'').replace(/,/g,'.').replace(/[^0-9.]/g,'').replace(/(\..*)\./g,'$1').replace(/(\.\d{2}).*/, '$1');
+  roi[el.dataset.amount]=Number(el.value)||0;updateROI();
  }
  if(e.target.id==='pmsSearch')matching();
- if(e.target.id==='find'){mine=false;query=e.target.value.toLowerCase().trim();$('#choices').innerHTML=choices();updatePicks()}
+ if(e.target.id==='find'){mine=false;query=e.target.value.toLowerCase().trim();refreshCatalog();$('.displayGrid').scrollIntoView({block:'start'})}
  if(e.target.id==='locations'){
   e.target.value=e.target.value.replace(/\D/g,'');
   if(+e.target.value>0)officeChange(e.target.value);
@@ -1294,18 +1540,19 @@ document.addEventListener('click',async e=>{
  const d=b.dataset;
  if('apply'in d||'unapply'in d){await setDiscount(b,'unapply'in d);return}
  if('page' in d){
+  const code=$('#main [data-code]');
+  if(applying)return;
+  if(code&&code.value.trim()&&+d.page===3){await setDiscount($('#main [data-apply]'));if(!state.referred){code.scrollIntoView({block:'center'});return}}
   go(+d.page);
   return;
  }
  if(d.adjust)officeChange(state.offices+Number(d.adjust));
- if(d.goal){
-  const before=suggested(),on=state.goals.includes(d.goal);
-  state.goals=on?state.goals.filter(k=>k!==d.goal):[...state.goals,d.goal];
-  const after=suggested();
-  if(on)state.picks=state.picks.filter(k=>!before.has(k)||after.has(k));
-  else state.picks=[...new Set([...state.picks,...priorities.find(g=>g[0]===d.goal)[3]])];
-  activeExample=priorities.find(g=>g[0]===d.goal)[4];$('#sample').innerHTML=sample();
-  b.setAttribute('aria-pressed',!on);$('#suggestions').innerHTML=launch();progress();
+ if('menu'in d)$('#directory').showModal();
+ if('hide'in d)$('#directory').close();
+ if('jump'in d)jump(+d.jump);
+ if('act'in d){
+  const i=+d.act;stages[i]=(stages[i]+1)%3;const target=$('#sim-'+i);
+  target.innerHTML=scenePanel(i);target.querySelector('button').focus({preventScroll:true});
  }
  if('backflow'in d){
    state.picks=state.picks.includes('writeback')?state.picks.filter(k=>k!=='writeback'):[...state.picks,'writeback'];if(!state.picks.length){go(2);return}
@@ -1334,48 +1581,41 @@ document.addEventListener('click',async e=>{
   state.extras=on?state.extras.filter(k=>k!==d.tool):[...state.extras,d.tool];
   b.setAttribute('aria-pressed',!on);updateSystem();
  }
- if('scene' in d||'run' in d){
-  if('scene' in d)activeExample=+d.scene;
-  else if(activeExample===5&&done.has(5)&&!deeper)deeper=true;
-  else if(done.has(activeExample)){done.delete(activeExample);deeper=false}else done.add(activeExample);
-  $('#sample').innerHTML=sample();$('scene' in d?'[data-scene="'+activeExample+'"]':'[data-run]').focus({preventScroll:true});
- }
-
  if('question' in d){
   followUp=false;question=+d.question;document.querySelectorAll('[data-question]').forEach(x=>x.setAttribute('aria-pressed',x===b));$('#answer').innerHTML=answer();
  }
  if('follow' in d){followUp=true;$('#answer').innerHTML=answer()}
- if('mine' in d||'special' in d){
-   mine='mine' in d?!mine:false;query='';$('#find').value='';$('#choices').innerHTML=choices();updatePicks();
-   if(b.classList.contains('browseMore'))$('#find').scrollIntoView({block:'center'});
-   if('special' in d){const a=$('[data-id="ai"]');a.closest('.group').open=true;a.scrollIntoView({block:'start'});a.querySelector('button').focus({preventScroll:true})}
+ if('mine'in d||'full'in d){
+  mine='mine'in d&&!mine;query='';$('#find').value='';refreshCatalog();$('.displayGrid').scrollIntoView({block:'start'});
  }
- if('pick' in d||'remove'in d||'starter'in d||'clear'in d){
-  const id=d.pick||d.remove,previous=state.picks.length?estimate(state):null;
-  if(id==='writeback'&&state.systems.some(x=>x.name===noPMS)){say('Choose a PMS in Your tools to enable updates.');return}
-  if('starter'in d)state.picks=[...new Set([...state.picks,...starter])];
-  else if('clear'in d){state.picks=[];state.goals=[]}
-  else state.picks=state.picks.includes(id)?state.picks.filter(k=>k!==id):[...state.picks,id];
-  state.goals=state.goals.filter(k=>priorities.find(g=>g[0]===k)[3].some(id=>state.picks.includes(id)));
-  if(mine){if(!state.picks.length)mine=false;$('#choices').innerHTML=choices()}
-  updatePicks();
-  if(previous&&state.picks.length&&estimate(state).months!==previous.months){
+ if('pick'in d||'pack'in d||'starter'in d){
+  const ids='starter'in d?starter:'pack'in d?pack(+d.pack):[d.pick];
+  const removing=ids.every(k=>state.picks.includes(k));
+  if(!removing&&ids.includes('writeback')&&state.systems.some(x=>x.name===noPMS)){say('Choose a PMS in Your tools to enable updates.');return}
+  if($('#directory').open)$('#directory').close();
+  const previous=state.picks.length?estimate(state):null;
+  state.picks=removing?state.picks.filter(id=>!ids.includes(id)):[...new Set([...state.picks,...ids])];
+  state.goals=priorities.filter(p=>p[3].every(id=>state.picks.includes(id))).map(p=>p[0]);
+  if(mine){if(!state.picks.length)mine=false;refreshCatalog()}else updatePicks();
+  if('starter'in d)say('Your plan now includes the eight essentials.');
+  else if(previous&&state.picks.length&&estimate(state).months!==previous.months){
    const delta=estimate(state).months-previous.months;
    say(Math.abs(delta)+' '+(Math.abs(delta)===1?'month':'months')+(delta<0?' shorter':' longer')+' · '+money(Math.abs(delta)*previous.rate)+(delta<0?' less':' more'));
   }
-  if('starter'in d)say('Starter set added. Choose any extras below.');
-  if('remove'in d)($('#selection [data-remove]')||$('[data-starter]')).focus({preventScroll:true});
  }
  if('roi'in d)$('#savings').scrollIntoView({block:'start'});
- if('example'in d){roi={tools:'1300',cost:'300',hours:'12',wage:'30',paid:'0',example:true};updateROI(true)}
- if('blank'in d){roi=blankROI();updateROI(true)}
+ if('recalc'in d){roi=blankROI();updateROI(true)}
  if('share'in d){
   try{await navigator.clipboard.writeText(planURL());say('Plan link copied')}
   catch{$('#fallback').hidden=false;$('#shareurl').value=planURL();$('#shareurl').select()}
  }
- if('print'in d){$('.breakdown').open=true;window.print()}
- if('reset'in d){roi=blankROI();try{sessionStorage.removeItem('plannerOffer')}catch{}featureReturn=0;sentPlan='';deeper=false;followUp=false;question=1;state=empty();done.clear();activeExample=0;$('#inquiry').reset();go(0)}
- if('contact'in d)openContact();
+ if('print'in d){$('.breakdown').open=true;$('.math').open=true;window.print()}
+ if('reset'in d){roi=blankROI();try{sessionStorage.removeItem('plannerOffer')}catch{}featureReturn=0;sentPlan='';stages.fill(0);activeArea=0;followUp=false;question=2;state=empty();$('#inquiry').reset();go(0)}
+ if('contact'in d){
+  const code=$('#main [data-code]');
+  if(code&&code.value.trim()){await setDiscount($('#main [data-apply]'));if(!state.referred){code.scrollIntoView({block:'center'});return}}
+  openContact();
+ }
  if(b.id==='preview'){
   if(applying)return;
   const code=$('#formPromo [data-code]');
@@ -1408,6 +1648,7 @@ function leadMessage(data){
   'Initial estimate — '+price.months+' months at '+money(price.rate)+' USD per month, '+money(price.total)+' estimated total',
   ...(price.caution?['Confirm launch priorities and readiness.']:[]),
   ...phases(price).map(([title],i)=>monthTitle(price,i)+' — '+title),
+  'First three months after handover — service and maintenance included at no additional cost.',
   ...roiEmail(price),
   'Notes — '+(data.get('note').trim()||'None'),
   state.referred?'Review selections (link opens at standard pricing without a referral code)':'Review the complete plan',planURL()
@@ -1440,7 +1681,7 @@ function restore(){
  if(!valid&&['#systems','#features'].includes(location.hash))try{readPlan(sessionStorage.getItem('practiceDraft')||'',true)}catch{}
  page=valid?3:location.hash==='#features'&&allowed(2)?2:location.hash==='#systems'&&allowed(1)?1:0;
  if(location.hash&&!page){if(location.hash.startsWith('#plan'))say('This plan link is incomplete. Please make a new plan.');history.replaceState({},'',location.pathname)}
- mine=page===2&&!!state.picks.length;query='';render();
+ mine=false;query='';render();
 }
 window.addEventListener('popstate',restore);restore();
 
