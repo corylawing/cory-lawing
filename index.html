@@ -236,7 +236,10 @@ html:not(:has(body.in-demo)){scroll-behavior:smooth}
 .alternatives summary{padding:15px 0;font-size:clamp(1.1rem,1.55vw,1.35rem)}
 .alternatives p{margin:0;padding:0;font-size:1rem}
 .alternatives .textlink{margin:12px 0 22px}
-#orthodontics:not(:target){display:none}
+#orthodontics{border-top:1px solid var(--line)}
+@media(min-width:841px) and (max-width:1130px){#links{gap:15px;font-size:.88rem}.top__in{gap:10px}.btn.navbook{padding-inline:13px}.brand{font-size:1.16rem;gap:6px}.navbook .i{display:none}}
+@media(min-width:841px) and (max-width:930px){#links{gap:12px;font-size:.8rem}.top__in{width:95%}}
+@media(max-width:400px){.practice .actions{align-items:flex-start;flex-direction:column}}
 @media(prefers-reduced-motion:no-preference){
 #cap-example>*,#stage-story>*,.trace{animation:enter .32s both}
 .trace:nth-child(2){animation-delay:.06s}.trace:nth-child(3){animation-delay:.12s}.trace:nth-child(4){animation-delay:.18s}
@@ -305,6 +308,7 @@ html:not(:has(body.in-demo)){scroll-behavior:smooth}
       <a href="#capabilities">Capabilities</a>
       <a href="#approach">How I work</a>
       <a href="#demos">Projects</a>
+      <a href="practice/">For practices</a>
       <a href="#engage">Work with me</a>
     </nav>
     <a class="btn navbook" href="https://calendly.com/corylawing/free-discovery-call-with-cory-lawing" target="_blank" rel="noopener"><i data-i="calendar"></i>Book a call</a>
@@ -404,11 +408,10 @@ html:not(:has(body.in-demo)){scroll-behavior:smooth}
 </section>
 <section id="orthodontics" class="wrap section split practice">
   <div>
-    <div class="eyebrow">Project spotlight · Orthodontics</div>
-    <h2>One view across<br><em>every office.</em></h2>
-    <p>A schedule change in one office can leave another short-handed. Home-Brace brings staff schedules, requests, documents and performance into one place.</p>
-    <p>Explore the sample practice, then tell me what your team still has to track by hand.</p>
-    <div class="actions"><a class="btn primary" href="https://corylawing.github.io/practice-hub-mockup/" target="_blank" rel="noopener"><i data-i="play"></i>Try Home-Brace</a><a class="btn outline" href="https://calendly.com/corylawing/free-discovery-call-with-cory-lawing" target="_blank" rel="noopener">Talk to me</a></div>
+    <div class="eyebrow">For dental &amp; orthodontic practices</div>
+    <h2>One platform for<br><em>every office.</em></h2>
+    <p>“Which office had the biggest drop in starts?” Get an instant answer across your offices. Bring team chat, scheduling, supplies and reporting together. Choose what fits your practice and see your build plan and monthly estimate.</p>
+    <div class="actions"><a class="btn primary" href="practice/">Build my plan</a><a class="btn outline" href="https://corylawing.github.io/practice-hub-mockup/" target="_blank" rel="noopener"><i data-i="play"></i>Try Home-Brace</a></div>
   </div>
   <a class="practice-art" href="https://corylawing.github.io/practice-hub-mockup/" target="_blank" rel="noopener"><img src="https://corylawing.github.io/practice-hub-mockup/assets/home-brace-preview.png" alt="Open the Home-Brace multi-location practice demo" loading="lazy"></a>
 </section>
