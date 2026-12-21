@@ -996,7 +996,7 @@ const contentByRole={
  docs:'Teams can check the latest policy and track who has read it.'
 };
 const starter=['day','chat','tasks','brief','schedule','leave','score','report'];
-const RATE=9750;
+const BASE_RATE=7000, FULL_RATE=9750, RATE_STEP=250;
 // Additional choices are grouped by the work people do, without tying the platform to a particular vendor.
 const sections=[
  ['Run the office day','check-circle','day brief huddle stations tasks escalation streak'],
@@ -1079,7 +1079,9 @@ const advanced=new Set('rules pay bonus docpay clock media voice reconcile pipel
 function estimate(s){
  const items=modules.filter(m=>s.picks.includes(m.id));
  const extra=[];
- const effort=items.reduce((sum,m)=>sum+(['ai','central','custom','writeback'].includes(m.id)?0:advanced.has(m.id)?2:1),0);
+ // Data and AI setup are included. Write-back is timed separately and custom requests require review.
+ const workflows=items.filter(m=>!['ai','central','custom','writeback'].includes(m.id));
+ const effort=workflows.reduce((sum,m)=>sum+(advanced.has(m.id)?2:1),0);
  const sources=s.systems.filter(x=>x.route!=='manual');
  const connected=sources.filter(x=>['api','request'].includes(x.route));
  const robots=sources.filter(x=>x.route==='browser');
@@ -1103,8 +1105,13 @@ function estimate(s){
  const core=scope<=3?2:scope<=7?2.5:scope<=13?3:scope<=22?3.5:4;
  const months=core+extra.length;
  const caution=effort>=30||sources.length>1||s.offices>8||s.picks.includes('custom');
- const rate=RATE-(s.referred?savings:0);
- return {items,months,core,rate,total:rate*months,extra,caution};
+ // Monthly workload rises with feature complexity and coordination across practice areas.
+ // Keep the full-platform benchmark. Extra integration cycles extend the timeline.
+ const areaCount=new Set(workflows.map(m=>m.group)).size;
+ const steps=Math.ceil(scope/2)+Math.max(0,areaCount-1);
+ const regularRate=Math.min(FULL_RATE,BASE_RATE+RATE_STEP*steps);
+ const rate=regularRate-(s.referred?savings:0);
+ return {items,months,core,regularRate,rate,total:rate*months,extra,caution};
 }
 
 const $=q=>document.querySelector(q);
@@ -1302,7 +1309,11 @@ function features(){
  <button class="secondary" data-starter>Add 8 essentials</button><p class="fine">Daily tasks, chat, schedules and reports</p></dialog>
  </div>`;
 }
-const compact=()=>state.picks.length?state.picks.length+(state.picks.length===1?' feature':' features')+' · '+estimate(state).months+' months':'Select a feature to continue';
+function compact(){
+ if(!state.picks.length)return 'Select a feature to continue';
+ const e=estimate(state);
+ return money(e.rate)+'/mo · '+e.months+' months';
+}
 let spy=null;
 function watchAreas(){
  if(spy)spy.disconnect();
@@ -1400,15 +1411,15 @@ function connections(){
  <p class="caption">${routes[route][1]}</p></details>`).join('');
 }
 function connection(){
- const count=state.picks.length,n=state.systems.length;
+ const count=state.picks.length,n=state.systems.length,e=estimate(state);
  return `<p class="tiny">Your plan so far</p>
  <div class="between"><h2>${officeLabel()}</h2><button class="link" data-page="2">Edit ${count} ${count===1?'feature':'features'}</button></div>
  <div class="detail">${icon('database')}<div><b>${n>1?'One view across '+n+' systems':software()}</b><p>${n>1?software()+'. I’ll match the way each office counts visits, starts and production so you can compare results.':n?routes[state.systems[0].route][1]:'I’ll check how your offices can share reports. You can decide on the connection later.'}</p></div></div>
  ${state.mail.length?`<div class="detail">${icon('mail')}<div><b>${mailLabel()}</b><p>${workText()}</p></div></div>`:''}
  ${state.extras.length?`<p class="note">Also in use · ${toolNames().join(', ')}</p>`:''}
- ${extraSummary(estimate(state))}
- <div class="between duration"><span>Monthly build estimate</span><b>${money(estimate(state).rate)}</b></div>
- <div class="between duration"><span>Estimated build</span><b>${estimate(state).months} months</b></div>`;
+ ${extraSummary(e)}
+ <div class="between duration"><span>Monthly build estimate</span><b>${money(e.rate)}</b></div>
+ <div class="between duration"><span>Estimated build</span><b>${e.months} months</b></div>`;
 }
 function writeback(){
  if(state.systems.some(x=>x.name===noPMS))return '<p class="fine">Sending changes back requires compatible practice software.</p>';
@@ -1493,7 +1504,7 @@ const savings=1000;
 let applying=false;
 function quoteKey(){return dest()+(state.referred?'|referral':'')+JSON.stringify(roi)}
 function referral(){
- return state.referred?`<div class="discount"><span>${icon('check-circle')} Referral applied · ${money(savings)} off per month · ${money(RATE-savings)}/mo</span><button type="button" class="link" data-unapply>Remove</button></div>`:
+ return state.referred?`<div class="discount"><span>${icon('check-circle')} Referral applied · ${money(savings)} off per month during the build</span><button type="button" class="link" data-unapply>Remove</button></div>`:
  `<div class="referral"><b>Referral code <small>(optional)</small></b><div class="codeBox"><input type="text" aria-label="Referral code" placeholder="Referral code" autocorrect="off" autocomplete="off" autocapitalize="off" spellcheck="false" maxlength="64" data-code><button type="button" class="secondary" data-apply>Apply</button></div><div class="codeStatus" role="status"></div></div>`;
 }
 async function validReferral(value){
@@ -1521,7 +1532,7 @@ async function setDiscount(button,remove=false){
   if(!holder.isConnected||(fromDialog&&!$('#contact').open))return;
   state.referred=!remove;
   try{if(remove)sessionStorage.removeItem('plannerOffer');else sessionStorage.setItem('plannerOffer',dest())}catch{}
-  if(page===1){holder.innerHTML=referral();updateSystem();say(remove?'Referral removed.':'Referral applied · '+money(estimate(state).rate)+' per month')}
+  if(page===1){holder.innerHTML=referral();updateSystem();say(remove?'Referral removed.':'Referral applied. Your estimate is updated.')}
   if(fromDialog){$('#summary').textContent=priceSummary();holder.innerHTML=referral()}
   if(page===3){
    const expanded=$('.breakdown').open;render();$('.breakdown').open=expanded;
@@ -1664,7 +1675,8 @@ function plan(){
  ${extraSummary(e)}
  <p class="fine">I’ll confirm the scope and price before work starts. ${!state.systems.length||state.systems.some(x=>x.route==='unknown')?'For unconfirmed connections, I’ve assumed your team can export a report. ':''}${state.picks.includes('custom')?'Custom requests need a separate review and are excluded from this estimate. ':''}${state.picks.includes('ai')?'AI setup is included. Provider fees are separate.':''}</p></div>
  <details class="breakdown"><summary>How the estimate works ${icon('chevron-down')}</summary>
- <div class="bill">${state.referred?`<div><span>Regular monthly fee</span><b>${money(RATE)}</b></div><div><span>Referral savings over ${e.months} months</span><b>${money(savings*e.months)}</b></div>`:''}<div><span>${e.months} months at ${money(e.rate)}/month</span><b>${money(e.total)} estimated total</b></div><div><span>Design, development, pilot &amp; handover</span><b>${e.core} months</b></div>${e.extra.map(([t])=>`<div><span>${esc(t)}</span><b>+1 month</b></div>`).join('')}</div>
+ <p class="fine">The monthly estimate depends on which tasks you want to automate, how many teams need to work together, and how many offices and systems you use. ${e.regularRate===FULL_RATE?'This plan has reached the full monthly rate. Additional work can extend the build.':'Similar tasks can share the same setup, so adding one may leave the price unchanged.'}</p>
+ <div class="bill">${state.referred?`<div><span>Regular monthly fee</span><b>${money(e.regularRate)}</b></div><div><span>Referral savings over ${e.months} months</span><b>${money(savings*e.months)}</b></div>`:''}<div><span>${e.months} months at ${money(e.rate)}/month</span><b>${money(e.total)} estimated total</b></div><div><span>Design, development, pilot &amp; handover</span><b>${e.core} months</b></div>${e.extra.map(([t])=>`<div><span>${esc(t)}</span><b>+1 month</b></div>`).join('')}</div>
  <p class="fine">${provisional?'This estimate is provisional. We’ll confirm access, office needs and scope before agreeing on a price.':'We’ll confirm scope and data access before agreeing on a price.'} The schedule assumes timely access and feedback. Vendor delays can move the launch date. Taxes, additional integrations and support beyond the three included months are excluded.</p></details></div>
  <div class="planTools">${sentPlan===quoteKey()?'<strong class="received">✓ Plan sent to Cory</strong>':'<button class="primary" data-contact>Send my plan to Cory</button>'}<button class="secondary" data-share>${icon('link')} Copy plan link</button><button class="secondary" data-print>${icon('doc')} Print / Save PDF</button><button class="link" data-page="2">Edit features</button></div>
  ${state.referred?'<p class="fine shareHint">The PDF includes your discount. Anyone opening a shared link will need to enter the code.</p>':''}
