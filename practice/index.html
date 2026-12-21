@@ -996,7 +996,7 @@ const contentByRole={
  docs:'Teams can check the latest policy and track who has read it.'
 };
 const starter=['day','chat','tasks','brief','schedule','leave','score','report'];
-const BASE_RATE=7000, FULL_RATE=9750, RATE_STEP=250;
+const FOCUSED_RATE=4500, PLATFORM_RATE=9750, RATE_STEP=250;
 // Additional choices are grouped by the work people do, without tying the platform to a particular vendor.
 const sections=[
  ['Run the office day','check-circle','day brief huddle stations tasks escalation streak'],
@@ -1076,10 +1076,34 @@ priorities.push(['ask','Ask questions across my practice and get instant answers
 // Planning assumptions, not a binding quote. Ordinary workflows share a common
 // platform. Extra testing is estimated for complex workflows and source changes.
 const advanced=new Set('rules pay bonus docpay clock media voice reconcile pipeline history capacity visits existing insights excel budget profit guest campaignscores slots'.split(' '));
+// Calibrate the fee to the work that runs in parallel. Extra months still account
+// for integration testing, vendor access and rollout. A shared reporting hub
+// counts once whether or not the practice also chooses AI.
+function monthlyBuild(s,workflows,scope,extraBuild,sourceCount){
+ const areas=new Set(workflows.map(m=>m.group));
+ const hub=s.picks.includes('central');
+ if(hub)areas.add(6);
+ const weight=scope+Number(hub);
+ const needsSetup=s.picks.some(k=>['schedule','doctors','score','report','central','writeback','pay','docpay','chat','existing','insights'].includes(k));
+ // Focused workflows share setup. Scheduling and reporting start at $5,500.
+ const focused=FOCUSED_RATE+500*Math.min(2,Math.max(0,weight-1))+RATE_STEP*Math.max(0,weight-4);
+ let fee=Math.max(needsSetup?5500:FOCUSED_RATE,focused);
+ if(areas.size===2){
+  // Two coordinated areas, e.g. scheduling plus a reporting hub.
+  fee=6000+500*Math.min(3,weight-2)+RATE_STEP*Math.ceil(Math.max(0,weight-5)/2);
+ }else if(areas.size>=3){
+  fee=7000+RATE_STEP*(Math.ceil(weight/2)+areas.size-1);
+ }
+ // Scale beyond the reference platform for extensive builds, multiple live
+ // data sources or a rollout across more than eight offices.
+ const scale=extraBuild+Number(sourceCount>=3)+Number(s.offices>8)+Number(s.offices>20);
+ const regularRate=Math.min(PLATFORM_RATE,fee)+RATE_STEP*scale;
+ return regularRate;
+}
 function estimate(s){
  const items=modules.filter(m=>s.picks.includes(m.id));
  const extra=[];
- // Data and AI setup are included. Write-back is timed separately and custom requests require review.
+ // The hub shares the data setup phase. AI adds no fee. Write-back has its own testing phase.
  const workflows=items.filter(m=>!['ai','central','custom','writeback'].includes(m.id));
  const effort=workflows.reduce((sum,m)=>sum+(advanced.has(m.id)?2:1),0);
  const sources=s.systems.filter(x=>x.route!=='manual');
@@ -1105,13 +1129,9 @@ function estimate(s){
  const core=scope<=3?2:scope<=7?2.5:scope<=13?3:scope<=22?3.5:4;
  const months=core+extra.length;
  const caution=effort>=30||sources.length>1||s.offices>8||s.picks.includes('custom');
- // Monthly workload rises with feature complexity and coordination across practice areas.
- // Keep the full-platform benchmark. Extra integration cycles extend the timeline.
- const areaCount=new Set(workflows.map(m=>m.group)).size;
- const steps=Math.ceil(scope/2)+Math.max(0,areaCount-1);
- const regularRate=Math.min(FULL_RATE,BASE_RATE+RATE_STEP*steps);
+ const regularRate=monthlyBuild(s,workflows,scope,extraBuild,sources.length);
  const rate=regularRate-(s.referred?savings:0);
- return {items,months,core,regularRate,rate,total:rate*months,extra,caution};
+ return {items,months,core,regularRate,rate,total:rate*months,extra,caution,largeBuild:extraBuild>0,sourceCount:sources.length};
 }
 
 const $=q=>document.querySelector(q);
@@ -1656,6 +1676,22 @@ function updateROI(reset=false){
  $('#returns').innerHTML=roiOutput(e);$('#livePayback').innerHTML=quickPayback(e);
  if(sentPlan!==quoteKey()&&$('.received'))$('.received').outerHTML='<button class="primary" data-contact>Send updated plan to Cory</button>';
 }
+function pricingReason(e){
+ const labels=['daily routines','staff scheduling','team communication','staff administration','consult follow-up','financial reporting','practice data','office resources','marketing','files and apps'];
+ const names=labels.filter((_,i)=>e.items.some(m=>m.id!=='custom'&&m.group===i));
+ const work=e.items.filter(m=>m.id!=='custom');
+ if(!work.length)return 'This covers the basic app setup. I’ll price your custom request after we discuss it.';
+ const focus=work.length===1?'This estimate covers one feature, “'+work[0].title+'.”':
+  names.length===1?'These features share one setup for '+names[0]+'.':
+  names.length===2?'I’ll bring '+names.join(' and ')+' together in one app.':
+  'I’ll connect '+names.length+' areas of your practice in one app and test how they work together.';
+ const reasons=[];
+ if(e.largeBuild)reasons.push('additional development and testing');
+ if(e.sourceCount>=3)reasons.push('matching data across '+e.sourceCount+' systems');
+ if(state.offices>8)reasons.push('rolling out the app in groups of offices');
+ const detail=reasons.length?' The monthly fee also covers '+new Intl.ListFormat('en').format(reasons)+'.':'';
+ return focus+detail;
+}
 function plan(){
  const e=estimate(state),provisional=e.caution||!state.systems.length||state.systems.some(s=>['unknown','request','browser'].includes(s.route))||!state.mail.length;
  return `<div class="heading resultHead"><p class="eyebrow">Your practice platform</p><h1 tabindex="-1">Your <em>build plan.</em></h1>
@@ -1671,11 +1707,11 @@ function plan(){
  <div class="own">${icon('check-circle')}<div><b>You own the platform after final payment.</b><p>You get the custom code, documentation and full administrator access. You keep control of your data. My monthly build fee ends at handover.</p></div></div>
  <div class="own">${icon('users')}<div><b>Three months of service and maintenance included.</b><p>I stay with your team for three months after handover. I’ll answer questions, troubleshoot issues and maintain what we built at no extra charge. Further support is optional and priced separately.</p>
  <p>Hosting, software licenses, AI usage and vendor fees are separate throughout. I’ll confirm those costs with you before kickoff.</p></div></div>
- <div class="terms"><b>What sets the timeline?</b><p class="fine">${e.core+' months for '+e.items.length+(e.items.length===1?' selection':' selections')+' across '+officeLabel()+', including testing and handover.'} ${e.caution?'That’s a tight schedule. We’ll agree on launch priorities and review progress each week.':'We’ll need access to your tools at kickoff and regular feedback from your team.'}</p>
+ <div class="terms"><b>What sets your price and timeline?</b><p class="fine">${pricingReason(e)}</p><p class="fine">${'Allow '+e.core+' months to build, test and hand over the app for '+officeLabel()+'.'} ${e.caution?'That’s a tight schedule. We’ll agree on launch priorities and review progress each week.':'We’ll need access to your tools at kickoff and regular feedback from your team.'}</p>
  ${extraSummary(e)}
  <p class="fine">I’ll confirm the scope and price before work starts. ${!state.systems.length||state.systems.some(x=>x.route==='unknown')?'For unconfirmed connections, I’ve assumed your team can export a report. ':''}${state.picks.includes('custom')?'Custom requests need a separate review and are excluded from this estimate. ':''}${state.picks.includes('ai')?'AI setup is included. Provider fees are separate.':''}</p></div>
  <details class="breakdown"><summary>How the estimate works ${icon('chevron-down')}</summary>
- <p class="fine">The monthly estimate depends on which tasks you want to automate, how many teams need to work together, and how many offices and systems you use. ${e.regularRate===FULL_RATE?'This plan has reached the full monthly rate. Additional work can extend the build.':'Similar tasks can share the same setup, so adding one may leave the price unchanged.'}</p>
+ <p class="fine">The monthly fee reflects the work involved across your offices and systems. Related features can share the same setup. Any extra months are listed below.</p>
  <div class="bill">${state.referred?`<div><span>Regular monthly fee</span><b>${money(e.regularRate)}</b></div><div><span>Referral savings over ${e.months} months</span><b>${money(savings*e.months)}</b></div>`:''}<div><span>${e.months} months at ${money(e.rate)}/month</span><b>${money(e.total)} estimated total</b></div><div><span>Design, development, pilot &amp; handover</span><b>${e.core} months</b></div>${e.extra.map(([t])=>`<div><span>${esc(t)}</span><b>+1 month</b></div>`).join('')}</div>
  <p class="fine">${provisional?'This estimate is provisional. We’ll confirm access, office needs and scope before agreeing on a price.':'We’ll confirm scope and data access before agreeing on a price.'} The schedule assumes timely access and feedback. Vendor delays can move the launch date. Taxes, additional integrations and support beyond the three included months are excluded.</p></details></div>
  <div class="planTools">${sentPlan===quoteKey()?'<strong class="received">✓ Plan sent to Cory</strong>':'<button class="primary" data-contact>Send my plan to Cory</button>'}<button class="secondary" data-share>${icon('link')} Copy plan link</button><button class="secondary" data-print>${icon('doc')} Print / Save PDF</button><button class="link" data-page="2">Edit features</button></div>
