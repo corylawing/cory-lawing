@@ -6,12 +6,12 @@ export const pathways = {
   growth: {
     label: 'Turn more consults into starts',
     icon: 'trend',
-    question: 'Where do patients get stuck?',
+    question: 'Where do patients lose momentum?',
     issues: [
       [
         'After the first consult',
         'consult calls',
-        'Set a follow-up date for each patient who’s still deciding. Start with overdue calls.',
+        'Give every undecided patient a follow-up date and put overdue calls first.',
       ],
       [
         'Between referral and consult',
@@ -27,7 +27,7 @@ export const pathways = {
     title: 'Close the gap after a consult',
     measure: 'Track consults with a next step and starts from the same group of consults.',
     surprise:
-      'Compare referral sources by starts. An office referring fewer patients might produce more starts than your busiest referrer.',
+      'Compare referral sources by starts. An office sending fewer patients might produce more starts than your busiest referrer.',
     next: 'referrals',
     metric: 'Treatment starts',
     period: 'per 100 consults',
@@ -201,12 +201,12 @@ export const pathways = {
     source: 'Shift roster and opening checklist',
     ask: 'Who can cover today?',
     answer:
-      'An assistant called out. Ari is available and trained for Room 3. Maya is already assigned. Confirm coverage before moving the five checks.',
+      'An assistant called out. Maya is available and trained for Room 3. Evan is already assigned. Confirm coverage before moving the five checks.',
     task: 'Cover Room 3 and its 5 checks',
-    person: 'Ari',
+    person: 'Maya',
     role: 'Assistant',
     doctor: 'Room 3 is waiting for its opening checks. Confirm readiness before the first appointment.',
-    done: 'Ari confirmed coverage and completed all five checks. Room 3 is ready.',
+    done: 'Maya confirmed coverage and completed all five checks. Room 3 is ready.',
   },
   data: {
     label: 'Get answers without rebuilding reports',
@@ -282,7 +282,7 @@ const examples = {
     source: 'Consult log and coordinator worklist',
     ask: 'Who still needs a call?',
     answer:
-      'Two of the seven patients booked after the list was printed. Five still need a call. Check the latest appointments before assigning follow-up.',
+      'Two of seven patients booked after the list was printed. Five still need a call. Check the latest appointments before assigning follow-up.',
     surprise:
       'Compare referral sources by how many patients actually start treatment. A smaller referrer can bring in more starts.',
   },

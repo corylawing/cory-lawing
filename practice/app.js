@@ -72,7 +72,7 @@ function start() {
    .join('')}</div>
  <p class="fine trust">${icon('check-circle')} Get a sample workflow and a pilot budget. No email needed.</p><button class="link mobileLibrary" data-go="library">Explore workflows ${icon('arrow-right')}</button>
  </div>
- <div class="preview"><div class="exampleLabel"><span class="tiny">Try a practice workflow</span><span>Sample data</span></div><div id="demo">${demo()}</div><a class="openHub" target="_blank" rel="noopener noreferrer" href="hub/">Open Practice Hub ${icon('external')}</a></div></div>
+ <div class="preview"><div class="exampleLabel"><span class="tiny">Try a practice workflow</span><span>Sample data</span></div><div id="demo">${demo()}</div></div></div>
  <div class="proof">${profile()}<div><p class="tiny">From my work in sales operations</p><b>8,667 hours saved annually across 120 sales reps</b><a href="../#demos" class="link">Explore my projects ${icon('arrow-right')}</a></div></div>
  <div class="invite"><div><h2>Have a workflow in mind?</h2><p>Bring one recurring problem to a free 30-minute call. We’ll check what your existing software can do first.</p></div>${book()}</div>`;
 }
@@ -96,7 +96,7 @@ function demo() {
   const series =
     f.labels || (page !== 'start' && s.goal === 'data' ? ['Last week', 'This week'] : ['Previous', 'Latest']);
   return `<section class="demo" aria-label="Interactive sample workflow">
- <div class="demoTop between"><b>${icon('layers')} Practice Hub</b><small>West office</small></div>
+ <div class="demoTop between"><b>${icon('layers')} Practice home</b><small>West office</small></div>
  <div class="roles" role="group" aria-label="View as">${roles.map((name, i) => `<button data-role="${i}" aria-pressed="${role === i}">${name}</button>`).join('')}</div>
  <div class="example" aria-live="polite">
  ${role !== 2 ? `<div class="kpi"><div class="between"><b>${f.metric}</b><span>${f.period}</span></div>${compare(series[0], f.a)}${compare(series[1], f.b)}</div>` : ''}
@@ -139,11 +139,6 @@ function issuePage() {
     `<div class="split"><div><p class="eyebrow">${f.label}</p><h1 tabindex="-1">${f.question.replace(/(\S+\s+\S+)$/, '<em>$1</em>')}</h1><p class="lead">Pick the closest match. We can check the cause together.</p></div><div class="choices">${f.issues.map(([label], i) => actionRow('data-issue="' + i + '"', label, '', f.icon)).join('')}</div></div>`
   );
 }
-function hubSection() {
-  if (s.goal === 'growth' || s.goal === 'treatment') return '#consults';
-  if (s.goal === 'team') return ['#schedule', '#chat', '#payroll', '#tasks'][s.issue] || '';
-  return s.goal === 'data' ? '#production' : '';
-}
 function result() {
   const f = exampleFor(s),
     issue = f.issues[s.issue];
@@ -159,7 +154,7 @@ function result() {
  <div class="discovery"><div><p class="eyebrow">One step further</p><h2>${f.surprise}</h2></div><div class="choices">
  ${nextRequired ? '<p class="trust">' + icon('check-circle') + ' Included in your recommendation</p>' : actionRow('data-pick="' + f.next + '"', feature(f.next).title, optional ? 'Included in your pilot' : 'Add to your pilot', feature(f.next).icon, icon(optional ? 'check' : 'plus'))}
  ${goButton('library', 'Browse all workflows ' + icon('arrow-right'))}</div></div>
- <div class="invite"><div><h2>See the whole practice at work</h2><p>Switch roles, fill a shift and check how each office is doing in Practice Hub.</p></div><a class="secondary" target="_blank" rel="noopener noreferrer" href="hub/${hubSection()}">Explore Practice Hub ${icon('external')}</a></div>
+ <div class="invite"><div><h2>See the whole practice at work</h2><p>Switch roles in Home-Brace, a fictional multi-office orthodontic practice.</p></div><a class="secondary" target="_blank" rel="noopener noreferrer" href="https://corylawing.github.io/practice-hub-mockup/">Explore Practice Hub ${icon('external')}</a></div>
  ${review()}`
   );
 }
