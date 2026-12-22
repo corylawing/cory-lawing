@@ -40,7 +40,7 @@ A static site for GitHub Pages: no build step, no framework, no dependencies. Th
 | `#territory` | `territory-intelligence.html` | Territory Intelligence (has its own share card) |
 | `#social` | `social-command-center.html` | Social Command Center |
 
-Home-Brace links out to `corylawing.github.io/practice-hub-mockup/`.
+Practice Hub lives in `practice/hub/`. Sample changes stay in memory until a reset or reload. The More menu links to standalone modules in `corylawing.github.io/practice-hub-mockup/`.
 
 - **Hero art:** about 2,600 particles morph through four forms: Architect (blueprint layers), Build (modules), Ship (a paper plane) and Scale (a connected globe with orbiting data).
   - Pointer and click make the particles scatter, then they rebuild.

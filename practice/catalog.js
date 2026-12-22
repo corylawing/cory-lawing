@@ -580,7 +580,7 @@ const moreModules = [
     'Daily call list',
     'Give treatment coordinators a clear list of who needs a follow-up today.',
     'Build the callback queue from due dates and record the outcome of each attempt in the approved system.',
-    'A family asks for another call next week.',
+    'A patient asks for another call next week.',
     'The reminder returns on the agreed day.',
   ],
   [

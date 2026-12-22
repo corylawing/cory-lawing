@@ -118,7 +118,10 @@ h2{font-size:clamp(3rem,4.6vw,4.7rem)}
 .example{padding:clamp(22px,3vw,46px);border-radius:24px;background:linear-gradient(125deg,#162542,#0a1222 68%);border:1px solid #89b5ff40;box-shadow:0 30px 60px #01061544}
 .sampletop{justify-content:space-between;letter-spacing:.06em}.sampletop span+span{color:#afbdda}
 #open-full,.textlink{color:#96c1ff;font-weight:500}.textlink{gap:10px;margin-top:28px;width:fit-content}
-.practice-art,.practice-art img{border-radius:16px}.practice-art{overflow:hidden;border:1px solid var(--line)}.practice-art img{transition:transform .45s}.practice-art:hover img{transform:scale(1.04)}
+.practice-art{overflow:hidden;border:1px solid var(--line);border-radius:16px}
+.hub-example{display:block;width:100%;aspect-ratio:1.55;overflow:hidden;border-radius:14px;pointer-events:none;background:#eef4f7}
+.hub-example iframe{display:block;border:0;width:1280px;height:830px;transform-origin:top left;pointer-events:none}
+.preview .hub-example{width:88%;transform:translateY(12%);box-shadow:0 10px 32px #0005}
 .bio,.services{border-top:1px solid var(--line)}.bio img{height:auto;max-width:460px;aspect-ratio:1.04;object-fit:cover;border-radius:22px}
 .services{align-items:start}
 details{border-bottom:1px solid var(--line)}summary{display:flex;align-items:center;justify-content:space-between;font-size:clamp(1.2rem,1.7vw,1.62rem);font-weight:500;cursor:pointer;letter-spacing:-.03em;padding-block:21px;line-height:1.3;gap:15px}
@@ -411,9 +414,9 @@ html:not(:has(body.in-demo)){scroll-behavior:smooth}
     <div class="eyebrow">For dental &amp; orthodontic practices</div>
     <h2>One platform for<br><em>every office.</em></h2>
     <p>See how your team could catch missed follow-ups, fill open appointments and check results across offices. Try a sample workflow and get a plan for a one-office pilot.</p>
-    <div class="actions"><a class="btn primary" href="practice/">Review my practice</a><a class="btn outline" href="https://corylawing.github.io/practice-hub-mockup/" target="_blank" rel="noopener"><i data-i="play"></i>Try Home-Brace</a></div>
+    <div class="actions"><a class="btn primary" href="practice/">Review my practice</a><a class="btn outline" href="practice/hub/" target="_blank" rel="noopener"><i data-i="play"></i>Try Practice Hub</a></div>
   </div>
-  <a class="practice-art" href="https://corylawing.github.io/practice-hub-mockup/" target="_blank" rel="noopener"><img src="https://corylawing.github.io/practice-hub-mockup/assets/home-brace-preview.png" alt="Open the Home-Brace multi-location practice demo" loading="lazy"></a>
+  <a class="practice-art" aria-label="Try Practice Hub" href="practice/hub/" target="_blank" rel="noopener"><span class="hub-example"><iframe loading="lazy" src="practice/hub/" title="Practice Hub overview" tabindex="-1" inert></iframe></span></a>
 </section>
 <section class="wrap section partnership" id="engage" aria-labelledby="partner-heading">
   <div class="bio" id="about">
@@ -724,6 +727,9 @@ html:not(:has(body.in-demo)){scroll-behavior:smooth}
     ["org-health","ops","#6a6142","Find conflicting automations in Salesforce and plan the order of repairs."],
     ["social","ai ops","#284e91","Plan, draft and schedule posts across channels with an AI assistant."]
   ];
+  const previews=new ResizeObserver(entries=>{
+    for(const entry of entries) entry.target.firstElementChild.style.transform='scale('+entry.contentRect.width/1280+')';
+  });
   let category="all", expanded=false;
   const more=$("#see-all");
   function render(){
@@ -731,11 +737,13 @@ html:not(:has(body.in-demo)){scroll-behavior:smooth}
     const showAll=expanded || category!=="all";
     $("#work-grid").innerHTML=items.slice(0,showAll?items.length:4).map(([id,tags,tone,copy])=>{
       const brace=id==="brace";
-      const title=brace?"Home-Brace":catalog[id].title;
-      return `<a href="#${brace?'orthodontics':id}" class="project" style="--tone:${tone}">
-        <div class="preview"><img loading="lazy" alt="" src="${brace?'https://corylawing.github.io/practice-hub-mockup/assets/home-brace-preview.png':(location.protocol==='file:'?'https://corylawing.github.io/cory-lawing/':'')+'assets/img/demos/'+id+'.webp'}"></div>
+      const title=brace?"Practice Hub":catalog[id].title;
+      return `<a href="${brace?'practice/hub/':'#'+id}" class="project" style="--tone:${tone}">
+        <div class="preview">${brace?'<span class="hub-example"><iframe loading="lazy" src="practice/hub/" title="Practice Hub overview" tabindex="-1" inert></iframe></span>':`<img loading="lazy" alt="" src="${(location.protocol==='file:'?'https://corylawing.github.io/cory-lawing/':'')+'assets/img/demos/'+id+'.webp'}">`}</div>
         <h3>${title}<span>${brace?'View project':icon('play')+'Try demo'}</span></h3><p>${copy}</p></a>`;
     }).join("");
+    previews.disconnect();
+    $$(".hub-example").forEach(element=>previews.observe(element));
     more.hidden=category!=="all";
     more.setAttribute("aria-expanded",expanded);
     more.textContent=expanded?"Show fewer demos":"Show all 8 demos";

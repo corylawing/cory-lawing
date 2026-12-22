@@ -6,12 +6,12 @@ export const pathways = {
   growth: {
     label: 'Turn more consults into starts',
     icon: 'trend',
-    question: 'Where do families lose momentum?',
+    question: 'Where do patients get stuck?',
     issues: [
       [
         'After the first consult',
         'consult calls',
-        'Give every undecided family a follow-up date and put overdue calls first.',
+        'Set a follow-up date for each patient who’s still deciding. Start with overdue calls.',
       ],
       [
         'Between referral and consult',
@@ -27,7 +27,7 @@ export const pathways = {
     title: 'Close the gap after a consult',
     measure: 'Track consults with a next step and starts from the same group of consults.',
     surprise:
-      'Compare referral sources by starts. An office sending fewer families might produce more starts than your busiest referrer.',
+      'Compare referral sources by starts. An office referring fewer patients might produce more starts than your busiest referrer.',
     next: 'referrals',
     metric: 'Treatment starts',
     period: 'per 100 consults',
@@ -36,11 +36,11 @@ export const pathways = {
     source: 'Consult and start reports',
     ask: 'Why did starts fall?',
     answer:
-      'Both months had 100 consults. Eight fewer families started. Five follow-ups are overdue. Check those first before changing marketing spend.',
+      'Both months had 100 consults. Eight fewer patients started. Five follow-ups are overdue. Check those first before changing marketing spend.',
     task: 'Review 5 overdue follow-ups',
     person: 'Maya',
     role: 'Coordinator',
-    doctor: 'Five families need a call. Flag any clinical questions for the treating doctor.',
+    doctor: 'Five patients need a call. Flag any clinical questions for the treating doctor.',
     done: 'Five call outcomes logged. Two clinical questions are ready for review.',
     growth: true,
   },
@@ -201,12 +201,12 @@ export const pathways = {
     source: 'Shift roster and opening checklist',
     ask: 'Who can cover today?',
     answer:
-      'An assistant called out. Maya is available and trained for Room 3. Evan is already assigned. Confirm coverage before moving the five checks.',
+      'An assistant called out. Ari is available and trained for Room 3. Maya is already assigned. Confirm coverage before moving the five checks.',
     task: 'Cover Room 3 and its 5 checks',
-    person: 'Maya',
+    person: 'Ari',
     role: 'Assistant',
     doctor: 'Room 3 is waiting for its opening checks. Confirm readiness before the first appointment.',
-    done: 'Maya confirmed coverage and completed all five checks. Room 3 is ready.',
+    done: 'Ari confirmed coverage and completed all five checks. Room 3 is ready.',
   },
   data: {
     label: 'Get answers without rebuilding reports',
@@ -274,7 +274,7 @@ export function recommend(s) {
 // For bottlenecks where the decision changes, use a different dataset and handoff.
 const examples = {
   'growth-0': {
-    title: 'Give every family a next step',
+    title: 'Give every patient a next step',
     metric: 'Follow-ups overdue',
     period: 'at the weekly huddle',
     a: 3,
@@ -282,9 +282,9 @@ const examples = {
     source: 'Consult log and coordinator worklist',
     ask: 'Who still needs a call?',
     answer:
-      'Two of seven families booked after the list was printed. Five still need a call. Check the latest appointments before assigning follow-up.',
+      'Two of the seven patients booked after the list was printed. Five still need a call. Check the latest appointments before assigning follow-up.',
     surprise:
-      'Compare referral sources by how many families actually start treatment. A smaller referrer can bring in more starts.',
+      'Compare referral sources by how many patients actually start treatment. A smaller referrer can bring in more starts.',
   },
   'growth-1': {
     title: 'Follow referrals through to starts',
@@ -302,7 +302,7 @@ const examples = {
     doctor: 'Review the referral handoff with the coordinator.',
     next: 'pipeline',
     surprise:
-      'Compare referrals, booked exams and attended visits side by side to see where families drop out.',
+      'Compare referrals, booked exams and attended visits side by side to see where patients drop out.',
   },
   'team-1': {
     title: 'Turn messages into owned tasks',

@@ -498,10 +498,23 @@ small {
   color: #c9dcff;
   font-size: 0.72rem;
 }
+.openHub {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 44px;
+  margin: 12px auto -4px;
+  font-weight: 600;
+  color: #ecf4ff;
+}
+.openHub:hover {
+  text-decoration: underline;
+}
 .demo {
   background: #fff;
-  color: #152341;
-  border-radius: 18px;
+  color: #1f3039;
+  border-radius: 21px;
   overflow: hidden;
   padding: 0 20px 20px;
   box-shadow:
@@ -514,13 +527,17 @@ small {
   color: #51617b;
 }
 .demoTop {
-  background: #eff4ff;
+  background: linear-gradient(112deg, #244e63, #407f9a);
+  color: white;
   margin: 0 -20px 16px;
   border-bottom: 1px solid #dfe6f3;
   padding: 16px 20px;
 }
+.demoTop small {
+  color: white;
+}
 .demoTop .i {
-  color: #3766db;
+  color: white;
   margin-right: 5px;
 }
 .demoTop b {
@@ -533,7 +550,7 @@ small {
   display: flex;
   padding: 4px;
   gap: 4px;
-  background: #eff3fa;
+  background: #eef4f7;
   border-radius: 12px;
 }
 .roles button {
@@ -546,8 +563,8 @@ small {
 }
 .roles button[aria-pressed='true'] {
   color: white;
-  background: #2c60d9;
-  box-shadow: 0 3px 8px #2c60d944;
+  background: #2d5f77;
+  box-shadow: 0 3px 8px #2d5f7744;
 }
 .kpi {
   padding: 21px 0 18px;
@@ -587,14 +604,14 @@ small {
   border-radius: 6px;
 }
 .measure:last-child i {
-  background: linear-gradient(90deg, #2c5bd6, #628efa);
+  background: linear-gradient(90deg, #2d5f77, #528da5);
 }
 .work {
   display: flex;
   align-items: center;
   gap: 12px;
   padding: 14px;
-  background: #f4f7fb;
+  background: #eef4f7;
   border-radius: 12px;
   font-size: 0.93rem;
 }
@@ -610,10 +627,10 @@ small {
 }
 .demo .run {
   width: 100%;
-  background: #e8efff;
-  border: 1px solid #ceddfd;
-  color: #214ba9;
-  border-radius: 10px;
+  background: #e1eff5;
+  border: 1px solid #e1eff5;
+  color: #244e63;
+  border-radius: 99px;
   padding: 12px;
   gap: 8px;
   min-height: 46px;
@@ -624,7 +641,7 @@ small {
   margin-left: auto;
 }
 .demo .run:hover {
-  background: #d9e7ff;
+  background: #c9e4ed;
 }
 .answer,
 .success {
